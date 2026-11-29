@@ -54,7 +54,7 @@
   }
 
   #top .site-title::after {
-    content: 'Lichess';
+    content: 'lichess.org';
     color: var(--ln-ext-text-strong);
     font-size: 17px;
     font-weight: 700;
@@ -101,7 +101,7 @@
   /* A phone's header has no room for the logo: it heads the drawer, as it heads the sidebar. */
   @media (max-width: 800px) {
     #topnav::before {
-      content: 'Lichess';
+      content: 'lichess.org';
       display: flex;
       align-items: center;
       height: 34px;
