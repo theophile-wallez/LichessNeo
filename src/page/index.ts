@@ -1,3 +1,4 @@
+import { unlessBotCheck } from '#shared/bot-check.ts';
 import { startFeatures } from '#shared/features.ts';
 import { motion } from './motion/index.ts';
 import { dasher } from './dasher/index.ts';
@@ -24,7 +25,7 @@ import { lichessLooks } from './looks/index.ts';
 // can reach `site`, the analysis controller and the sound player, but not
 // the extension's APIs (see src/content for those).
 
-startFeatures([
+const FEATURES = [
   motion,
   dasher,
   sounds,
@@ -45,4 +46,6 @@ startFeatures([
   colorScheme,
   roundness,
   lichessLooks,
-]);
+] as const;
+
+unlessBotCheck(() => startFeatures(FEATURES));

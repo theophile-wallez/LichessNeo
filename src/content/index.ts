@@ -1,3 +1,4 @@
+import { unlessBotCheck } from '#shared/bot-check.ts';
 import { startFeatures } from '#shared/features.ts';
 import { assets } from './bootstrap/assets.ts';
 import { packs } from './packs/index.ts';
@@ -231,4 +232,4 @@ function main(): void {
   startSyncLoop();
 }
 
-main();
+unlessBotCheck(main);
