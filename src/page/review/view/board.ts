@@ -63,7 +63,11 @@ function boardMove(
       ? null
       : judgeAt(session.live, analysis, analysis.path);
   if (shown) return { ...shown, moveClass: 'best' };
-  return mode === 'normal' ? null : reviewMove(session, analysis);
+  if (mode !== 'normal') return reviewMove(session, analysis);
+  // Lichess's panel keeps the game's verdicts, but not over "Learn from your mistakes",
+  // nor on moves played off the game, which it doesn't judge.
+  if (analysis.retroOn || !isGameNode(session.work, analysis.node)) return null;
+  return reviewMove(session, analysis);
 }
 
 const sameArrows = (drawn: readonly ReviewArrow[], next: readonly ReviewArrow[]): boolean =>
@@ -140,7 +144,8 @@ export function renderBoard(session: Session, analysis: Analysis): void {
   // A move whose theory the coach explains gets a taller card (styles/review/layout.css).
   setData(document.documentElement, 'lnExtTheory', move && hasTheory(move) ? 'on' : null);
   renderBadge(session, analysis, move);
-  renderArrows(session, analysis, move);
+  // Lichess's panel shows the verdict's badge, and leaves the arrows to its own engine.
+  renderArrows(session, analysis, view.mode === 'normal' ? null : move);
   renderDrawing(session, analysis);
   if (onFreeBoard(view.mode)) liveBadges(live, analysis, treeMoves());
   else if (view.review) {

@@ -117,7 +117,7 @@ html.ln-ext-review-moves main.analyse .tview2-column > move.active san {
 
 /* A piece's figurine (Lichess's chess font) sat flush against its square: a hair of room,
    on the moves that lead with a piece (data-ln-ext-piece, view/move-list.ts), not a pawn's file. */
-html:is(.ln-ext-review-moves, .ln-ext-review-live)
+html:is(.ln-ext-review-moves, .ln-ext-review-live, .ln-ext-review-normal)
   main.analyse
   .tview2
   move[data-ln-ext-piece]
@@ -125,7 +125,7 @@ html:is(.ln-ext-review-moves, .ln-ext-review-live)
   display: inline-block;
 }
 
-html:is(.ln-ext-review-moves, .ln-ext-review-live)
+html:is(.ln-ext-review-moves, .ln-ext-review-live, .ln-ext-review-normal)
   main.analyse
   .tview2
   move[data-ln-ext-piece]
@@ -153,9 +153,26 @@ html.ln-ext-review-moves main.analyse .tview2 > move[data-ln-ext-badge] {
   color: var(--ln-ext-class-color) !important;
 }
 
-/* The free board keeps Lichess's list, variations included: the badge goes inline
-   before the move, as in the review's variations. */
-html.ln-ext-review-live main.analyse .tview2 move[data-ln-ext-badge] san::before,
+/* The free board and Lichess's panel ("Moves") keep Lichess's list, variations included:
+   the badge goes inline before the move, as in the review's variations, in place of
+   Lichess's glyph for the moves the review has judged. */
+html.ln-ext-review-normal main.analyse .tview2 move[data-ln-ext-cls] glyph {
+  display: none !important;
+}
+
+/* Nor does Lichess's glyph color a move the review didn't badge. */
+html.ln-ext-review-normal
+  main.analyse
+  .tview2-column
+  > move[data-ln-ext-cls]:not([data-ln-ext-badge]) {
+  color: var(--ln-ext-text) !important;
+}
+
+html:is(.ln-ext-review-live, .ln-ext-review-normal)
+  main.analyse
+  .tview2
+  move[data-ln-ext-badge]
+  san::before,
 html.ln-ext-review-moves main.analyse .tview2 interrupt move[data-ln-ext-badge] san::before {
   content: '';
   display: inline-block;
@@ -166,7 +183,7 @@ html.ln-ext-review-moves main.analyse .tview2 interrupt move[data-ln-ext-badge] 
   background: var(--ln-ext-class-icon) center / contain no-repeat;
 }
 
-html.ln-ext-review-live main.analyse .tview2 move[data-ln-ext-badge],
+html:is(.ln-ext-review-live, .ln-ext-review-normal) main.analyse .tview2 move[data-ln-ext-badge],
 html.ln-ext-review-moves main.analyse .tview2 interrupt move[data-ln-ext-badge] {
   color: var(--ln-ext-class-color) !important;
 }

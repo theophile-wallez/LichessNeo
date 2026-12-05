@@ -103,7 +103,10 @@ side: the summary, the debrief move by move and Lichess's own panel ("Moves",
 `view/mode-tabs.ts`). The page opens on the summary, or on the debrief from a
 link to a move; a step of the board from the summary goes on to the debrief,
 which its tab slides to. The summary's button starts the debrief, or resumes
-it where the board stands.
+it where the board stands. Lichess's panel keeps the debrief's verdicts: each
+game move's badge in the move list, inline in place of Lichess's glyph, and on
+the board, but no arrows (Lichess's engine draws its own) and nothing while
+"Learn from your mistakes" runs (`boardMove`, `view/board.ts`).
 
 Once every move is judged at full depth, the summary's counts are buttons:
 one goes to the player's next move of its class after the one on the board,
