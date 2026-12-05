@@ -6,7 +6,7 @@ import { queryOne } from '#shared/dom.ts';
 const SHEETS = ['../board/board-tools.css', 'zen.css', 'board-extras.css', 'layout-narrow.css'];
 
 const ROUND =
-  '<main class="round"><rm6><l4x></l4x><div class="result-wrap"></div><bo3></bo3></rm6>' +
+  '<main class="round"><r7lV><DV2X></DV2X><div class="result-wrap"></div><MaXN></MaXN></r7lV>' +
   '<div class="rclock rclock-turn"></div>' +
   '<div class="ln-ext-board-tools ln-ext-board-tools--hover">' +
   '<button class="ln-ext-board-tools__btn ln-ext-board-tools__btn--zen"></button></div></main>';
@@ -61,10 +61,10 @@ describe('Zen', () => {
 
   it('leaves its button room in a phone’s row of move buttons, not beside a tablet’s board', () => {
     load('zenable', 390);
-    expect(styled('bo3').paddingInlineEnd).not.toBe('8px');
+    expect(styled('MaXN').paddingInlineEnd).not.toBe('8px');
     document.head.innerHTML = '';
     load('zenable', 820);
-    expect(styled('bo3').paddingInlineEnd).toBe('8px');
+    expect(styled('MaXN').paddingInlineEnd).toBe('8px');
   });
 });
 

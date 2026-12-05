@@ -56,7 +56,8 @@ const HOSTS: readonly Host[] = [
     page: 'main.round',
     chat: '.round__side > .mchat',
     moves: 'roundPanelMoves',
-    activeMove: ':is(i5d, rm6) :is(Z7yx, kwdb):is(.a1t, .active)',
+    // The move list's tags, new and old (styles/game/move-list.css).
+    activeMove: ':is(r7lV, i5d) :is(aux8, Z7yx):is(.bfCf, .a1t)',
     before: [],
     instead: [{ part: 'meta', message: 'roundPanelGame', selector: '.round__side > .game__meta' }],
     after: [],

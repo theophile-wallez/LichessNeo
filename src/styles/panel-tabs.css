@@ -132,7 +132,7 @@ main:is(.round, .analyse) > .ln-ext-panel-tabs {
 
   /* The moves are the panel's own part: they go only once another is picked, so the panel
    * never shows empty while the tab bar is still to come. */
-  main.round[data-ln-ext-panel]:not([data-ln-ext-panel='moves']) :is(i5d, rm6),
+  main.round[data-ln-ext-panel]:not([data-ln-ext-panel='moves']) :is(r7lV, i5d),
   main.round:not([data-ln-ext-panel='chat']) .round__side > .mchat,
   main.round:not([data-ln-ext-panel='meta']) .round__side > .game__meta {
     display: none !important;
@@ -147,13 +147,13 @@ main:is(.round, .analyse) > .ln-ext-panel-tabs {
 
   /* Each part leaves the overlays over its bottom their room (game/moves-extras.css), and the
    * tab bar carries the panel's top corners. */
-  main.round :is(i5d, rm6),
+  main.round :is(r7lV, i5d),
   main.round .round__side > :is(.mchat, .game__meta) {
     padding-bottom: var(--ln-ext-panel-bottom) !important;
     border-radius: 0 0 6px 6px !important;
   }
 
-  main.round:not([data-ln-ext-tabbed]) :is(i5d, rm6) {
+  main.round:not([data-ln-ext-tabbed]) :is(r7lV, i5d) {
     border-radius: 6px !important;
   }
 

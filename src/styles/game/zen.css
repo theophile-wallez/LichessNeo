@@ -10,7 +10,7 @@
 /* At every width: the rules of playerbar.css and layout-narrow.css would bring back the names,
  * the captured pieces, the chat and the game info, which Lichess hides in Zen. */
 body.zenable.zen main.round :is(.ruser, .ln-ext-captured, .ln-ext-stakes, .mchat, .round__side),
-body.zenable.zen main.round :is(i5d, rm6) :is(qZM, i5z, Z7yx, kwdb) {
+body.zenable.zen main.round :is(r7lV, i5d) :is(UkxZ, qZM, aux8, Z7yx) {
   display: none !important;
 }
 
@@ -29,9 +29,9 @@ body.zenable.zen main.round :is(i5d, rm6) :is(qZM, i5z, Z7yx, kwdb) {
     display: none !important;
   }
 
-  body.zenable.zen main.round :is(i5d, rm6),
-  body.zenable.zen main.round :is(i5d, rm6) :is(aPp, l4x),
-  body.zenable.zen main.round :is(i5d, rm6) .result-wrap {
+  body.zenable.zen main.round :is(r7lV, i5d),
+  body.zenable.zen main.round :is(r7lV, i5d) :is(DV2X, aPp),
+  body.zenable.zen main.round :is(r7lV, i5d) .result-wrap {
     background: none !important;
     box-shadow: none !important;
   }
@@ -119,23 +119,23 @@ body.zenable.zen main.round :is(i5d, rm6) :is(qZM, i5z, Z7yx, kwdb) {
   /* Zen keeps the moves, whichever part the panel was showing. It hides the moves themselves,
    * whose room was left empty between the result and the buttons: what remains goes down to
    * the controls. */
-  body.zenable.zen main.round :is(i5d, rm6) {
+  body.zenable.zen main.round :is(r7lV, i5d) {
     display: flex !important;
     justify-content: flex-end;
     border-radius: 6px !important;
   }
 
-  body.zenable.zen main.round :is(i5d, rm6) > :is(aPp, l4x) {
+  body.zenable.zen main.round :is(r7lV, i5d) > :is(DV2X, aPp) {
     flex: 0 1 auto !important;
   }
 
   /* The game over's card says the result too, and leaves the moves too little room at 1024px:
    * Lichess's line was cut there. */
-  html[data-ln-ext-has~='round-end-card'] body.zenable.zen main.round :is(i5d, rm6) .result-wrap {
+  html[data-ln-ext-has~='round-end-card'] body.zenable.zen main.round :is(r7lV, i5d) .result-wrap {
     display: none !important;
   }
 
-  body.zenable.zen main.round :is(i5d, rm6) bo3 {
+  body.zenable.zen main.round :is(r7lV, i5d) :is(MaXN, bo3) {
     margin-top: 0 !important;
   }
 

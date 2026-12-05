@@ -3,7 +3,7 @@
 /* Lichess's board menu (the cog's, content/board-tools) hung from the moves' top, which
  * clipped its last toggles. It floats instead, in the user menu's look (sidebar/dasher.css),
  * scrolling if the window is short. Lichess closes it on a click outside. */
-main.round :is(i5d, rm6) .board-menu {
+main.round :is(r7lV, i5d) .board-menu {
   /* A row Lichess adds that has no icon here keeps its icon's room, empty. */
   --ln-ext-row-icon: linear-gradient(transparent, transparent);
   position: fixed !important;
@@ -23,7 +23,7 @@ main.round :is(i5d, rm6) .board-menu {
 
 /* On a phone the cog ends the moves' row, under the board: a dialog in the window's middle,
  * over the dimmed page. So too where the browser can't anchor to the cog. */
-main.round :is(i5d, rm6) .board-menu {
+main.round :is(r7lV, i5d) .board-menu {
   inset: 50% auto auto 50% !important;
   max-height: calc(100dvh - 32px);
   margin: 0 !important;
@@ -41,7 +41,7 @@ main.round :is(i5d, rm6) .board-menu {
       anchor-name: --ln-ext-board-cog;
     }
 
-    main.round :is(i5d, rm6) .board-menu {
+    main.round :is(r7lV, i5d) .board-menu {
       position-anchor: --ln-ext-board-cog;
       position-area: right span-bottom;
       position-try-fallbacks: flip-inline;
@@ -62,7 +62,7 @@ main.round :is(i5d, rm6) .board-menu {
   }
 }
 
-main.round :is(i5d, rm6) .board-menu::before {
+main.round :is(r7lV, i5d) .board-menu::before {
   content: none !important;
 }
 

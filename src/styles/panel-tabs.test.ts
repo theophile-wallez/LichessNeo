@@ -18,7 +18,7 @@ const SHEETS = [
 const BAR = '<div class="ln-ext-panel-tabs"><div class="ln-ext-panel-tabs__bar"></div></div>';
 
 const ROUND =
-  '<main class="round"><div class="round__app"><i5d><aPp></aPp></i5d></div>' +
+  '<main class="round"><div class="round__app"><r7lV><DV2X></DV2X></r7lV></div>' +
   '<div class="round__side"><section class="mchat"><div class="mchat__tabs"></div></section>' +
   `<div class="game__meta"></div></div>${BAR}</main>`;
 
@@ -73,7 +73,7 @@ afterEach(() => {
 describe('the game panel’s parts', () => {
   it('shows the moves alone while they are the part picked', () => {
     render({ part: 'moves' });
-    expect(displayOf('i5d')).toBe('flex');
+    expect(displayOf('r7lV')).toBe('flex');
     expect(displayOf('.mchat')).toBe('none');
     expect(displayOf('.game__meta')).toBe('none');
   });
@@ -81,19 +81,26 @@ describe('the game panel’s parts', () => {
   it('shows the chat alone, Lichess’s own tabs left to ours', () => {
     render({ part: 'chat' });
     expect(displayOf('.mchat')).toBe('flex');
-    expect(displayOf('i5d')).toBe('none');
+    expect(displayOf('r7lV')).toBe('none');
     expect(displayOf('.mchat__tabs')).toBe('none');
+  });
+
+  // A tab still on Lichess's previous release draws the list in its former tags.
+  it('hides the moves of the previous release’s list too', () => {
+    render({ page: ROUND.replace(/r7lV/g, 'i5d').replace(/DV2X/g, 'aPp'), part: 'chat' });
+    expect(displayOf('.mchat')).toBe('flex');
+    expect(displayOf('i5d')).toBe('none');
   });
 
   it('shows the game info alone where it is the part picked', () => {
     render({ part: 'meta' });
     expect(displayOf('.game__meta')).toBe('block');
-    expect(displayOf('i5d')).toBe('none');
+    expect(displayOf('r7lV')).toBe('none');
   });
 
   it('keeps the moves until a part is picked, so the panel is never seen empty', () => {
     render({ tabbed: false });
-    expect(displayOf('i5d')).toBe('flex');
+    expect(displayOf('r7lV')).toBe('flex');
     expect(displayOf('.mchat')).toBe('none');
     expect(page().getPropertyValue('--ln-ext-tabs-h')).toBe('0px');
   });
@@ -108,7 +115,7 @@ describe('the game panel’s parts', () => {
 
   it('keeps the moves in Zen mode, whichever part the panel was showing', () => {
     render({ part: 'chat', zen: true });
-    expect(displayOf('i5d')).toBe('flex');
+    expect(displayOf('r7lV')).toBe('flex');
     expect(displayOf('.ln-ext-panel-tabs')).toBe('none');
   });
 });

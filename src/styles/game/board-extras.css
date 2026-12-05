@@ -87,7 +87,7 @@ main.round .pocket.usable piece:hover {
 /* Our board tools (content/board-tools, their look in board/board-tools.css) in the gap
  * right of the board: the cog, and the flip and Zen buttons while the pointer is over the
  * board. The cog replaces the move bar's menu button. */
-main.round :is(i5d, rm6) bo3 .board-menu-toggle-btn {
+main.round :is(r7lV, i5d) :is(MaXN, bo3) .board-menu-toggle-btn {
   display: none !important;
 }
 
@@ -127,11 +127,11 @@ body:not(.zenable) main.round .ln-ext-board-tools__btn--zen {
 
 /* Lichess's light theme gives the phone's move strip fixed colors of its own. */
 @media (max-width: 799.29px) and (orientation: portrait) {
-  html.light main.round :is(i5d, rm6) :is(aPp, l4x) {
+  html.light main.round :is(r7lV, i5d) :is(DV2X, aPp) {
     box-shadow: inset 0 4px 16px var(--ln-ext-shade-40) !important;
   }
 
-  html.light main.round :is(i5d, rm6) :is(Z7yx, kwdb):is(.a1t, .active, :hover) {
+  html.light main.round :is(r7lV, i5d) :is(aux8, Z7yx):is(.bfCf, .a1t, :hover) {
     background: var(--c-bg-zebra) !important;
   }
 }

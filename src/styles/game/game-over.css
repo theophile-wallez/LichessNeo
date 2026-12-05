@@ -2,30 +2,30 @@
 
 /* After the game: move numbers with a period, move times, and Game Review as the main
  * action above Rematch and New opponent. */
-main.round :is(i5d, rm6) :is(qZM, i5z)::after {
+main.round :is(r7lV, i5d) :is(UkxZ, qZM)::after {
   content: '.';
 }
 
 /* Move times (content/game/move-times.ts): a bar growing left, then the time; White's above,
  * Black's below.
  * Absolute against the list so they scroll with it; with no `top`, each stays on its row. */
-main.round :is(i5d, rm6) :is(aPp, l4x)[data-ln-ext-times] {
+main.round :is(r7lV, i5d) :is(DV2X, aPp)[data-ln-ext-times] {
   position: relative;
   grid-template-columns: 48px minmax(0, 104px) minmax(0, 104px) minmax(84px, 1fr);
 }
 
-main.round :is(aPp, l4x)[data-ln-ext-times] > :is(Z7yx, kwdb)[data-ln-ext-time] {
+main.round :is(DV2X, aPp)[data-ln-ext-times] > :is(aux8, Z7yx)[data-ln-ext-time] {
   position: static !important;
 }
 
-main.round :is(aPp, l4x)[data-ln-ext-times] > [data-ln-ext-time]::before,
-main.round :is(aPp, l4x)[data-ln-ext-times] > [data-ln-ext-time]::after {
+main.round :is(DV2X, aPp)[data-ln-ext-times] > [data-ln-ext-time]::before,
+main.round :is(DV2X, aPp)[data-ln-ext-times] > [data-ln-ext-time]::after {
   position: absolute;
   translate: 0 -6px;
   pointer-events: none;
 }
 
-main.round :is(aPp, l4x)[data-ln-ext-times] > [data-ln-ext-time]::before {
+main.round :is(DV2X, aPp)[data-ln-ext-times] > [data-ln-ext-time]::before {
   content: '';
   right: 52px;
   width: max(2px, calc(var(--ln-ext-time, 0) * 44px));
@@ -34,7 +34,7 @@ main.round :is(aPp, l4x)[data-ln-ext-times] > [data-ln-ext-time]::before {
   background: var(--ln-ext-text-strong);
 }
 
-main.round :is(aPp, l4x)[data-ln-ext-times] > [data-ln-ext-time]::after {
+main.round :is(DV2X, aPp)[data-ln-ext-times] > [data-ln-ext-time]::after {
   content: attr(data-ln-ext-time);
   left: calc(100% - 48px);
   color: var(--ln-ext-text-dim);
@@ -44,17 +44,17 @@ main.round :is(aPp, l4x)[data-ln-ext-times] > [data-ln-ext-time]::after {
 }
 
 /* Black's move: the second one after its number. */
-main.round :is(aPp, l4x)[data-ln-ext-times] > :is(qZM, i5z) + * + [data-ln-ext-time]::before,
-main.round :is(aPp, l4x)[data-ln-ext-times] > :is(qZM, i5z) + * + [data-ln-ext-time]::after {
+main.round :is(DV2X, aPp)[data-ln-ext-times] > :is(UkxZ, qZM) + * + [data-ln-ext-time]::before,
+main.round :is(DV2X, aPp)[data-ln-ext-times] > :is(UkxZ, qZM) + * + [data-ln-ext-time]::after {
   translate: 0 7px;
 }
 
-main.round :is(aPp, l4x)[data-ln-ext-times] > :is(qZM, i5z) + * + [data-ln-ext-time]::before {
+main.round :is(DV2X, aPp)[data-ln-ext-times] > :is(UkxZ, qZM) + * + [data-ln-ext-time]::before {
   background: var(--ln-ext-neutral-10);
 }
 
 /* The result on one line: the score, then how the game ended. */
-main.round :is(i5d, rm6) .result-wrap {
+main.round :is(r7lV, i5d) .result-wrap {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
@@ -65,14 +65,14 @@ main.round :is(i5d, rm6) .result-wrap {
   text-align: start !important;
 }
 
-main.round :is(i5d, rm6) .result {
+main.round :is(r7lV, i5d) .result {
   margin: 0 !important;
   color: var(--ln-ext-text-strong);
   font-size: 20px;
   font-weight: 800;
 }
 
-main.round :is(i5d, rm6) .status {
+main.round :is(r7lV, i5d) .status {
   color: var(--ln-ext-text-dim);
   font-size: 13px;
   font-style: normal !important;

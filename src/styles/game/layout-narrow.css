@@ -44,7 +44,7 @@
     border-radius: 6px;
   }
 
-  main.round :is(i5d, rm6) {
+  main.round :is(r7lV, i5d) {
     margin-top: 12px !important;
     border-radius: 6px !important;
   }
@@ -78,7 +78,7 @@
     margin-inline-end: 8px !important;
   }
 
-  main.round :is(i5d, rm6) bo3 {
+  main.round :is(r7lV, i5d) :is(MaXN, bo3) {
     padding-inline-end: calc(8px + 2 * 44px + 6px) !important;
   }
 
@@ -165,7 +165,7 @@
 /* Below 800px Lichess renders the moves as one row (`.col1-moves`): chips that scroll
  * sideways, the move buttons under them. */
 @media (max-width: 799.29px) {
-  main.round :is(i5d, rm6) .col1-moves {
+  main.round :is(r7lV, i5d) .col1-moves {
     display: flex !important;
     align-items: center;
     height: 44px;
@@ -173,11 +173,11 @@
     background: none !important;
   }
 
-  main.round :is(i5d, rm6) .col1-moves > .fbt {
+  main.round :is(r7lV, i5d) .col1-moves > .fbt {
     display: none !important;
   }
 
-  main.round :is(i5d, rm6) .col1-moves :is(aPp, l4x) {
+  main.round :is(r7lV, i5d) .col1-moves :is(DV2X, aPp) {
     display: flex !important;
     flex: 1 !important;
     align-items: center !important;
@@ -189,7 +189,7 @@
     scrollbar-width: none;
   }
 
-  main.round :is(i5d, rm6) .col1-moves :is(qZM, i5z, Z7yx, kwdb) {
+  main.round :is(r7lV, i5d) .col1-moves :is(UkxZ, qZM, aux8, Z7yx) {
     flex: none;
     min-height: 0 !important;
     padding: 5px 7px !important;
@@ -197,7 +197,7 @@
   }
 
   /* The result ends the row on one line, its words after it. */
-  main.round :is(i5d, rm6) .col1-moves .result-wrap {
+  main.round :is(r7lV, i5d) .col1-moves .result-wrap {
     display: flex !important;
     flex: none;
     align-items: baseline;
@@ -207,29 +207,29 @@
     white-space: nowrap;
   }
 
-  main.round :is(i5d, rm6) .col1-moves .result-wrap > p {
+  main.round :is(r7lV, i5d) .col1-moves .result-wrap > p {
     margin: 0 !important;
     padding: 0 !important;
   }
 
-  main.round :is(i5d, rm6) .col1-moves .result-wrap .result {
+  main.round :is(r7lV, i5d) .col1-moves .result-wrap .result {
     color: var(--ln-ext-text-strong);
     font-size: 15px;
     font-weight: 800;
   }
 
-  main.round :is(i5d, rm6) .col1-moves .result-wrap .status {
+  main.round :is(r7lV, i5d) .col1-moves .result-wrap .status {
     color: var(--ln-ext-text-dim);
     font-size: 13px;
   }
 
   /* The move times (game-over.css) need the list's column: none in a row. */
-  main.round :is(i5d, rm6) .col1-moves [data-ln-ext-time]::before,
-  main.round :is(i5d, rm6) .col1-moves [data-ln-ext-time]::after {
+  main.round :is(r7lV, i5d) .col1-moves [data-ln-ext-time]::before,
+  main.round :is(r7lV, i5d) .col1-moves [data-ln-ext-time]::after {
     content: none !important;
   }
 
-  main.round :is(i5d, rm6) .col1-moves :is(Z7yx, kwdb):is(.a1t, .active) {
+  main.round :is(r7lV, i5d) .col1-moves :is(aux8, Z7yx):is(.bfCf, .a1t) {
     border-radius: 6px;
     background: var(--ln-ext-accent) !important;
     color: var(--ln-ext-white) !important;
@@ -250,11 +250,11 @@
     );
   }
 
-  main.round :is(i5d, rm6) {
+  main.round :is(r7lV, i5d) {
     max-height: 320px;
   }
 
-  main.round :is(i5d, rm6) > :is(aPp, l4x) {
+  main.round :is(r7lV, i5d) > :is(DV2X, aPp) {
     min-height: 180px;
   }
 
@@ -266,7 +266,7 @@
     margin: 0 -40px 0 0 !important;
   }
 
-  main.round :is(i5d, rm6) bo3 {
+  main.round :is(r7lV, i5d) :is(MaXN, bo3) {
     padding-inline-end: 8px !important;
   }
 
@@ -316,7 +316,7 @@
     display: none;
   }
 
-  body.zenable main.round :is(i5d, rm6) bo3 {
+  body.zenable main.round :is(r7lV, i5d) :is(MaXN, bo3) {
     padding-inline-end: calc(8px + 3 * 44px + 2 * 6px) !important;
   }
 }

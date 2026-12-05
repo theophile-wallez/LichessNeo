@@ -24,7 +24,7 @@ const game = (own: Color | null): RatedGame => ({
 function page(orientation: Color, over = false): void {
   document.body.innerHTML = `<main class="round"><div class="round__app">
     <div class="round__app__board"><div class="cg-wrap orientation-${orientation}"></div></div>
-    <i5d><bo3><a class="fbt analysis" href=""></a></bo3></i5d>
+    <r7lV><MaXN><a class="fbt analysis" href=""></a></MaXN></r7lV>
     ${over ? '<div class="result-wrap"></div>' : ''}
   </div></main>`;
 }

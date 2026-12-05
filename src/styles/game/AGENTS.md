@@ -5,9 +5,11 @@ Lichess's pitfalls on the game page (`styles/game`, `content/game`,
 the root's [AGENTS.md](../../../AGENTS.md).
 
 - **Obfuscated tags.** The game move list's tag names change between Lichess
-  releases (now `i5d`, `aPp`, `qZM`, `Z7yx`, `bo3`, active class `a1t`):
+  releases (now `r7lV`, `DV2X`, `UkxZ`, `aux8`, `MaXN`, active class `bfCf`):
   `styles/game/move-list.css` lists old and new ones in `:is()`. If the move
-  list loses its style, find the new names in Lichess's round bundle.
+  list loses its style, find the new names in Lichess's round bundle (lila's
+  `ui/round/css/_constants.scss`). `content/layout/panel-tabs.ts` names
+  them too.
 - **Game over.** The end-of-game buttons are `.rcontrols > .follow-up`
   (rematch, new opponent, tournament, then the analysis link, always last).
   "New opponent" exists only for lobby and pool games; otherwise

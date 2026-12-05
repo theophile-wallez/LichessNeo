@@ -17,8 +17,8 @@ const chat = (lines: readonly string[]): string =>
   '</ol><input class="mchat__say" /></div></section>';
 
 const round = (side: string): string =>
-  '<main class="round"><div class="round__app"><i5d><aPp>' +
-  '<qZM>1</qZM><Z7yx>e4</Z7yx><Z7yx class="a1t">e5</Z7yx></aPp></i5d></div>' +
+  '<main class="round"><div class="round__app"><r7lV><DV2X>' +
+  '<UkxZ>1</UkxZ><aux8>e4</aux8><aux8 class="bfCf">e5</aux8></DV2X></r7lV></div>' +
   `<div class="round__side">${side}<div class="game__meta"></div></div></main>`;
 
 const analyse = (side: string): string =>

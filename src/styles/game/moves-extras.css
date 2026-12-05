@@ -28,7 +28,7 @@ main.round #voice-status-row {
   font-weight: 600;
 }
 
-html[data-ln-ext-has~='round-voice'] main.round :is(i5d, rm6) {
+html[data-ln-ext-has~='round-voice'] main.round :is(r7lV, i5d) {
   padding-top: var(--ln-ext-voice-h, 0px) !important;
 }
 
@@ -60,7 +60,7 @@ main.round .round__underboard > .crosstable:empty {
 
 /* Below 1020px the crosstable is the moves' only overlay at the bottom. */
 @media (max-width: 1019.98px) {
-  html[data-ln-ext-has~='round-crosstable'] main.round :is(i5d, rm6) {
+  html[data-ln-ext-has~='round-crosstable'] main.round :is(r7lV, i5d) {
     padding-bottom: var(--ln-ext-crosstable-h, 0px) !important;
   }
 }
