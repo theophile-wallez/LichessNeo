@@ -28,9 +28,10 @@ const USER = {
     puzzle: { games: 900, rating: 2600 },
   },
   seenAt: NOW - 3 * HOUR,
-  playTime: { total: 18 * 3600 },
   count: { win: 600, loss: 400, draw: 200 },
   profile: { fideRating: 2300, location: 'Lyon' },
+  // Lichess's own rows at the card's foot say it: the card doesn't repeat it.
+  playTime: { total: 18 * 3600 },
 };
 
 const HISTORY = [
@@ -128,12 +129,7 @@ describe('the hovered player’s own rows', () => {
     const card = await hover('cardone', { online: false });
     expect(fetches).toEqual(['/api/user/cardone']);
     const meta = texts(card, '.ln-ext-upt__meta > span');
-    expect(meta).toEqual([
-      'cardFide:2300',
-      'Lyon',
-      expect.stringMatching(/3/),
-      'cardPlayedHours:18',
-    ]);
+    expect(meta).toEqual(['cardFide:2300', 'Lyon', expect.stringMatching(/3/)]);
     expect(texts(card, '.ln-ext-upt__headline > *')).toEqual(['speedBlitz', '2410', '+23', '']);
     // The curve waits for the history, the record doesn't: it comes with the profile.
     expect(queryOne(card, '.ln-ext-upt__curve.ln-ext-upt__bone', HTMLElement)).not.toBeNull();
@@ -146,11 +142,7 @@ describe('the hovered player’s own rows', () => {
 
   it('say nothing of when they were last seen while Lichess shows them online', async () => {
     const card = await hover('cardtwo');
-    expect(texts(card, '.ln-ext-upt__meta > span')).toEqual([
-      'cardFide:2300',
-      'Lyon',
-      'cardPlayedHours:18',
-    ]);
+    expect(texts(card, '.ln-ext-upt__meta > span')).toEqual(['cardFide:2300', 'Lyon']);
   });
 
   it('ask for the rest once the pointer has stayed, and put each answer in', async () => {

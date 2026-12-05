@@ -36,7 +36,6 @@ const PerfsSchema = z.object({
 const CardUserSchema = z.object({
   perfs: PerfsSchema,
   seenAt: z.optional(z.number()),
-  playTime: z.optional(z.object({ total: z.number() })),
   count: z.optional(z.object({ win: z.number(), loss: z.number(), draw: z.number() })),
   profile: z.optional(
     z.object({ fideRating: z.optional(z.number()), location: z.optional(z.string()) }),

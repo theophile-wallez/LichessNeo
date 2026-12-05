@@ -27,7 +27,9 @@ const PAGE =
   '<div class="relay-tour__header__selectors">' +
   '<div class="mselect relay-tour__mselect relay-tour__round-select"></div></div></div>' +
   '<div class="relay-tour__header__image"></div></div>' +
-  '<div class="relay-tour__nav"><nav class="relay-tour__tabs"></nav></div>' +
+  '<div class="relay-tour__nav"><group class="radio"><div><input type="radio" checked>' +
+  '<label>Overview</label></div><div><input type="radio"><label>Boards</label></div>' +
+  '</group></div>' +
   '<div class="study__multiboard"></div></div></main></div>';
 
 /** The page at a window width, with the analysis layout's flags and ours. */
@@ -90,6 +92,19 @@ describe('a broadcast’s page', () => {
   it('hangs each picker’s menu from its own button', () => {
     render(1280);
     expect(styleOf('.relay-tour__mselect').position).toBe('relative');
+  });
+
+  // lila 750f113 drew the tabs as a radio group, which our rules for its buttons missed.
+  it('draws its tabs as a segmented control, the one picked raised', () => {
+    render(1280);
+    expect(styleOf('.relay-tour__nav group.radio').display).toBe('inline-flex');
+    expect(styleOf('.relay-tour__nav group.radio label').height).toBe('38px');
+    expect(styleOf('.relay-tour__nav input:checked + label').boxShadow).toContain('3px');
+  });
+
+  it('spreads its tabs over a phone’s width', () => {
+    render(390);
+    expect(styleOf('.relay-tour__nav group.radio > div').flexGrow).toBe('1');
   });
 
   it('puts the event before its games and chat below 1020px', () => {

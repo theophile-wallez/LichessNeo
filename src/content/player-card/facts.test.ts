@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { RatingHistory } from '#shared/rating-history.ts';
 import type { CardUser, RecentGame } from './api.ts';
-import { formOf, headlineOf, playedTime, shareOf, tallyOf, type GameResult } from './facts.ts';
+import { formOf, headlineOf, shareOf, tallyOf, type GameResult } from './facts.ts';
 
 const PLAYER: CardUser = {
   perfs: {
@@ -72,14 +72,6 @@ describe('their record', () => {
   it('is none for a player who has played none, or whom Lichess counts none for', () => {
     expect(tallyOf({ perfs: {}, count: { win: 0, loss: 0, draw: 0 } })).toBeNull();
     expect(tallyOf({ perfs: {} })).toBeNull();
-  });
-});
-
-describe('how long they’ve played', () => {
-  it('is hours past an hour, minutes under it, and nothing under a minute', () => {
-    expect(playedTime(18 * 3600 + 1800)).toEqual({ value: 18, unit: 'hour' });
-    expect(playedTime(25 * 60)).toEqual({ value: 25, unit: 'minute' });
-    expect(playedTime(42)).toBeNull();
   });
 });
 

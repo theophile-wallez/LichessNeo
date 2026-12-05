@@ -136,12 +136,6 @@ main.lobby .lobby__table {
   box-shadow: none !important;
 }
 
-/* The game setup dialog opens inside the table (not as a modal), so the table's z-index
-   traps it: raised, or the feed's pinned title drew over it. */
-main.lobby .lobby__table:has(.snab-modal-mask) {
-  z-index: 110;
-}
-
 /* Lichess adds a top margin below 1260px: the table must stay 140px tall (64px buttons,
    40px counters, 36px padding) to match the hero's reserve. */
 main.lobby .lobby__start {

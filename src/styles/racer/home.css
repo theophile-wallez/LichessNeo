@@ -202,7 +202,8 @@ main.racer-home > h1.box__top::before {
   margin: 0 !important;
 }
 
-/* The public race first, in the scene's warm color; a race with friends in glass. */
+/* The public race first, in the scene's warm color; a race with friends and the practice
+ * alone in glass. */
 .racer-home .button {
   display: inline-flex !important;
   flex-flow: row nowrap !important;
@@ -228,7 +229,7 @@ main.racer-home > h1.box__top::before {
     filter 0.15s !important;
 }
 
-.racer-home__create .button {
+.racer-home :is(.racer-home__create, .racer-home__practice) .button {
   background: #ffffff26 !important;
   box-shadow: inset 0 0 0 1px #ffffff40 !important;
   backdrop-filter: blur(6px);

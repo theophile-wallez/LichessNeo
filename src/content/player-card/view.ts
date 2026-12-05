@@ -11,7 +11,6 @@ import {
   formOf,
   FORM_GAMES,
   headlineOf,
-  playedTime,
   shareOf,
   tallyOf,
   type Headline,
@@ -57,9 +56,9 @@ function shownRating(speed: string, rating: number, chesscom: boolean): string {
   return RATING.format(equivalent ? equivalent.rating : Math.round(rating));
 }
 
-/** Who they are and when they last played: a dim line of what Lichess knows. */
+/** Who they are and when they last played: a dim line of what Lichess knows. Lichess's own
+ * rows at the card's foot say how long they've played. */
 function metaRow({ user, online, now }: CardData): SafeHtml | null {
-  const played = user.playTime ? playedTime(user.playTime.total) : null;
   // The green dot on their avatar already says they're here.
   const since = user.seenAt === undefined || online ? null : timeSince(user.seenAt, now);
   const items = listed([
@@ -68,11 +67,6 @@ function metaRow({ user, online, now }: CardData): SafeHtml | null {
       message('cardFide', RATING.format(user.profile.fideRating)),
     nonEmpty(user.profile?.location),
     since && SINCE.format(since.value, since.unit),
-    played &&
-      message(
-        played.unit === 'hour' ? 'cardPlayedHours' : 'cardPlayedMinutes',
-        NUMBER.format(played.value),
-      ),
   ]);
   if (items.length === 0) return null;
   return html`<div class="ln-ext-upt__meta">${items.map(item => html`<span>${item}</span>`)}</div>`;

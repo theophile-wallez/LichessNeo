@@ -36,9 +36,18 @@
   }
 }
 
-/* Align the panel with the board's top, as in a lesson. */
-.learn--run .learn__table {
-  align-self: start !important;
+/* Align the panel with the board's top, as in a lesson. Below 1260px Lichess stacks it over
+ * the stage list in `.learn__metadata`, a column whose width it must keep; from 1260px that box
+ * is `display: contents` and each takes a column of the grid. */
+.learn--run .learn__metadata {
+  align-self: start;
+  gap: 12px !important;
+}
+
+@media (min-width: 1259.3px) {
+  .learn--run .learn__table {
+    align-self: start !important;
+  }
 }
 
 /* The stage list: one card, categories as an accordion, each stage a row on a small tile. */
@@ -124,6 +133,14 @@
   color: var(--ln-ext-text-strong) !important;
 }
 
+/* Lichess's chevron, which turns as the category opens. */
+.learn__side-map .categ > h2 .chevron {
+  margin-inline-start: auto;
+  color: var(--ln-ext-text-dim) !important;
+  font-size: 11px !important;
+  transition: transform 0.2s !important;
+}
+
 .learn__side-map .categ_stages {
   display: flex;
   flex-direction: column;
@@ -192,6 +209,25 @@ html.light .learn__side-map .stage:not(.done, .active) img {
 .learn__side-map .stage.done::before {
   background: var(--ln-ext-btn-primary);
   box-shadow: var(--ln-ext-btn-primary-shadow);
+}
+
+/* A stage begun: its tile tinted with the accent it takes once done. */
+.learn__side-map .stage.ongoing:not(.done, .active)::before {
+  background: color-mix(in srgb, var(--ln-ext-accent) 28%, transparent);
+}
+
+/* How far a stage begun is ("3 / 7"), or a stage done's stars, at the row's end. */
+.learn__side-map .stage__summary {
+  margin-inline-start: auto;
+  padding: 0 !important;
+  color: var(--ln-ext-text-dim);
+  font-size: 12px !important;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.learn__side-map .stage__summary.stars icon {
+  font-size: 10px;
 }
 
 .learn__side-map .stage.active::before {

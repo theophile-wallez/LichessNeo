@@ -34,7 +34,6 @@ export const TAB_BARS: readonly TabBarKind[] = [
   kind('.tabs-horiz:not(.lobby__app > .tabs-horiz)', '*', '.active', 'line'),
   kind('.analyse__underboard__menu', 'button', '.active', 'line'),
   kind('.auth .auth-tabs', 'a', '.active', 'pill'),
-  kind('.relay-tour__tabs', 'button', '.active', 'pill'),
   kind(
     'main.opening .opening__panels > .tab-list',
     '.tab-list__tab',

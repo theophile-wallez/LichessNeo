@@ -85,12 +85,15 @@
     padding-top: 12px;
   }
 
-  main.analyse.has-relay-tour .relay-tour__tabs {
+  main.analyse.has-relay-tour .relay-tour__nav group.radio {
     flex: 1 1 100%;
   }
 
-  main.analyse.has-relay-tour .relay-tour__tabs > :is(button, a) {
+  main.analyse.has-relay-tour .relay-tour__nav group.radio > div {
     flex: 1 0 auto;
+  }
+
+  main.analyse.has-relay-tour .relay-tour__nav group.radio label {
     padding: 0 12px !important;
   }
 

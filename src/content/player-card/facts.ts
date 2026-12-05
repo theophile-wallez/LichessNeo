@@ -52,19 +52,6 @@ export function tallyOf(user: CardUser): Tally | null {
 /** A share of the tally, as a whole percentage. */
 export const shareOf = (part: number, total: number): number => Math.round((part / total) * 100);
 
-export interface Played {
-  readonly value: number;
-  readonly unit: 'hour' | 'minute';
-}
-
-/** How long they've played, in hours, or in minutes under an hour; null below a minute. */
-export function playedTime(seconds: number): Played | null {
-  const hours = Math.floor(seconds / 3600);
-  if (hours >= 1) return { value: hours, unit: 'hour' };
-  const minutes = Math.floor(seconds / 60);
-  return minutes >= 1 ? { value: minutes, unit: 'minute' } : null;
-}
-
 export type GameResult = 'win' | 'draw' | 'loss';
 
 export interface FormGame {

@@ -1,7 +1,7 @@
 /* ---- The streamers' list --- */
 
 /* A row per streamer: the picture as a round avatar, ringed in red while live, the name and
- * language, what's on, the headline, and the platforms on the right. Live first, then the
+ * language, the platforms and what's on, then the headline. Live first, then the
  * others under titles of ours (content/pages/streamer-sections.ts). The row's overlay link
  * still covers it whole. */
 
@@ -98,10 +98,10 @@
   position: relative;
   display: grid !important;
   grid-template:
-    'picture title services' auto
-    'picture on services' auto
-    'picture headline services' auto
-    / 72px minmax(0, 1fr) auto;
+    'picture title' auto
+    'picture on' auto
+    'picture headline' auto
+    / 72px minmax(0, 1fr);
   align-items: center;
   gap: 3px 16px;
   margin: 0 !important;
@@ -130,9 +130,15 @@
   display: contents !important;
 }
 
-.streamer-list .streamer .picture {
+/* Lichess hides the picture on narrow windows, and puts a ribbon over it while live. */
+.streamer-list .streamer .thumbnail-wrapper {
   display: block !important;
   grid-area: picture;
+  margin: 0 !important;
+}
+
+.streamer-list .streamer .picture {
+  display: block !important;
   width: 72px !important;
   height: 72px !important;
   margin: 0 !important;
@@ -147,7 +153,7 @@
 }
 
 /* Live shows in the ring and the section's title: no ribbon. */
-.streamer-list .live-ribbon {
+.streamer-list .thumbnail-wrapper > .live {
   display: none !important;
 }
 
@@ -194,13 +200,20 @@
   opacity: 1 !important;
 }
 
+/* The platforms, then what's on or when the streamer was last seen, on one line. */
 .streamer-list .streamer .ats {
+  display: flex !important;
   grid-area: on;
+  flex-wrap: nowrap !important;
+  align-items: center;
+  gap: 10px !important;
   min-width: 0;
   margin: 0 !important;
 }
 
 .streamer-list .streamer .ats .at {
+  flex: 0 1 auto;
+  min-width: 0;
   margin: 0 !important;
   overflow: hidden;
   color: var(--ln-ext-text) !important;
@@ -225,48 +238,33 @@
   white-space: nowrap;
 }
 
-/* The platforms as chips in their colors, in place of their bare addresses. */
+/* The platforms as chips in their colors. Lichess hides them below its large layout. */
 .streamer-list .streamer .services {
   display: flex !important;
-  grid-area: services;
-  flex-wrap: wrap;
-  justify-content: flex-end;
+  flex: none;
   gap: 6px;
   margin: 0 !important;
 }
 
 .streamer-list .streamer .service {
-  margin: 0 !important;
-  padding: 0 !important;
-  font-size: 0 !important;
-}
-
-.streamer-list .streamer .service::before {
-  display: inline-flex;
+  display: inline-flex !important;
   align-items: center;
   height: 22px;
-  padding: 0 9px;
-  border-radius: 7px;
-  background: color-mix(in srgb, var(--ln-ext-service) 16%, transparent);
-  color: color-mix(in srgb, var(--ln-ext-service) 80%, var(--ln-ext-text-strong));
-  font: 800 11.5px var(--ln-ext-font);
+  margin: 0 !important;
+  padding: 0 9px !important;
+  border: none !important;
+  border-radius: 7px !important;
+  background: color-mix(in srgb, var(--ln-ext-service) 16%, transparent) !important;
+  color: color-mix(in srgb, var(--ln-ext-service) 80%, var(--ln-ext-text-strong)) !important;
+  font: 800 11.5px var(--ln-ext-font) !important;
 }
 
-/* The platforms' own names and colors. */
 .streamer-list .streamer .service.twitch {
   --ln-ext-service: var(--ln-ext-purple);
 }
 
-.streamer-list .streamer .service.twitch::before {
-  content: 'Twitch';
-}
-
 .streamer-list .streamer .service.youtube {
   --ln-ext-service: var(--ln-ext-red);
-}
-
-.streamer-list .streamer .service.youtube::before {
-  content: 'YouTube';
 }
 
 /* The profile link repeats the name. */
@@ -302,7 +300,6 @@
     grid-template:
       'picture title' auto
       'picture on' auto
-      'picture services' auto
       / 56px minmax(0, 1fr);
     column-gap: 12px;
     padding: 10px 12px !important;
@@ -317,8 +314,9 @@
     display: none !important;
   }
 
-  .streamer-list .streamer .services {
-    justify-content: flex-start;
-    margin-top: 4px !important;
+  /* What's on wraps under the platforms. */
+  .streamer-list .streamer .ats {
+    flex-wrap: wrap !important;
+    row-gap: 4px !important;
   }
 }

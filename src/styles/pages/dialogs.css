@@ -1,8 +1,7 @@
 /* ---- Dialogs --- */
 
 /* Modals: blurred backdrop, rounded card, close button inside the corner. */
-dialog::backdrop,
-.snab-modal-mask {
+dialog::backdrop {
   background: var(--ln-ext-shade-45) !important;
   -webkit-backdrop-filter: blur(6px);
   backdrop-filter: blur(6px);

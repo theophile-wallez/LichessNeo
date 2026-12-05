@@ -1,7 +1,8 @@
 /* ---- Inside a stage, below 1020px --- */
 
 /* Phones and tablets held upright: one column, the board and the stage's coach card on the
-   first screen, the stage list under them. */
+   first screen, the stage list under them. Lichess stacks those two in `.learn__metadata`,
+   its grid's `right` area. */
 @media (max-width: 1019.98px) {
   .learn--run {
     --ln-ext-board: min(
@@ -11,7 +12,7 @@
 
     grid-template-columns: var(--ln-ext-board) !important;
     grid-template-rows: none !important;
-    grid-template-areas: 'main' 'table' 'side' !important;
+    grid-template-areas: 'main' 'right' !important;
     justify-content: center;
     gap: 12px !important;
     padding: 8px 0 32px;
@@ -32,13 +33,6 @@
     );
 
     grid-template-columns: var(--ln-ext-board) minmax(300px, 400px) !important;
-    grid-template-rows: auto 1fr !important;
-    grid-template-areas:
-      'main table'
-      'main side' !important;
-  }
-
-  .learn--run .learn__side {
-    align-self: start;
+    grid-template-areas: 'main right' !important;
   }
 }

@@ -1717,12 +1717,6 @@
   "cardFide": {
     "message": "FIDE $1"
   },
-  "cardPlayedHours": {
-    "message": "$1 h de jeu"
-  },
-  "cardPlayedMinutes": {
-    "message": "$1 min de jeu"
-  },
   "cardTop": {
     "message": "top $1 %"
   },

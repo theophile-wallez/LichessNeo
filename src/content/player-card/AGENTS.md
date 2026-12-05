@@ -27,3 +27,7 @@ root's [AGENTS.md](../../../AGENTS.md).
   signed-in visitor has played, on any page, not just a game's — a row of
   ours from `/api/crosstable` only repeated it, so there is none.
   `styles/powertip/actions.css` gives Lichess's own the card's look.
+- **Lichess says how long they've played.** Since lila 62f07b8 the card's foot
+  (`.upt__details`) is a row per fact: games played, time spent playing,
+  joined. Our meta line leaves the time out, though `/api/user` still sends
+  `playTime`.

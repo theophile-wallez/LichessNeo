@@ -36,21 +36,26 @@ main.analyse.has-relay-tour .relay-tour__nav {
   background: var(--ln-ext-bg-page);
 }
 
-main.analyse.has-relay-tour .relay-tour__tabs {
+/* Lichess's radio group, a segmented control here: each tab a div with its radio and label. */
+main.analyse.has-relay-tour .relay-tour__nav group.radio {
   display: inline-flex !important;
   flex-wrap: nowrap !important;
   gap: 2px !important;
   max-width: 100%;
   overflow-x: auto;
-  padding: 4px;
-  border: 1px solid var(--ln-ext-card-border);
-  border-radius: 12px;
-  background: var(--ln-ext-bg-panel-dark);
+  padding: 4px !important;
+  border: 1px solid var(--ln-ext-card-border) !important;
+  border-radius: 12px !important;
+  background: var(--ln-ext-bg-panel-dark) !important;
+  box-shadow: none !important;
   scrollbar-width: none;
 }
 
-main.analyse.has-relay-tour .relay-tour__tabs > :is(button, a) {
+main.analyse.has-relay-tour .relay-tour__nav group.radio > div {
   flex: none;
+}
+
+main.analyse.has-relay-tour .relay-tour__nav group.radio label {
   height: 38px;
   padding: 0 18px !important;
   border: none !important;
@@ -60,28 +65,29 @@ main.analyse.has-relay-tour .relay-tour__tabs > :is(button, a) {
   color: var(--ln-ext-text-dim) !important;
   font-size: 14px;
   font-weight: 700;
+  text-shadow: none !important;
   transition:
     background-color 0.15s,
     color 0.15s !important;
 }
 
-main.analyse.has-relay-tour .relay-tour__tabs > :is(button, a):hover {
+main.analyse.has-relay-tour .relay-tour__nav group.radio label:hover {
   background: var(--ln-ext-lift-4) !important;
   color: var(--ln-ext-text-strong) !important;
 }
 
-main.analyse.has-relay-tour .relay-tour__tabs > button.active {
+main.analyse.has-relay-tour .relay-tour__nav group.radio input:checked + label {
   background: var(--ln-ext-bg-raised) !important;
   box-shadow: 0 1px 3px var(--ln-ext-shade-50) !important;
   color: var(--ln-ext-text-strong) !important;
 }
 
 /* The raised tab slides (see "Sliding tabs" in theme/). */
-main.analyse.has-relay-tour .relay-tour__tabs[data-ln-ext-tabs] {
+main.analyse.has-relay-tour .relay-tour__nav group.radio[data-ln-ext-tabs] {
   --ln-ext-tab-radius: 8px;
 }
 
-main.analyse.has-relay-tour .relay-tour__tabs[data-ln-ext-tabs] > button.active {
+main.analyse.has-relay-tour .relay-tour__nav group.radio[data-ln-ext-tabs] input:checked + label {
   background: transparent !important;
   box-shadow: none !important;
 }

@@ -1,32 +1,40 @@
-/* ---- Games, joined, score --- */
+/* ---- Games, time played, joined, score --- */
 
-/* Lichess puts the actions above this line; the order values keep them last. */
+/* Lichess puts the actions above these rows; the order values keep them last. A row each: its
+ * name, dim, and its value, without Lichess's stripes. */
 #powerTip .upt__details {
   order: 3;
-  display: flex;
-  align-items: center;
-  justify-content: flex-start !important;
-  flex-wrap: wrap;
-  gap: 0 6px;
+  display: flex !important;
+  flex-direction: column;
+  gap: 3px;
   padding: 0 var(--ln-ext-upt-pad);
   color: var(--ln-ext-text-dim);
-  font-size: 12.5px;
+  font-size: 12.5px !important;
   font-weight: 600;
 }
 
-#powerTip .upt__details > span {
+#powerTip :is(.upt__details__row, .upt__details__marks) {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
   padding: 0 !important;
+  background: none !important;
 }
 
-#powerTip .upt__details > span:not(:first-child, .upt__details__marks)::before {
-  content: '·';
-  margin-inline-end: 6px;
+#powerTip :is(.upt__details__row, .upt__details__marks) > span:first-child {
+  color: inherit !important;
+  opacity: 1 !important;
 }
 
-#powerTip .upt__details .upt__details__marks {
-  margin-inline-start: auto;
+#powerTip .upt__details__row > span:last-child {
+  color: var(--ln-ext-text);
+}
+
+/* A moderator's marks, as Lichess's red badges. */
+#powerTip .upt__details__marks icon {
   padding: 1px 6px !important;
-  border-radius: 4px;
+  border-radius: 4px !important;
   font-size: 11px;
 }
 

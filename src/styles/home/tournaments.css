@@ -187,6 +187,25 @@ main.lobby .lobby__support-link[href$='/swag'] icon::before {
   color: var(--ln-ext-accent-hover) !important;
 }
 
+/* In December the recap takes the swag's place, with a sparkle of its own in place of an icon:
+ * a tile like the others', which stays still, and no gradient behind the card. */
+main.lobby .lobby__support-link--recap .lobby__support-link__sparkle {
+  box-sizing: border-box;
+  flex: none;
+  width: 56px;
+  height: 56px;
+  margin: 0 !important;
+  padding: 14px;
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--ln-ext-purple) 15%, transparent);
+  color: var(--ln-ext-purple) !important;
+  transform: none !important;
+}
+
+main.lobby .lobby__support-link--recap .lobby__support-link__text {
+  color: inherit !important;
+}
+
 main.lobby .lobby__support-link strong {
   color: var(--ln-ext-text-strong);
   font-size: 17px;

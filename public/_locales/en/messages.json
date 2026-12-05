@@ -2222,14 +2222,6 @@
     "message": "FIDE $1",
     "description": "The hover card's FIDE rating; $1 is the rating."
   },
-  "cardPlayedHours": {
-    "message": "$1 h played",
-    "description": "How long the player has played, in hours; $1 is the number."
-  },
-  "cardPlayedMinutes": {
-    "message": "$1 min played",
-    "description": "How long the player has played, under an hour; $1 is the number of minutes."
-  },
   "cardTop": {
     "message": "top $1 %",
     "description": "Where their rating stands among that speed's players; $1 is a percentage."
