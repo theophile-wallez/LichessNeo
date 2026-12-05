@@ -53,6 +53,8 @@ const FLAGS: Readonly<Record<string, string>> = {
   'puzzle-session': 'main.puzzle > .puzzle__session',
   storm: 'main > .storm',
   'storm-play': 'main > .storm--play',
+  // The keyboard move input, there with Lichess's pref for it (lila 95e75db).
+  'storm-keyboard': 'main > .storm--play > .keyboard-move',
   swiss: 'main.swiss',
   tour: 'main.tour',
   simul: 'main.simul',

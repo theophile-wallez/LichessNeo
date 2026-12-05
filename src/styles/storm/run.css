@@ -52,6 +52,17 @@ html[data-ln-ext-has~='storm'] main {
     margin-bottom: 0 !important;
   }
 
+  /* The keyboard move input, under the panel: nothing goes under the board. */
+  html[data-ln-ext-has~='storm-keyboard'] #main-wrap > main {
+    grid-template-rows: 1fr repeat(4, auto);
+    grid-template-areas:
+      'board side'
+      'board kb-move'
+      'board scores'
+      'board high'
+      'board about';
+  }
+
   main > .storm--play {
     display: contents !important;
   }

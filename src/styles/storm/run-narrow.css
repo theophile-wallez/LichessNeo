@@ -17,6 +17,11 @@
     padding: 8px 0 32px;
   }
 
+  /* The keyboard move input between the board and the panel, as Lichess has it. */
+  html[data-ln-ext-has~='storm-keyboard'] #main-wrap > main {
+    grid-template-areas: 'board' 'kb-move' 'side' 'scores' 'high' 'about';
+  }
+
   main > .storm--play {
     display: contents !important;
   }
@@ -68,6 +73,16 @@
     grid-template-rows: 1fr repeat(3, auto);
     grid-template-areas:
       'board side'
+      'board scores'
+      'board high'
+      'board about';
+  }
+
+  html[data-ln-ext-has~='storm-keyboard'] #main-wrap > main {
+    grid-template-rows: 1fr repeat(4, auto);
+    grid-template-areas:
+      'board side'
+      'board kb-move'
       'board scores'
       'board high'
       'board about';
