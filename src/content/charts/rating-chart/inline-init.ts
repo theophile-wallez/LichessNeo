@@ -1,6 +1,6 @@
 import { queryAll } from '#shared/dom.ts';
 
-// A rating's stats page doesn't use #page-init-data: it passes the module its
+// A rating's stats page doesn't use the init data script: it passes the module its
 // data in the call itself, as a JS object around a JSON array, in a script
 // that stays in the page:
 // loadEsm('chart.ratingHistory',{init:{data:[…],singlePerfName:'Blitz'}})

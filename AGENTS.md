@@ -30,7 +30,7 @@ back. `pnpm check` enforces much of what follows; the rest is on you.
 - Strict TypeScript. Never `any`, never a type assertion (`as`, `<T>x`, `!`;
   `as const` is fine), never `@ts-ignore` or a lint-disable comment.
 - Every piece of data from outside (JSON, fetch responses, `postMessage`,
-  storage, `#page-init-data`, Lichess's globals) is validated with a
+  storage, the page's init data, Lichess's globals) is validated with a
   zod/mini schema (`import { z } from 'zod/mini'`), and its type is
   `z.infer` of that schema, not written by hand. Read it with `parseJson`,
   `readStored` / `readStoredJson`.
@@ -680,11 +680,12 @@ link to it, and a line here). The rest hold everywhere:
   more letters. Lichess redirects the older `/<id>/<color>`, so no page stays
   there. Tell a game's page from its path through `#shared/game-path.ts`,
   never by an id at the path's root.
-- **`#page-init-data`.** A page's module data is inlined there as JSON (the
-  rating stats page also passes its chart data in
-  `loadEsm('chart.ratingHistory', …)`), and Lichess removes the element once
-  read. Capture the node while the page parses (`#shared/page-init-data.ts`);
-  its text stays readable after removal.
+- **The page's init data.** A page's module data is inlined as JSON in its one
+  `script[type="application/json"]`, whose id Lichess draws at random for each
+  page (it was `#page-init-data`; the rating stats page also passes its chart
+  data in `loadEsm('chart.ratingHistory', …)`), and Lichess removes the
+  element once read. Capture the node while the page parses
+  (`#shared/page-init-data.ts`); its text stays readable after removal.
 - **A transparent box still clips.** Lichess's `.box` (and `.lobby__side`…)
   have `overflow: hidden`: once transparent, the clip still cuts hover
   shadows and focus rings, and it traps `position: sticky`. Add

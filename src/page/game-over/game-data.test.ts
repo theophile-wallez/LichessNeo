@@ -41,6 +41,16 @@ describe('readFinishedGame', () => {
     });
   });
 
+  // lila 71d8fa8 draws the element's id at random, after a JSON-LD script on some pages.
+  it('reads the data under the id Lichess draws for each page', () => {
+    const drawn = page('resign', 'black').replace(
+      '<script type="application/json" id="page-init-data">',
+      '<script type="application/ld+json">{}</script><script type="application/json" id="Qw7Lp2Xa">',
+    );
+    expect(readFinishedGame(drawn)).toEqual(readFinishedGame(page('resign', 'black')));
+    expect(readFinishedGame(drawn)?.game.status.name).toBe('resign');
+  });
+
   it('finds nothing in another page', () => {
     expect(readFinishedGame('<html><body>Too many requests</body></html>')).toBeNull();
     expect(readFinishedGame(page('resign').replace('treeParts', 'steps'))).toBeNull();

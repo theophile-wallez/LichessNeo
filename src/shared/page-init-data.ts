@@ -1,12 +1,23 @@
 import { isParsing } from './dom.ts';
 
-// Lichess inlines the data of each page's module in <script id="page-init-data">
-// and removes the element once the module has read it. We hold on to the node
-// while the page parses, as its text stays readable after Lichess removes it.
+// Lichess inlines the data of each page's module in its one <script type="application/json">
+// and removes the element once the module has read it. Its id, `page-init-data` until
+// December 2026, is now drawn at random for each page (lila 71d8fa8). We hold on to the
+// node while the page parses, as its text stays readable after Lichess removes it.
 // The text is only complete at DOMContentLoaded: the element ends the page, so
 // it can arrive split across network chunks.
 
-const ID = 'page-init-data';
+const SELECTOR = "script#page-init-data, script[type='application/json']";
+
+const findNode = (): Element | null => document.querySelector(SELECTOR);
+
+// The parser adds the script as a node of its own: look at what came in, not the whole page.
+const addedNode = (records: readonly MutationRecord[]): Element | null => {
+  for (const record of records)
+    for (const added of record.addedNodes)
+      if (added instanceof Element && added.matches(SELECTOR)) return added;
+  return null;
+};
 
 type Reader = (text: string | null) => void;
 
@@ -15,11 +26,13 @@ let readers: Reader[] | null = null;
 
 function watch(): void {
   readers = [];
-  const observer = new MutationObserver(() => {
-    node = document.getElementById(ID);
+  // A script that came in before the watch began.
+  node = findNode();
+  const observer = new MutationObserver(records => {
+    node = addedNode(records);
     if (node) observer.disconnect();
   });
-  observer.observe(document, { childList: true, subtree: true });
+  if (!node) observer.observe(document, { childList: true, subtree: true });
   document.addEventListener(
     'DOMContentLoaded',
     () => {
@@ -49,7 +62,7 @@ function watch(): void {
  */
 export function readPageInitData(read: Reader): void {
   if (!isParsing()) {
-    read(document.getElementById(ID)?.textContent ?? null);
+    read(findNode()?.textContent ?? null);
     return;
   }
   if (readers === null) watch();

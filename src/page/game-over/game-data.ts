@@ -54,8 +54,10 @@ export function roundFinishedGame(initData: string | null): FinishedGame | null 
   return { game: round.data.game, treeParts };
 }
 
-// The init data is JSON in a script element, which can't hold `</script>`.
-const INIT_DATA = /<script[^>]*\bid="page-init-data"[^>]*>([\s\S]*?)<\/script>/;
+// The init data is JSON in the page's one `application/json` script, which can't hold
+// `</script>`. Its id, once `page-init-data`, is now drawn at random (#shared/page-init-data.ts).
+const INIT_DATA =
+  /<script\b[^>]*\b(?:type="application\/json"|id="page-init-data")[^>]*>([\s\S]*?)<\/script>/;
 
 /** The game in a finished game's init data, or null for any other page's. */
 export const parseFinishedGame = (initData: string | null | undefined): FinishedGame | null =>
