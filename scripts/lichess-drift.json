@@ -1,0 +1,20 @@
+{
+  "reviewed": "2d17a3c311480ba8a37afbe0bbf488bc31563453",
+  "allowed": {
+    "i5d": "The round's previous move list tag (lila 7170e95), kept for tabs on Lichess's former release: drop it in 2027.",
+    "aPp": "The round's previous move rows tag (lila 7170e95): drop it in 2027.",
+    "qZM": "The round's previous move number tag (lila 7170e95): drop it in 2027.",
+    "Z7yx": "The round's previous move tag (lila 7170e95): drop it in 2027.",
+    "bo3": "The round's previous buttons tag (lila 7170e95): drop it in 2027.",
+    "a1t": "The round's previous active move class (lila 7170e95): drop it in 2027.",
+    "page-init-data": "The init data's former id (lila 71d8fa8), matched until Lichess's server serves the random one everywhere.",
+    "calendar-mselect--top": "lila builds it from a prefix (modules/ui/src/main/ui/bits.scala).",
+    "calendar-mselect--bottom": "lila builds it from a prefix (modules/ui/src/main/ui/bits.scala).",
+    "calendar-mselect__selects": "lila builds it from a prefix (modules/ui/src/main/ui/bits.scala).",
+    "icon-caret": "multiple-select's, the insights' pickers (an npm package lila bundles).",
+    "group-label": "multiple-select's, the insights' pickers (an npm package lila bundles).",
+    "lpv__player__name": "lichess-pgn-viewer's (an npm package lila bundles).",
+    "lpv__player__rating": "lichess-pgn-viewer's (an npm package lila bundles).",
+    "numInput": "flatpickr's, the date pickers (an npm package lila bundles)."
+  }
+}

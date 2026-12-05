@@ -9,7 +9,7 @@ the root's [AGENTS.md](../../../AGENTS.md).
   `styles/game/move-list.css` lists old and new ones in `:is()`. If the move
   list loses its style, find the new names in Lichess's round bundle (lila's
   `ui/round/css/_constants.scss`). `content/layout/panel-tabs.ts` names
-  them too.
+  them too, and `pnpm lichess:drift` says when they change.
 - **Game over.** The end-of-game buttons are `.rcontrols > .follow-up`
   (rematch, new opponent, tournament, then the analysis link, always last).
   "New opponent" exists only for lobby and pool games; otherwise

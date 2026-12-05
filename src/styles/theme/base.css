@@ -304,8 +304,7 @@ html.light :is(.button.active, .btn-rack__btn.active) {
 .page-menu__content,
 .lobby__app,
 .lobby__side,
-.round__side .game__meta,
-.puzzle__side .puzzle__side__box {
+.round__side .game__meta {
   border-radius: 6px;
   box-shadow: none !important;
 }

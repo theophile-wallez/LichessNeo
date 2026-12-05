@@ -300,9 +300,3 @@
 .user-show .crosstable {
   margin: 16px !important;
 }
-
-/* The advanced search form, on the search filter. */
-.user-show .search__tools,
-.user-show .box__pad:has(.search__tools) {
-  padding: 16px !important;
-}

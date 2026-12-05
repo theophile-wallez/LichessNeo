@@ -258,11 +258,13 @@ hold:
 | `pnpm test:e2e:fast`            | the same, without the `@slow` ones (the engine's)                                |
 | `pnpm test:firefox`             | Firefox smoke test of `dist/firefox` (after `pnpm build --target firefox`)       |
 | `pnpm lichess:login`            | signs a kept Chromium profile in to lichess.org, by hand, for signed-in checks   |
+| `pnpm lichess:drift`            | our selectors against lila's source: names Lichess dropped, commits to review    |
 | `pnpm lint:fix` / `pnpm format` | fix what oxlint and oxfmt can                                                    |
 | `pnpm package`                  | release zips of every target into `dist/`, plus the sources zip                  |
 | `pnpm store:render`             | renders the store images and the extension icons from `store/templates`          |
 | `pnpm icons`                    | writes `public/img/hugeicons`, the Hugeicons the CSS names                       |
 | `/issue`                        | (Claude Code) a bug report to a GitHub issue, a fix on its branch, then a ship   |
+| `/lichess-drift`                | (Claude Code) what Lichess changed since the last review, fixed, then marked     |
 | `/ci`                           | (Claude Code) starts the release of `main`: the CI, then a GitHub release        |
 | `/ci-publish`                   | (Claude Code) tags `main` `store-<version>`, which sends it to the stores        |
 
@@ -286,7 +288,9 @@ hold:
   `sounds/boxwood` (the Boxwood set's takes), beside the bundled packages'
   licenses (`scripts/lib/licenses.ts`).
 - `scripts/`: build, package, typecheck, source rules, version, icons, store
-  image rendering, store publishing, the example pack's zip and samples.
+  image rendering, store publishing, the example pack's zip and samples, the
+  check against Lichess's source (`lichess-drift.ts`, its state in
+  `lichess-drift.json`).
 - `playground/`: the mascots' playground (`pnpm playground`), a page apart
   from the extension and never bundled into it: each coach and the robot on
   a stage, their colors, skin, fur and moods to change, their moves to play.
@@ -608,6 +612,15 @@ area it works on first:
 A new pitfall of one area goes in its file (a new one gets a `CLAUDE.md`
 link to it, and a line here). The rest hold everywhere:
 
+- **Lichess changes under us.** It renames classes, rotates the game's move
+  list tags every few months, draws ids at random and wraps boxes in new ones,
+  and a rule that misses fails silently. `pnpm lichess:drift` (`/lichess-drift`)
+  holds our selectors against lila's `master`, cloned beside the main checkout,
+  a few days ahead of lichess.org: it fails on a name lila dropped, and lists
+  lila's commits since the last review that changed markup we style. CI runs
+  its first half. Prefer what lasts: a structure or an element's type
+  (`script[type='application/json']`, the round's one `a.analysis`) over an
+  id or an obfuscated name.
 - **Coordinates.** Lichess swaps `body.coords-out` for `coords-in` while its
   eval gauge shows (`forceInnerCoords`), so only the `<body>` the server sent
   says the user's pick: `content/layout/lichess-prefs.ts` copies an inside

@@ -6,8 +6,7 @@
   gap: 16px;
 }
 
-.coach-list__main .list > .pager,
-.coach-list__main .list > .infinite-scroll__loading {
+.coach-list__main .list > .pager {
   grid-column: 1 / -1;
 }
 
