@@ -59,7 +59,10 @@ jobs:
             cat "$RUNNER_TEMP/drift.md"
             printf '\n\n---\n'
             printf 'Updated by [the Lichess drift workflow](%s/%s/actions/runs/%s). ' "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID"
-            printf 'Review it with `/lichess-drift`, then `pnpm lichess:drift --mark`: the next clean run closes this issue.\n'
+            # A quoted heredoc: its backticks are Markdown, not a command.
+            cat <<'NOTE'
+          Review it with `/lichess-drift`, then `pnpm lichess:drift --mark`: the next clean run closes this issue.
+          NOTE
           } > "$RUNNER_TEMP/body.md"
           gh label create "$LABEL" --repo "$GITHUB_REPOSITORY" --color d4c5f9 --description 'Lichess changed markup we style' 2>/dev/null || true
           if [ -n "$open" ]; then
