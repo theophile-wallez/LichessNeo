@@ -7,7 +7,10 @@ Lichess renames classes, rotates the game's move list tags, wraps boxes in new
 ones, and our rules miss them silently. `pnpm lichess:drift` holds our selectors
 against lila's `master`, a few days ahead of lichess.org, so a change shows
 before a page breaks. lila is cloned beside the main checkout (`../lila`);
-`--lila <dir>` points elsewhere.
+`--lila <dir>` points elsewhere. A daily workflow (`.github/workflows/lichess-drift.yml`)
+runs the same check and keeps an issue labeled `lichess-drift` open while there is
+something to review: its body is the report, and it closes itself on the first clean
+run after the review is marked.
 
 ## 1. Run it
 
@@ -52,5 +55,7 @@ both markups work.
 Each break goes the `/issue` way: a GitHub issue, a draft the user sees, then
 tests and a ship. Once every listed commit has been looked at, run
 `pnpm lichess:drift --mark` and commit `scripts/lichess-drift.json` with the
-fixes (or alone, when nothing needed one). Tell the user what changed on
+fixes (or alone, when nothing needed one). Once that's on `main`, the next daily
+run closes the `lichess-drift` issue; reference it in the commit (`Refs #<n>`), not
+`Fixes`, as the run closes it. Tell the user what changed on
 Lichess's side, what broke, and what you fixed.

@@ -1,0 +1,73 @@
+# Holds our selectors against lila's master every morning (scripts/lichess-drift.ts), a few
+# days ahead of lichess.org, and keeps one issue labeled lichess-drift open while there is
+# something to look at: names Lichess dropped, or its commits since the last review that
+# changed markup we style. The issue closes itself once a run comes back clean, after the
+# review is marked (`pnpm lichess:drift --mark`). /lichess-drift walks through one.
+name: Lichess drift
+
+on:
+  schedule:
+    - cron: '17 5 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: lichess-drift
+  cancel-in-progress: true
+
+jobs:
+  drift:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ github.token }}
+      LABEL: lichess-drift
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+
+      # History from a month before the commit last reviewed, where the commits to review start:
+      # a branch merged since may hold older commits. No checkout: the check reads git alone.
+      - name: Clone lila
+        run: |
+          reviewed=$(node -p 'require("./scripts/lichess-drift.json").reviewed')
+          date=$(gh api "repos/lichess-org/lila/commits/$reviewed" --jq .commit.committer.date)
+          since=$(date -u -d "@$(( $(date -u -d "$date" +%s) - 30 * 86400 ))" +%Y-%m-%dT%H:%M:%SZ)
+          git clone --quiet --no-checkout --shallow-since="$since" https://github.com/lichess-org/lila.git "$RUNNER_TEMP/lila"
+
+      - name: Check
+        id: check
+        run: |
+          status=0
+          pnpm lichess:drift --lila "$RUNNER_TEMP/lila" --offline --report "$RUNNER_TEMP/drift.md" || status=$?
+          if [ -f "$RUNNER_TEMP/drift.md" ]; then cat "$RUNNER_TEMP/drift.md" >> "$GITHUB_STEP_SUMMARY"; fi
+          echo "status=$status" >> "$GITHUB_OUTPUT"
+
+      - name: Keep the issue
+        run: |
+          open=$(gh issue list --repo "$GITHUB_REPOSITORY" --label "$LABEL" --state open --json number --jq '.[0].number // empty')
+          if [ ! -f "$RUNNER_TEMP/drift.md" ]; then
+            if [ -n "$open" ]; then gh issue close "$open" --repo "$GITHUB_REPOSITORY" --comment 'Lichess drift came back clean.'; fi
+            exit 0
+          fi
+          {
+            cat "$RUNNER_TEMP/drift.md"
+            printf '\n\n---\n'
+            printf 'Updated by [the Lichess drift workflow](%s/%s/actions/runs/%s). ' "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID"
+            printf 'Review it with `/lichess-drift`, then `pnpm lichess:drift --mark`: the next clean run closes this issue.\n'
+          } > "$RUNNER_TEMP/body.md"
+          gh label create "$LABEL" --repo "$GITHUB_REPOSITORY" --color d4c5f9 --description 'Lichess changed markup we style' 2>/dev/null || true
+          if [ -n "$open" ]; then
+            gh issue edit "$open" --repo "$GITHUB_REPOSITORY" --body-file "$RUNNER_TEMP/body.md"
+          else
+            gh issue create --repo "$GITHUB_REPOSITORY" --label "$LABEL" --title 'Lichess changed markup we style' --body-file "$RUNNER_TEMP/body.md"
+          fi
+
+      # A name gone breaks a page today or soon: the run says so in red.
+      - if: steps.check.outputs.status != '0'
+        run: exit 1

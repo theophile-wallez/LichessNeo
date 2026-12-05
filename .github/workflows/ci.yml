@@ -111,19 +111,6 @@ jobs:
       # Downloads Firefox's current release, then loads the extension into it.
       - run: pnpm test:firefox
 
-  # Our selectors against lila's master, which runs a few days ahead of lichess.org: a name
-  # Lichess dropped shows here before a page breaks. A warning, not a gate.
-  lichess-drift:
-    runs-on: ubuntu-latest
-    continue-on-error: true
-    steps:
-      - uses: actions/checkout@v7
-        with:
-          persist-credentials: false
-      - uses: ./.github/actions/setup
-      - run: git clone --quiet --depth 1 https://github.com/lichess-org/lila.git "$RUNNER_TEMP/lila"
-      - run: pnpm lichess:drift --lila "$RUNNER_TEMP/lila" --offline --names-only
-
   python:
     runs-on: ubuntu-latest
     steps:

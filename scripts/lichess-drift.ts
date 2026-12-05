@@ -4,7 +4,8 @@
 // It fails on the names our selectors use that lila no longer has (a class renamed, the move
 // list's tags rotated, an id drawn at random), and lists the commits since the last review
 // that changed lines holding our names: markup moved or wrapped, which no name says.
-// --mark records lila's sha as reviewed, once each listed commit has been looked at.
+// --mark records lila's sha as reviewed, once each listed commit has been looked at;
+// --report <file> writes the report there when it holds something to look at.
 
 import { existsSync, globSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
@@ -20,6 +21,7 @@ import {
   resolve,
 } from './lib/lichess-drift/lila.ts';
 import { cssNames, scriptNames } from './lib/lichess-drift/names.ts';
+import { needsReview, reportMarkdown, type Drift } from './lib/lichess-drift/report.ts';
 import { fromRoot, ROOT } from './lib/paths.ts';
 import { mainCheckout } from './lib/worktree.ts';
 
@@ -30,6 +32,7 @@ const { values } = parseArgs({
     offline: { type: 'boolean', default: false },
     'names-only': { type: 'boolean', default: false },
     mark: { type: 'boolean', default: false },
+    report: { type: 'string' },
   },
 });
 
@@ -73,38 +76,25 @@ function ourUses(): Uses {
   return uses;
 }
 
-function reportVanished(names: readonly string[], uses: Uses, lila: string, ref: string): void {
-  if (names.length === 0) {
-    console.log('Every name our selectors use is still in lila.');
-    return;
-  }
-  console.log(`${names.length} names our selectors use are gone from lila:`);
-  for (const name of names) {
-    const files = uses.get(name) ?? [];
-    const more = files.length > 3 ? ` and ${files.length - 3} more` : '';
-    console.log(`\n  ${name}  (${files.slice(0, 3).join(', ')}${more})`);
-    console.log(
-      `    last in lila: ${lastChange(lila, ref, name) ?? 'not changed this past year, or not in this clone’s history'}`,
-    );
-  }
-}
-
-function reportTouches(uses: Uses, lila: string, from: string, ref: string): void {
-  const touches = touching(commitsSince(lila, from, ref), uses);
-  console.log(
-    `\n${touches.length} lila commits since ${from.slice(0, 10)} change markup we style:`,
-  );
-  for (const { summary, names } of touches) console.log(`  ${summary}\n    ${names.join(' ')}`);
-}
-
 const lila = lilaDir();
 if (!values.offline) fetchLila(lila);
 const ref = values.ref;
 const state = readState();
 const uses = ourUses();
 const names = vanished(uses, lilaWords(lila, ref), new Set(Object.keys(state.allowed)));
-reportVanished(names, uses, lila, ref);
-if (!values['names-only']) reportTouches(uses, lila, state.reviewed, ref);
+const drift: Drift = {
+  gone: names.map(name => ({
+    name,
+    files: uses.get(name) ?? [],
+    lastChange: lastChange(lila, ref, name),
+  })),
+  touches: values['names-only'] ? null : touching(commitsSince(lila, state.reviewed, ref), uses),
+  reviewed: state.reviewed,
+};
+const report = reportMarkdown(drift);
+console.log(report);
+// Written only when there is something to look at: the workflow keeps its issue open meanwhile.
+if (values.report !== undefined && needsReview(drift)) writeFileSync(values.report, `${report}\n`);
 if (values.mark) {
   const reviewed = resolve(lila, ref);
   writeFileSync(STATE_FILE, `${JSON.stringify({ ...state, reviewed }, null, 2)}\n`);

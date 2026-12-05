@@ -313,7 +313,7 @@ hold:
   extension icon are rendered from (`templates/`), and the listings' texts
   (`listing.md`).
 - `.github/`: CI (`ci.yml`), releases (`release.yml`), the site (`pages.yml`),
-  Dependabot.
+  the daily check against Lichess's source (`lichess-drift.yml`), Dependabot.
 
 What each feature folder holds is listed in
 [docs/architecture.md](docs/architecture.md#feature-folders).
@@ -617,8 +617,10 @@ link to it, and a line here). The rest hold everywhere:
   and a rule that misses fails silently. `pnpm lichess:drift` (`/lichess-drift`)
   holds our selectors against lila's `master`, cloned beside the main checkout,
   a few days ahead of lichess.org: it fails on a name lila dropped, and lists
-  lila's commits since the last review that changed markup we style. CI runs
-  its first half. Prefer what lasts: a structure or an element's type
+  lila's commits since the last review that changed markup we style. A daily
+  workflow (`lichess-drift.yml`) runs it and keeps an issue labeled
+  `lichess-drift` open while there is something to review, closed by the first
+  clean run after `--mark`. Prefer what lasts: a structure or an element's type
   (`script[type='application/json']`, the round's one `a.analysis`) over an
   id or an obfuscated name.
 - **Coordinates.** Lichess swaps `body.coords-out` for `coords-in` while its
