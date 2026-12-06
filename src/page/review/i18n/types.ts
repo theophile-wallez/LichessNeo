@@ -257,7 +257,8 @@ export interface FactSentences extends LineFacts, PlanSentences, ConceptSentence
   readonly pinnedGuard: (lost: Named, pinned: Named) => Ways;
   /** The pin, square by square, and the moves by which taking loses. */
   readonly pinLine: (pin: PinnedTake) => Ways;
-  readonly keepsAdvantage: Ways;
+  /** The only move that kept `side`'s advantage. */
+  readonly keepsAdvantage: (side: Color) => Ways;
   readonly holdsPosition: (side: Color) => Ways;
   /** A pawn promoted to `piece`, with `check`: a piece but the queen is an underpromotion. */
   readonly promotes: (piece: Piece, check: boolean) => Ways;
@@ -287,6 +288,8 @@ export interface FactSentences extends LineFacts, PlanSentences, ConceptSentence
   /** A check that answers a check, `side` the one checked now. */
   readonly counterCheck: (side: Color) => Ways;
   readonly littleMorePrecise: (best: string, why: string | null) => Ways;
+  /** The move the opponent should have played, told to the reader; `slight` for one a little better. */
+  readonly opponentMissed: (best: string, why: string | null, slight: boolean) => Ways;
   /** An even trade, of `taken`; `ahead` for a side ahead in material. */
   readonly trades: (taken: Piece, ahead: boolean) => Ways;
   readonly forks: (first: Piece, second: Piece) => Ways;
@@ -295,6 +298,8 @@ export interface FactSentences extends LineFacts, PlanSentences, ConceptSentence
   /** A piece that, after `reply`, best goes back to `square`, where the move took it from. */
   readonly goesBack: (piece: Piece, square: string, reply: string) => Ways;
   readonly canPlay: (allowed: AllowedReply) => Ways;
+  /** The reader's best answer to the opponent's error, when nothing it lets in says more. */
+  readonly yourAnswer: (reply: string) => Ways;
 }
 
 export interface ReviewLanguage {

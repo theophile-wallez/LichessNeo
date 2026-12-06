@@ -167,6 +167,7 @@ export function bestFact(input: FactInput): Fact | null {
   if (stronger && takeOutcome(input, move.best) === 'wins')
     return said(oneOf(facts.strongerCapture(best, taken), move));
   const { why, drawing } = whyBest(input);
+  if (input.theirs) return said(oneOf(facts.opponentMissed(best, why, false), move), null, drawing);
   return said(
     move.moveClass === 'inaccuracy'
       ? oneOf(facts.morePrecise(best, why), move)
@@ -178,10 +179,11 @@ export function bestFact(input: FactInput): Fact | null {
 
 /** For a good move, the move a little better, and what it did. */
 export function littleBetterFact(input: FactInput): Fact | null {
-  const { move, facts, best } = input;
+  const { move, facts, best, theirs } = input;
   if (!best) return null;
   const { why, drawing } = whyBest(input);
-  return said(oneOf(facts.littleMorePrecise(best, why), move), null, drawing);
+  const ways = theirs ? facts.opponentMissed(best, why, true) : facts.littleMorePrecise(best, why);
+  return said(oneOf(ways, move), null, drawing);
 }
 
 // The error a miss fails to punish: the opponent's last move, or the one before it, the

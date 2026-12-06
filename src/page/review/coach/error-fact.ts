@@ -210,7 +210,8 @@ function allowedFact(
   const next =
     reason.kind === 'chases' || reason.kind === 'hitsPinned' ? followThrough(input) : null;
   const leads = reason.kind === 'takes' || next !== null || bestReason(input) === null;
-  const played = leads ? null : moveToken(move.san, input.me);
+  // The opponent's error is told by its reply alone, which then leads.
+  const played = leads || input.theirs ? null : moveToken(move.san, input.me);
   const allowed = { side: them, reply, why, played, next };
   return { fact: said(oneOf(facts.canPlay(allowed), move), null, drawing), leads };
 }
@@ -261,6 +262,10 @@ function decidingFindings(input: FactInput): Findings | null {
 export function errorFindings(input: FactInput): Findings {
   const decided = decidingFindings(input);
   if (decided !== null) return decided;
+  return input.theirs ? theirErrorFindings(input) : ownErrorFindings(input);
+}
+
+function ownErrorFindings(input: FactInput): Findings {
   const gift = giftLetFact(input);
   if (gift !== null) return { fact: gift, followUp: bestFact(input) };
   const gain = bestGainFact(input);
@@ -276,6 +281,18 @@ export function errorFindings(input: FactInput): Findings {
   const back = goesBackFact(input);
   if (back !== null) return { fact: back, followUp: better };
   return { fact: better, followUp: reply?.fact ?? shapeOf(input) };
+}
+
+// The opponent's error, told first by what it lets the reader do (what the
+// reply wins, else the reply itself), then by the move it should have played.
+function theirErrorFindings(input: FactInput): Findings {
+  const { move, facts, reply } = input;
+  const { before: threat } = input.threats;
+  const loss = giftLetFact(input) ?? lossFact(input, threat !== null && letsThrough(input, threat));
+  if (loss !== null) return { fact: loss, followUp: bestFact(input) };
+  const answer = reply ? said(oneOf(facts.yourAnswer(reply), move)) : null;
+  const fact = threatFact(input)?.fact ?? answer;
+  return { fact, followUp: bestFact(input) ?? shapeOf(input) };
 }
 
 // What an error does to the position when nothing it lets in says more.

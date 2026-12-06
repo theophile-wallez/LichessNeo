@@ -113,7 +113,7 @@ function standoutFact(input: FactInput, moved: Piece | undefined): Fact | null {
 function onlyMoveFact({ move, facts, me, sign }: FactInput): Fact | null {
   if (move.moveClass !== 'great' || move.san.includes('x')) return null;
   const ahead = evaluationLevel(move.after) * sign >= 2;
-  return said(ahead ? oneOf(facts.keepsAdvantage, move) : oneOf(facts.holdsPosition(me), move));
+  return said(ahead ? oneOf(facts.keepsAdvantage(me), move) : oneOf(facts.holdsPosition(me), move));
 }
 
 // A quiet move's point is often the threat it stops, else the one it makes.

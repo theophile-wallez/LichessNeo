@@ -56,7 +56,9 @@ opening's name and the page's asset URL.
   (`turningMove` of the key moments), which says so. The languages give each
   sentence several ways to be said, and the coach picks one per move (`oneOf`,
   `coach/said.ts`); the opponent's moves have remarks of their own
-  (`language.remarks(mover)`). `threats` are the engine's searches of the
+  (`language.remarks(mover)`), which say what the move means for the reader,
+  never praise or advice for the opponent: its error is told first by what it
+  lets the reader play (`theirErrorFindings`), then by the move it missed. `threats` are the engine's searches of the
   positions around the move with the other side to move (a null move), which
   the UI makes for the move shown and the next two, then, once the game is
   analysed, for all of its moves (`explain/threats.ts`); the coach thinks until

@@ -13,6 +13,7 @@ type BetterMoveSentences = Pick<
   | 'betterMove'
   | 'littleMorePrecise'
   | 'missedFork'
+  | 'opponentMissed'
 >;
 
 // What a miss let go.
@@ -42,6 +43,30 @@ function missesFr(
     },
   };
 }
+
+// The opponent's better move, told to the reader: what it missed, not a lesson.
+const opponentMissedFr: FactSentences['opponentMissed'] = (best, why, slight) => {
+  if (why)
+    return slight
+      ? [
+          `L’adversaire a manqué ${best}, qui ${why}.`,
+          `Un poil mieux pour l’adversaire : ${best}, qui ${why}.`,
+        ]
+      : [
+          `L’adversaire aurait dû jouer ${best}, qui ${why}.`,
+          `Mieux valait pour l’adversaire ${best}, qui ${why}.`,
+        ];
+  return slight
+    ? [
+        `L’adversaire a manqué ${best}, un poil plus fort.`,
+        `Petit raté : l’adversaire avait ${best}.`,
+      ]
+    : [
+        `L’adversaire aurait dû jouer ${best}.`,
+        `Mieux valait ${best} pour l’adversaire.`,
+        `L’adversaire a manqué ${best} ici.`,
+      ];
+};
 
 export function betterMovesFr(viewer: Viewer): BetterMoveSentences {
   const the = (piece: Piece): string => owned(viewer, piece);
@@ -92,6 +117,7 @@ export function betterMovesFr(viewer: Viewer): BetterMoveSentences {
             `${best} était un poil plus juste.`,
             `${best} était à peine meilleur.`,
           ],
+    opponentMissed: opponentMissedFr,
     missedFork: (best, first, second) => [
       `${best} faisait une fourchette sur ${both(first, second)}.`,
       `${best} fourchait ${both(first, second)}.`,

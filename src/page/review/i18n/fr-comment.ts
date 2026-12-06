@@ -103,7 +103,7 @@ function matesFr(viewer: Viewer): MateSentences {
 // What an error lets the opponent do: take a piece, fork, play a move.
 type LossSentences = Pick<
   FactSentences,
-  'leftUndefended' | 'answersAndWins' | 'allowsFork' | 'goesBack' | 'canPlay'
+  'leftUndefended' | 'answersAndWins' | 'allowsFork' | 'goesBack' | 'canPlay' | 'yourAnswer'
 >;
 
 function lossesFr(viewer: Viewer): LossSentences {
@@ -160,6 +160,11 @@ function lossesFr(viewer: Viewer): LossSentences {
         `Désormais ${reply} est jouable.`,
       ];
     },
+    yourAnswer: reply => [
+      `Ta meilleure réponse maintenant : ${reply}.`,
+      `À toi de jouer ${reply}.`,
+      `${reply} est ta meilleure réponse.`,
+    ],
   };
 }
 
@@ -168,6 +173,22 @@ type GoodMoveSentences = Pick<
   FactSentences,
   'punishesAtOnce' | 'offered' | 'offeredFor' | 'keepsAdvantage' | 'holdsPosition' | 'forks'
 >;
+
+const keepsAdvantageFr =
+  (viewer: Viewer): FactSentences['keepsAdvantage'] =>
+  color =>
+    viewer === null || viewer === color
+      ? [
+          'Tout autre coup laissait filer l’avantage.',
+          'C’était le seul moyen de garder l’avantage, et il a été trouvé.',
+          'Tout le reste laissait échapper l’avantage.',
+          'Le seul coup qui gardait l’avantage.',
+        ]
+      : [
+          'L’adversaire trouve le seul coup qui garde l’avantage.',
+          'Le seul coup qui gardait l’avantage adverse : pas de répit pour toi.',
+          'Tout autre coup t’aurait donné des chances.',
+        ];
 
 function goodMovesFr(viewer: Viewer): GoodMoveSentences {
   const party = (color: Color): Party => partyOf(viewer, color);
@@ -197,12 +218,7 @@ function goodMovesFr(viewer: Viewer): GoodMoveSentences {
         `Un sacrifice : ${the(piece)} contre ${the(taken)}, et ${taker.subject} ne ${conjugate(taker, 'peux', 'peut', 'peuvent')} pas ${pronoun(piece)} reprendre sans risque.`,
       ];
     },
-    keepsAdvantage: [
-      'Tout autre coup laissait filer l’avantage.',
-      'C’était le seul moyen de garder l’avantage, et il a été trouvé.',
-      'Tout le reste laissait échapper l’avantage.',
-      'Le seul coup qui gardait l’avantage.',
-    ],
+    keepsAdvantage: keepsAdvantageFr(viewer),
     holdsPosition: color => {
       const holder = party(color);
       return [

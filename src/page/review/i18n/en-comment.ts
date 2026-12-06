@@ -94,7 +94,7 @@ function matesEn(viewer: Viewer): MateSentences {
 // What an error lets the opponent do: take a piece, fork, play a move.
 type LossSentences = Pick<
   FactSentences,
-  'leftUndefended' | 'answersAndWins' | 'allowsFork' | 'goesBack' | 'canPlay'
+  'leftUndefended' | 'answersAndWins' | 'allowsFork' | 'goesBack' | 'canPlay' | 'yourAnswer'
 >;
 
 function lossesEn(viewer: Viewer): LossSentences {
@@ -147,6 +147,11 @@ function lossesEn(viewer: Viewer): LossSentences {
         `That opens the door to ${reply}.`,
       ];
     },
+    yourAnswer: reply => [
+      `Your best answer now: ${reply}.`,
+      `Now ${reply} is the move for you.`,
+      `${reply} is your best reply.`,
+    ],
   };
 }
 
@@ -155,6 +160,22 @@ type GoodMoveSentences = Pick<
   FactSentences,
   'punishesAtOnce' | 'offered' | 'offeredFor' | 'keepsAdvantage' | 'holdsPosition' | 'forks'
 >;
+
+const keepsAdvantageEn =
+  (viewer: Viewer): FactSentences['keepsAdvantage'] =>
+  color =>
+    viewer === null || viewer === color
+      ? [
+          'Every other move would have let the advantage slip.',
+          'The only way to keep the advantage, and it was found.',
+          'Anything else let the advantage go.',
+          'The one move that kept the edge.',
+        ]
+      : [
+          'The opponent finds the only move that keeps the edge.',
+          'The one move that kept the opponent’s advantage: no let-up for you.',
+          'Anything else would have handed you chances.',
+        ];
 
 function goodMovesEn(viewer: Viewer): GoodMoveSentences {
   const party = (color: Color): Party => partyOf(viewer, color);
@@ -184,12 +205,7 @@ function goodMovesEn(viewer: Viewer): GoodMoveSentences {
         `A sacrifice: ${the(piece)} for ${the(taken)}, and ${taker} can’t safely take it back.`,
       ];
     },
-    keepsAdvantage: [
-      'Every other move would have let the advantage slip.',
-      'The only way to keep the advantage, and it was found.',
-      'Anything else let the advantage go.',
-      'The one move that kept the edge.',
-    ],
+    keepsAdvantage: keepsAdvantageEn(viewer),
     holdsPosition: color => {
       const holder = party(color).name;
       return [

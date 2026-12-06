@@ -13,6 +13,7 @@ type BetterMoveSentences = Pick<
   | 'betterMove'
   | 'littleMorePrecise'
   | 'missedFork'
+  | 'opponentMissed'
 >;
 
 // What a miss let go.
@@ -40,6 +41,27 @@ function missesEn(
     },
   };
 }
+
+// The opponent's better move, told to the reader: what it missed, not a lesson.
+const opponentMissedEn: FactSentences['opponentMissed'] = (best, why, slight) => {
+  if (why)
+    return slight
+      ? [
+          `The opponent missed ${best}, ${why}.`,
+          `A touch better for the opponent: ${best}, ${why}.`,
+        ]
+      : [
+          `The opponent should have played ${best}, ${why}.`,
+          `Better for the opponent was ${best}, ${why}.`,
+        ];
+  return slight
+    ? [`The opponent missed ${best}, a touch stronger.`, `A small miss: the opponent had ${best}.`]
+    : [
+        `The opponent should have played ${best}.`,
+        `Better for the opponent was ${best}.`,
+        `The opponent missed ${best} here.`,
+      ];
+};
 
 export function betterMovesEn(viewer: Viewer): BetterMoveSentences {
   const the = (piece: Piece): string => definite(viewer, piece);
@@ -90,6 +112,7 @@ export function betterMovesEn(viewer: Viewer): BetterMoveSentences {
             `${best} was a touch more accurate.`,
             `${best} was a hair more accurate.`,
           ],
+    opponentMissed: opponentMissedEn,
     missedFork: (best, first, second) => [
       `${best} was a fork, attacking ${both(first, second)}.`,
       `${best} forked ${both(first, second)}.`,
