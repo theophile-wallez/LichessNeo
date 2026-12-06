@@ -1,4 +1,4 @@
-import type { RoundNames } from '#shared/round-tags.ts';
+import type { RoundNames } from '#shared/lichess-dom/round-tags.ts';
 
 // A game page's move list as lila draws it (ui/round/src/view/replay.ts), in the tags given.
 

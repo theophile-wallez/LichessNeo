@@ -3,7 +3,7 @@ import {
   ROUND_ROLES,
   ROUND_TOKEN_PREFIX,
   type RoundNames,
-} from '#shared/round-tags.ts';
+} from '#shared/lichess-dom/round-tags.ts';
 
 // The build's sheet of the move list's rules (scripts/lib/round-sheet.ts), its tokens
 // filled in with the names a page uses and the extension's base URL.

@@ -19,6 +19,7 @@ import { startPreview } from './preview.ts';
 import { type PlayerSummary, quickReview, quickSearch, summarize } from './quick-review.ts';
 import { gameOverTexts } from './texts.ts';
 import { mountGameOver } from './view.ts';
+import { ROUND_PARTS } from '#shared/lichess-dom/round.ts';
 
 // The end of a game the player watches end: the kings' badges, the end's
 // animation the settings pick (confetti or the board's wave, after the results they pick), and
@@ -72,7 +73,7 @@ async function quickLook(game: PlayedGame, finished: FinishedGame): Promise<Quic
 /** The game's page still shows it over: not another game, nor the same page gone. */
 const showsOver = (main: HTMLElement, gameId: string): boolean =>
   main.isConnected &&
-  main.querySelector('.result-wrap') !== null &&
+  main.querySelector(ROUND_PARTS.result) !== null &&
   gameIdFrom(location.pathname) === gameId;
 
 interface Ended {
@@ -168,7 +169,7 @@ async function reviewSummary(
 /** Plays the game's end once its result shows; false while it doesn't. */
 function endIfShown(game: PlayedGame, opened: FinishedGame | null): boolean {
   const main = queryOne(document, 'main.round', HTMLElement);
-  if (!main?.querySelector('.result-wrap')) return false;
+  if (!main?.querySelector(ROUND_PARTS.result)) return false;
   // Watched as it ended, its animation plays off the score at once, before the finished game comes.
   const result = opened ? null : shownResult(main, game.color);
   if (result) playEndAnimation({ main, result });

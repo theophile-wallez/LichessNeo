@@ -32,7 +32,7 @@ Read lila's commit (`git -C <lila> show <sha>`) to find what replaced it.
   it (`:is(new, old)`), so tabs on Lichess's former release keep working. Add
   the old name to `allowed` in `scripts/lichess-drift.json`, with the commit
   and "drop it in <month two months on>".
-  The game move list's tags are also in `ROUND_TAGS` (`#shared/round-tags.ts`):
+  The game move list's tags are also in `ROUND_TAGS` (`#shared/lichess-dom/round-tags.ts`):
   new names first there too. Users have the list styled meanwhile
   (`content/round-tags` heals it), but the first game page after a rename
   draws it unstyled for a moment.

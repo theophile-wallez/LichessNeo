@@ -12,6 +12,7 @@ import type { Outcome } from './outcome.ts';
 import type { PlayerSummary } from './quick-review.ts';
 import { accuracyDecimals, formatAccuracy, type GameOverTexts } from './texts.ts';
 import { createVoice, type Voice } from './voice.ts';
+import { ROUND_PARTS } from '#shared/lichess-dom/round.ts';
 
 // The game over (styles/game/game-end.css, game-end-card.css): the kings'
 // badges and the end's animation (end-animation.ts) in a layer over the board that lets clicks
@@ -22,7 +23,6 @@ import { createVoice, type Voice } from './voice.ts';
 // final position only.
 
 const SYNC_MS = 250;
-const FOLLOW_UP = '.rcontrols .follow-up';
 /** How long the large badges show before the coach speaks. */
 export const SETTLE_MS = 1500;
 /** The counts spin at least this long, even when the moves were counted at once. */
@@ -129,7 +129,7 @@ function followPage(layer: Layer, input: GameOverInput): void {
     const { key, markup } = kings();
     if (key !== kingsKey) setHtml(layer.kings, markup());
     kingsKey = key;
-    const followUp = queryOne(input.main, FOLLOW_UP, HTMLElement);
+    const followUp = queryOne(input.main, ROUND_PARTS.followUp, HTMLElement);
     const { top, unfold } = layer;
     if (!followUp || !top || top.parentElement === followUp) return;
     followUp.prepend(top);

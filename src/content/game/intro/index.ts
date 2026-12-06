@@ -15,6 +15,7 @@ import { decodeFaceoff, faceoffBoard } from './faceoff.ts';
 import { introComing, introOver, introStarted } from './after-intro.ts';
 import { playIntro, type Scene } from './play.ts';
 import { avatarBox, readSetup, type Side } from './stage.ts';
+import { ROUND_PARTS } from '#shared/lichess-dom/round.ts';
 
 // The players' intro, once per game, when a player opens a game that has just
 // begun, in the kind the settings pick (play.ts). It never blocks the board:
@@ -47,7 +48,7 @@ export function prepareIntro(initData: string | null): void {
 /** The game page's board and players, once drawn. */
 function readScene(): Scene | null {
   const main = queryOne(document, 'main.round', HTMLElement);
-  const wrap = main && queryOne(main, '.round__app__board .cg-wrap', HTMLElement);
+  const wrap = main && queryOne(main, `${ROUND_PARTS.board} .cg-wrap`, HTMLElement);
   const board = wrap && queryOne(wrap, 'cg-board', HTMLElement);
   const top = main && queryOne(main, '.ruser-top', HTMLElement);
   const bottom = main && queryOne(main, '.ruser-bottom', HTMLElement);

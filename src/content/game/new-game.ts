@@ -4,6 +4,7 @@ import { isFrench } from '#shared/lang.ts';
 import { onEveryTick } from '#content/sync-loop.ts';
 import { finishedGame, type FinishedGame } from './move-times.ts';
 import { newGameLabel } from '#shared/time-control.ts';
+import { ROUND_PARTS } from '#shared/lichess-dom/round.ts';
 
 // A "New 10 min" button next to Rematch (styles/game/game-over.css). Lichess
 // only offers "New opponent" for lobby and pool games; elsewhere we add a
@@ -11,7 +12,7 @@ import { newGameLabel } from '#shared/time-control.ts';
 // Either one gets the time control as its label.
 
 export function syncNewGame(game: FinishedGame | null): void {
-  const followUp = queryOne(document, 'main.round .rcontrols .follow-up', HTMLElement);
+  const followUp = queryOne(document, `${ROUND_PARTS.page} ${ROUND_PARTS.followUp}`, HTMLElement);
   if (!followUp || !game) return;
   const label = newGameLabel(game.clock, isFrench());
   const lichessButton = queryOne(followUp, '.new-opponent', HTMLElement);

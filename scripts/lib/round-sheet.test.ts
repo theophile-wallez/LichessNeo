@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { ROUND_ASSETS_TOKEN, roundToken } from '#shared/round-tags.ts';
+import { ROUND_ASSETS_TOKEN, roundToken } from '#shared/lichess-dom/round-tags.ts';
 import { bundleCss } from './css-bundle.ts';
 import { fromRoot } from './paths.ts';
 import { roundSheet } from './round-sheet.ts';

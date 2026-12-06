@@ -12,6 +12,8 @@ import type { PlayerSummary } from './quick-review.ts';
 import { gameOverTexts } from './texts.ts';
 import { mountGameOver } from './view.ts';
 import { playEndAnimation } from './end-animation.ts';
+import { ROUND_PARTS } from '#shared/lichess-dom/round.ts';
+import { ANALYSIS_PARTS } from '#shared/lichess-dom/analysis.ts';
 
 // A dev build's way to see the game over at will, with sample figures and no
 // engine: on a game page, or a finished game's analysis board (where its page
@@ -53,7 +55,8 @@ interface Board {
 function boardOnPage(): Board | null {
   const main = queryOne(document, 'main:is(.round, .analyse)', HTMLElement);
   const wrap =
-    main && queryOne(main, ':is(.round__app__board, .analyse__board) .cg-wrap', HTMLElement);
+    main &&
+    queryOne(main, `:is(${ROUND_PARTS.board}, ${ANALYSIS_PARTS.board}) .cg-wrap`, HTMLElement);
   const gameId = gameIdFrom(location.pathname);
   if (!main || !wrap || !gameId || !main.querySelector('cg-board piece.king')) return null;
   return { main, gameId, player: wrapOrientation(wrap) };

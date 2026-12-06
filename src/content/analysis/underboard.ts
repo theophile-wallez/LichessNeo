@@ -4,6 +4,7 @@ import { createOwnedElement } from '#shared/owned-element.ts';
 import { ANALYSIS } from '#content/board-tools/pages.ts';
 import { message } from '#content/platform/runtime.ts';
 import { onEveryTick } from '#content/sync-loop.ts';
+import { ANALYSIS_PARTS } from '#shared/lichess-dom/analysis.ts';
 
 // The free board's FEN and PGN fields, which Lichess shows under the board and
 // our layout drops so the page never scrolls: a row of the analysis menu opens
@@ -18,7 +19,7 @@ const CLOSE = 'ln-ext-underboard-close';
 // The fields' own names, which Lichess doesn't translate either.
 const LABEL = 'FEN & PGN';
 
-const FIELDS = 'main.analyse > .analyse__underboard > .copyables';
+const FIELDS = `${ANALYSIS_PARTS.page} > ${ANALYSIS_PARTS.underboard} > .copyables`;
 const MENU = 'main.analyse .analyse__tools > .action-menu';
 
 function setOpen(open: boolean): void {

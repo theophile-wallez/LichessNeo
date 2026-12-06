@@ -1,5 +1,9 @@
 import { describe, expect, it } from 'vitest';
-import { KNOWN_ROUND_NAMES, ROUND_ASSETS_TOKEN, roundToken } from '#shared/round-tags.ts';
+import {
+  KNOWN_ROUND_NAMES,
+  ROUND_ASSETS_TOKEN,
+  roundToken,
+} from '#shared/lichess-dom/round-tags.ts';
 import { fillRoundSheet } from './sheet.ts';
 import { RENAMED } from './fixtures.ts';
 

@@ -1,4 +1,5 @@
 import { queryOne } from '#shared/dom.ts';
+import { ANALYSIS_PARTS } from '#shared/lichess-dom/analysis.ts';
 
 // Lichess's analysis on the device: its editor, a dialog where the engine,
 // threads, hash and quality are picked, then the whole game scored in the
@@ -6,7 +7,7 @@ import { queryOne } from '#shared/dom.ts';
 // layout hides: a button beside the server analysis' request, or a cog over
 // the chart once the game has an analysis.
 
-const EDITOR = 'main.analyse > .analyse__underboard .computer-analysis .analysis-editor';
+const EDITOR = `${ANALYSIS_PARTS.page} > ${ANALYSIS_PARTS.underboard} .computer-analysis .analysis-editor`;
 
 /** The editor's button, or its cog over the chart: Lichess offers its analysis on the device. */
 export const localAnalysisButton = (): HTMLElement | null =>

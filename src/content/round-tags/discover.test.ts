@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { KNOWN_ROUND_NAMES } from '#shared/round-tags.ts';
+import { KNOWN_ROUND_NAMES } from '#shared/lichess-dom/round-tags.ts';
 import { discoverRoundNames } from './discover.ts';
 import { RENAMED, roundMarkup, type RoundMarkupOptions } from './fixtures.ts';
 

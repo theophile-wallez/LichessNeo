@@ -1,5 +1,6 @@
 import { speedOfGlyph, speedOfPath, speedOfTimeControl } from '#shared/chesscom-rating/speeds.ts';
 import { closestTo, queryOne } from '#shared/dom.ts';
+import { GAME_PLAYERS } from '#shared/lichess-dom/game-meta.ts';
 
 // Where Lichess writes a rating, and how to tell the speed it counts in.
 
@@ -59,7 +60,7 @@ function perfProgress(rating: HTMLElement): HTMLElement | null {
 export const SPOTS: readonly Spot[] = [
   // A game's player bars, ours on the analysis board, and its info.
   {
-    selector: '.ruser > rating, .ln-ext-player > rating, .game__meta__players .rating',
+    selector: `.ruser > rating, .ln-ext-player > rating, ${GAME_PLAYERS} .rating`,
     speed: gameSpeed,
     change: gameChange,
   },

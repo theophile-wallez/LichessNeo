@@ -3,6 +3,7 @@ import type { Feature } from '#shared/features.ts';
 import { pollUntil } from '#shared/poll.ts';
 import { translate } from '#page/lichess/globals.ts';
 import { chatEvent, eventKey, type ChatEvent, type Offerer } from './events.ts';
+import { ROUND_PARTS } from '#shared/lichess-dom/round.ts';
 
 // Marks each line of a chat for its bubbles (styles/chat): whose it is, whether it
 // follows one of the same author's, and which game event a system line reports, with
@@ -24,7 +25,11 @@ function authorOf(line: HTMLElement): string | null {
 // Lichess's rematch button says whose offer is pending: `glowing` for the opponent's, `me`
 // for the player's (lila's ui/round view/button.ts).
 function pendingRematch(): Offerer | null {
-  const button = queryOne(document, 'main.round .rcontrols .rematch', HTMLElement);
+  const button = queryOne(
+    document,
+    `${ROUND_PARTS.page} ${ROUND_PARTS.controls} .rematch`,
+    HTMLElement,
+  );
   if (button?.classList.contains('glowing')) return 'opponent';
   return button?.classList.contains('me') ? 'me' : null;
 }
@@ -85,7 +90,7 @@ function watch(found: HTMLElement): void {
   };
   follow(found);
   // The rematch button may learn whose offer it is after the chat shows the offer.
-  const controls = queryOne(document, 'main.round .rcontrols', HTMLElement);
+  const controls = queryOne(document, `${ROUND_PARTS.page} ${ROUND_PARTS.controls}`, HTMLElement);
   if (controls) {
     new MutationObserver(() => markLines(chat)).observe(controls, {
       subtree: true,

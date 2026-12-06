@@ -1,4 +1,4 @@
-import type { RoundRole } from '#shared/round-tags.ts';
+import type { RoundRole } from '#shared/lichess-dom/round-tags.ts';
 
 // The game move list's tag names, told from where each part stands rather than from its
 // name (lila's ui/round/src/view/replay.ts): the list is the one tag under the round's app

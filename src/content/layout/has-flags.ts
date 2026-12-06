@@ -1,6 +1,9 @@
 import { closestTo, isParsing, setData } from '#shared/dom.ts';
 import type { Feature } from '#shared/features.ts';
 import { oncePerFrame } from '#shared/frame.ts';
+import { ROUND_PARTS } from '#shared/lichess-dom/round.ts';
+import { ANALYSIS_PARTS } from '#shared/lichess-dom/analysis.ts';
+import { GAME_PLAYERS } from '#shared/lichess-dom/game-meta.ts';
 
 // What the page holds, one word each in `data-ln-ext-has` on <html>, for the rules
 // that would otherwise use `html:has(main.round)` or `main.analyse:has(.mchat)`.
@@ -17,7 +20,7 @@ const FLAGS: Readonly<Record<string, string>> = {
   'round-voice': 'main.round #voice-bar',
   'round-crosstable': 'main.round .round__underboard > .crosstable',
   // The game over's card (page/game-over), which says the result Zen's column has no room for.
-  'round-end-card': 'main.round .rcontrols .ln-ext-end__card',
+  'round-end-card': `${ROUND_PARTS.page} ${ROUND_PARTS.controls} .ln-ext-end__card`,
   // A game with no clock, whose clocks' room Zen gives to its column. Lichess draws an empty
   // .rclock-turn in their place while it's played, and nothing once it's over.
   'round-clockless': 'main.round:not(:has(.rclock:not(.rclock-turn)))',
@@ -32,13 +35,13 @@ const FLAGS: Readonly<Record<string, string>> = {
   // A game's analysis, told from Lichess's own game info, which it serves with the page: the
   // player bars' room is then reserved on the first paint, rather than once our bars are in
   // (`analyse-players`) and the board has been drawn 112px too tall.
-  'analyse-game': 'main.analyse .game__meta__players',
+  'analyse-game': `${ANALYSIS_PARTS.page} ${GAME_PLAYERS}`,
   'analyse-players': 'main.analyse > .ln-ext-player',
   'analyse-clock': 'main.analyse .analyse__clock',
   'analyse-captured': 'main.analyse > .ln-ext-captured',
-  'analyse-white': 'main.analyse .analyse__board > .orientation-white',
-  'analyse-black': 'main.analyse .analyse__board > .orientation-black',
-  'round-black': 'main.round .round__app__board > .orientation-black',
+  'analyse-white': `${ANALYSIS_PARTS.page} ${ANALYSIS_PARTS.board} > .orientation-white`,
+  'analyse-black': `${ANALYSIS_PARTS.page} ${ANALYSIS_PARTS.board} > .orientation-black`,
+  'round-black': `${ROUND_PARTS.page} ${ROUND_PARTS.board} > .orientation-black`,
   // Lichess's "clock on the left", a touch device's setting, in its one-column layout.
   'round-swap-clock': 'main.round .round__app.swap-clock',
   'relay-tour': 'main.analyse.has-relay-tour',

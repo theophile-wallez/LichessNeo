@@ -6,7 +6,7 @@ the root's [AGENTS.md](../../../AGENTS.md).
 
 - **Obfuscated tags.** The game move list's tag names change between Lichess
   releases (now `r7lV`, `DV2X`, `UkxZ`, `aux8`, `MaXN`, active class `bfCf`):
-  our stylesheets list old and new ones in `:is()`, and `#shared/round-tags.ts`
+  our stylesheets list old and new ones in `:is()`, and `#shared/lichess-dom/round-tags.ts`
   lists them for the scripts. Until a release names new ones, `content/round-tags`
   tells them from the page's markup and puts our rules for the list under them,
   so the list keeps its look. `pnpm lichess:drift` says when they change: then

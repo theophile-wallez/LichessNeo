@@ -5,6 +5,8 @@ import { setHtml } from '#shared/html.ts';
 import { createOwnedElement } from '#shared/owned-element.ts';
 import { onEveryTick } from '#content/sync-loop.ts';
 import { CAPTURABLE_ROLES, capturedMarkup, type BarSide, type MaterialPiece } from './material.ts';
+import { ROUND_PARTS } from '#shared/lichess-dom/round.ts';
+import { ANALYSIS_PARTS } from '#shared/lichess-dom/analysis.ts';
 
 // The captured pieces in the game page's and the analysis board's player
 // bars (styles/playerbar.css), read off the board as it is drawn. A board
@@ -94,7 +96,8 @@ export function createCapturedSync(): () => void {
   return () => {
     const main = queryOne(document, 'main.round, main.analyse', HTMLElement);
     const wrap =
-      main && queryOne(main, '.round__app__board .cg-wrap, .analyse__board > .cg-wrap', Element);
+      main &&
+      queryOne(main, `${ROUND_PARTS.board} .cg-wrap, ${ANALYSIS_PARTS.board} > .cg-wrap`, Element);
     const board = wrap?.querySelector('cg-board');
     if (!main || !wrap || !board) return;
     // A practice lesson has no players.

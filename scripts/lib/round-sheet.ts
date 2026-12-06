@@ -4,7 +4,7 @@ import {
   ROUND_TAGS,
   roundToken,
   type RoundRole,
-} from '#shared/round-tags.ts';
+} from '#shared/lichess-dom/round-tags.ts';
 import { parseCss, printCss, splitSelectors, type CssItem } from './css-blocks.ts';
 
 // The rules of our stylesheet that name the game move list's tags, with each name in a

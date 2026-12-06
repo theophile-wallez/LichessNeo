@@ -11,6 +11,7 @@ import { showPanelPart } from '#content/layout/panel-tabs.ts';
 import { currentSettings } from '#content/settings/settings.ts';
 import { onEveryTick } from '#content/sync-loop.ts';
 import { groupOf, type ReplyGroup } from './chat-replies.ts';
+import { ROUND_PARTS } from '#shared/lichess-dom/round.ts';
 
 // The chat's quick replies, the user's own (settings' Play page) in place of Lichess's, when
 // Lichess shows its own: at a game's start in the chat, under its input; at its end in a row
@@ -110,7 +111,7 @@ export function syncChatPresets(): void {
     return;
   }
   const row = existing ?? buildRow();
-  place(row, queryOne(main, '.rcontrols .follow-up', HTMLElement), presets);
+  place(row, queryOne(main, ROUND_PARTS.followUp, HTMLElement), presets);
   drawReplies(row, group, replies);
 }
 

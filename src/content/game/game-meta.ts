@@ -3,6 +3,8 @@ import { createElement, queryAll, queryOne, setData, setStyleProperty } from '#s
 import type { Feature } from '#shared/features.ts';
 import { onEveryTick } from '#content/sync-loop.ts';
 import { computerRatings } from './ai-players.ts';
+import { ROUND_PARTS } from '#shared/lichess-dom/round.ts';
+import { GAME_PLAYERS } from '#shared/lichess-dom/game-meta.ts';
 
 // The game's info where there's no chat (styles/game/game-info.css). Lichess
 // writes its lines as runs of text ("3+0 • Rated • Blitz"), so each part gets a
@@ -48,7 +50,7 @@ function wrapName(link: HTMLElement): void {
 // (see ai-players.ts).
 function addComputerRatings(meta: HTMLElement, ratings: ReadonlyMap<Color, string>): void {
   for (const [color, rating] of ratings) {
-    const selector = `.game__meta__players .player.${color} > span.user-link`;
+    const selector = `${GAME_PLAYERS} .player.${color} > span.user-link`;
     const link = queryOne(meta, selector, HTMLElement);
     if (!link || link.querySelector('.rating')) continue;
     link.append(createElement('span', { className: 'rating', text: rating }));
@@ -75,7 +77,11 @@ export function readResult(text: string): Result | null {
 }
 
 function markResult(meta: HTMLElement): void {
-  const line = queryOne(document, 'main.round .result-wrap > .result', HTMLElement);
+  const line = queryOne(
+    document,
+    `${ROUND_PARTS.page} ${ROUND_PARTS.result} > .result`,
+    HTMLElement,
+  );
   const result = line ? readResult(line.textContent) : null;
   setData(meta, 'lnExtWinner', result?.winner ?? null);
   setStyleProperty(meta, '--ln-ext-meta-score', result ? `"${result.score}"` : null);
@@ -86,7 +92,7 @@ export function syncGameMeta(ratings: ReadonlyMap<Color, string>): void {
   if (!meta) return;
   const lines = ':is(.setup, section.status):not([data-ln-ext-parts])';
   for (const line of queryAll(meta, lines, HTMLElement)) splitParts(line);
-  const links = '.game__meta__players .user-link:not([data-ln-ext-name])';
+  const links = `${GAME_PLAYERS} .user-link:not([data-ln-ext-name])`;
   for (const link of queryAll(meta, links, HTMLElement)) wrapName(link);
   addComputerRatings(meta, ratings);
   markResult(meta);

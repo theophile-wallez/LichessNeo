@@ -5,6 +5,7 @@ import { endAnimation, endResults, playsAfter, type GameResult } from '#shared/e
 import { postGameEnd } from '#shared/protocol.ts';
 import { lastLanding, markedSquares, readBoard } from '#page/sounds/board-reader.ts';
 import { boardWrap } from './board.ts';
+import { ROUND_PARTS } from '#shared/lichess-dom/round.ts';
 
 // What plays over the board as the player's game ends, as the settings pick it
 // and after the results they pick (#shared/end-animation.ts): confetti in a
@@ -27,7 +28,7 @@ const SCORES: ReadonlyMap<string, Color | null> = new Map([
 
 /** The result the move list's score shows for `player`, or null without one (an aborted game). */
 export function shownResult(main: HTMLElement, player: Color): GameResult | null {
-  const score = main.querySelector('.result-wrap .result')?.textContent.trim() ?? '';
+  const score = main.querySelector(`${ROUND_PARTS.result} .result`)?.textContent.trim() ?? '';
   const winner = SCORES.get(score);
   if (winner === undefined) return null;
   if (winner === null) return 'draw';

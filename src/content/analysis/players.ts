@@ -5,6 +5,8 @@ import type { Feature } from '#shared/features.ts';
 import { createOwnedElement } from '#shared/owned-element.ts';
 import { onEveryTick } from '#content/sync-loop.ts';
 import { fillPlayerBar } from './player-bar.ts';
+import { ANALYSIS_PARTS } from '#shared/lichess-dom/analysis.ts';
+import { GAME_PLAYERS } from '#shared/lichess-dom/game-meta.ts';
 
 // The analysis board's player bars, like the game page's. Lichess names the
 // players only in the game info, which styles/analysis/ hides, so each one is
@@ -21,8 +23,8 @@ export function createPlayersSync(): () => void {
   let lastKey = '';
   return () => {
     const main = queryOne(document, 'main.analyse', HTMLElement);
-    const wrap = main && queryOne(main, '.analyse__board > .cg-wrap', Element);
-    const meta = main && queryOne(main, '.game__meta__players', Element);
+    const wrap = main && queryOne(main, `${ANALYSIS_PARTS.board} > .cg-wrap`, Element);
+    const meta = main && queryOne(main, GAME_PLAYERS, Element);
     if (!main || !wrap || !meta || main.querySelector('.practice__side')) return;
     const topBar = ownTopBar(main);
     const bottomBar = ownBottomBar(main);

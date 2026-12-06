@@ -5,6 +5,7 @@ import { classSvg } from '#page/review/classes/icon-svg.ts';
 import { cardClasses } from './card.ts';
 import type { PlayerSummary } from './quick-review.ts';
 import type { GameOverTexts } from './texts.ts';
+import { ROUND_PARTS } from '#shared/lichess-dom/round.ts';
 
 // The card's counts. While the coach looks at the moves, their icons spin
 // through the classes like a slot machine; then each count comes in turn
@@ -31,8 +32,7 @@ export const rolled = (target: number, elapsed: number): number =>
   Math.round(target * Math.min(1, Math.max(0, elapsed / ROLL_MS)));
 
 // Lichess's analysis link, always the last follow-up button (styles/game/game-over.css).
-const ANALYSIS_LINK =
-  ".rcontrols .follow-up > a.fbt:last-child:not(.text, [href^='/tournament/'], [href^='/swiss/'])";
+const ANALYSIS_LINK = `${ROUND_PARTS.followUp} > a.fbt:last-child:not(.text, [href^='/tournament/'], [href^='/swiss/'])`;
 
 /** Where a chip leads: the game's review, opened on the class's first move (`#<ply>`). */
 function linkChip(chip: HTMLElement, ply: number | undefined): void {

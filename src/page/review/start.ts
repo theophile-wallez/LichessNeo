@@ -20,6 +20,7 @@ import { watchCostTips } from './view/cost-tip.ts';
 import { watchTips } from './view/tooltip.ts';
 import { switchOff, switchOn } from './view/switch-off.ts';
 import { REVIEWED_VARIANTS } from './variants.ts';
+import { ANALYSIS_PARTS } from '#shared/lichess-dom/analysis.ts';
 
 // Starts the review once Lichess's analysis controller is up: on a game's
 // analysis, the review of its moves; on the free analysis board, the coach,
@@ -141,6 +142,6 @@ export function startReview(session: Session, analysis: Analysis, onMove = false
 /** The page's controller once it has a game tree and a board, or null for now. */
 export function readyAnalysis(): Analysis | null {
   const analysis = pageAnalysis();
-  const board = document.querySelector('main.analyse .analyse__board');
+  const board = document.querySelector(`${ANALYSIS_PARTS.page} ${ANALYSIS_PARTS.board}`);
   return analysis?.hasMainline && board ? analysis : null;
 }

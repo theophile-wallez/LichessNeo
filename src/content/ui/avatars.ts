@@ -4,6 +4,8 @@ import type { Feature } from '#shared/features.ts';
 import { onOwnAvatar, ownAvatar, type OwnAvatar, userAvatar } from '#shared/own-avatar.ts';
 import { nonEmpty } from '#shared/text.ts';
 import { onEveryTick } from '#content/sync-loop.ts';
+import { ROUND_PARTS } from '#shared/lichess-dom/round.ts';
+import { GAME_PLAYERS } from '#shared/lichess-dom/game-meta.ts';
 
 // Gives each user their own avatar (#shared/avatar.ts) where ours stands in for
 // a profile picture: the element that draws it gets the user's coach and color.
@@ -25,7 +27,7 @@ const SPOTS: readonly Spot[] = [
   // The game page's player bars, and ours on the analysis board.
   { selector: 'main.round .ruser, main.analyse > .ln-ext-player', link: ':scope > a.user-link' },
   // The game info's players, without a chat.
-  { selector: 'main.round .game__meta__players > .player', link: ':scope > a.user-link' },
+  { selector: `${ROUND_PARTS.page} ${GAME_PLAYERS} > .player`, link: ':scope > a.user-link' },
   { selector: '#powerTip .upt__info', link: '.upt__info__top > a.user-link' },
   { selector: '#friend_box .content a.user-link' },
   // A study card's owner and members (content/pages/study-cards.ts).

@@ -51,6 +51,9 @@ back. `pnpm check` enforces much of what follows; the rest is on you.
   (`#content/sync-loop.ts`).
 - Code used by more than one feature goes in `src/shared/`; look there
   before writing a helper. Test-only helpers go in `src/shared/testing/`.
+- A Lichess selector more than one module uses is named once, in
+  `src/shared/lichess-dom/` (a file per area: `round.ts`, `analysis.ts`…), so a
+  part Lichess renames is fixed in one place; one used once stays beside its code.
 - Imports across folders use the `#` aliases of `package.json`'s `imports`
   (`#shared/…`, `#content/…`, `#page/…`, `#background/…`, `#scripts/…`,
   `#locales/…`, `#manifest`), never `../`. `./` is for the same folder or a folder below
@@ -623,9 +626,13 @@ link to it, and a line here). The rest hold everywhere:
   clean run after `--mark`. The move list's tags, renamed on lichess.org within a
   day, sooner than a release clears review, heal by themselves:
   `content/round-tags` tells the page's names from its markup and puts our rules
-  for the list under them (`#shared/round-tags.ts` lists the names we know). Prefer
+  for the list under them (`#shared/lichess-dom/round-tags.ts` lists the names we know). Prefer
   what lasts: a structure or an element's type (`script[type='application/json']`,
-  the round's one `a.analysis`) over an id or an obfuscated name.
+  the round's one `a.analysis`) over an id or an obfuscated name. And let a rule
+  that misses fall back to Lichess's look rather than break the page: hide or
+  move a Lichess part only behind what proves ours is in (a `data-ln-ext-has`
+  flag, our element), as the charts and the panel's moves do; hide what you
+  know, not all but what you know (`> :not(…)`), unless ours fills that area.
 - **Coordinates.** Lichess swaps `body.coords-out` for `coords-in` while its
   eval gauge shows (`forceInnerCoords`), so only the `<body>` the server sent
   says the user's pick: `content/layout/lichess-prefs.ts` copies an inside

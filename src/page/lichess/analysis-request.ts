@@ -1,11 +1,12 @@
 import { queryOne } from '#shared/dom.ts';
+import { ANALYSIS_PARTS } from '#shared/lichess-dom/analysis.ts';
 
 // Lichess's request for a server analysis: a form in the underboard's
 // computer analysis panel, which our layout hides. It's there only while the
 // game has none and can have one (not for a game of 4 moves or fewer); its
 // script posts it and swaps in the chart, and signed out asks to sign in.
 
-const PANEL = 'main.analyse > .analyse__underboard .computer-analysis';
+const PANEL = `${ANALYSIS_PARTS.page} > ${ANALYSIS_PARTS.underboard} .computer-analysis`;
 
 /** The request's form, while the game has no analysis and Lichess offers one. */
 export const analysisRequestForm = (): HTMLFormElement | null =>

@@ -4,13 +4,15 @@ import { opposite, type Color } from '#shared/chess/types.ts';
 import { queryOne } from '#shared/dom.ts';
 import { readPlayer } from '#shared/player-bar.ts';
 import { cgKey } from '#page/lichess/chessground.ts';
+import { ROUND_PARTS } from '#shared/lichess-dom/round.ts';
+import { ANALYSIS_PARTS } from '#shared/lichess-dom/analysis.ts';
 
 // What the game over reads off the game page: where the kings stand, and the
 // opponent's name as their bar shows it.
 
 // The game page's board, or the analysis board's, where a dev build previews it (preview.ts).
 export const boardWrap = (main: HTMLElement): HTMLElement | null =>
-  queryOne(main, ':is(.round__app__board, .analyse__board) .cg-wrap', HTMLElement);
+  queryOne(main, `:is(${ROUND_PARTS.board}, ${ANALYSIS_PARTS.board}) .cg-wrap`, HTMLElement);
 
 /** Each king's cell, as the board is turned now. */
 export function kingCells(main: HTMLElement): Partial<Record<Color, BoardCell>> {

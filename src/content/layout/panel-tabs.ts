@@ -8,10 +8,11 @@ import {
 } from '#shared/dom.ts';
 import type { Feature } from '#shared/features.ts';
 import { createOwnedElement } from '#shared/owned-element.ts';
-import { roundSelector } from '#shared/round-tags.ts';
+import { roundSelector } from '#shared/lichess-dom/round-tags.ts';
 import { message } from '#content/platform/runtime.ts';
 import { roundNames } from '#content/round-tags/index.ts';
 import { onEveryTick } from '#content/sync-loop.ts';
+import { ANALYSIS_PARTS } from '#shared/lichess-dom/analysis.ts';
 
 // The right-hand panel's tabs (styles/panel-tabs.css): from 1020px the moves, the chat and,
 // on the game page, the game info where there is no chat, on a study its info, on a
@@ -90,7 +91,7 @@ const HOSTS: readonly Host[] = [
         part: 'meta',
         message: 'studyPanelInfo',
         // Sharing takes the metadata's place, and a gamebook has no buttons.
-        selector: ':scope > .analyse__underboard > :is(.study__metadata, .study__buttons)',
+        selector: `:scope > ${ANALYSIS_PARTS.underboard} > :is(.study__metadata, .study__buttons)`,
       },
     ],
   },

@@ -9,6 +9,7 @@ import {
   type GameExport,
 } from './clock-times.ts';
 import { currentGameId } from './current-game.ts';
+import { ROUND_PARTS } from '#shared/lichess-dom/round.ts';
 
 // Move times, once a game is over: the time spent on each move, with a bar
 // scaled to the longest think (styles/game/game-over.css). The move list is
@@ -128,7 +129,7 @@ export function createMoveTimes(): MoveTimes {
   let drawn: Drawn | null = null;
 
   function sync(): void {
-    const result = queryOne(document, 'main.round .result-wrap', HTMLElement);
+    const result = queryOne(document, `${ROUND_PARTS.page} ${ROUND_PARTS.result}`, HTMLElement);
     const list = result?.parentElement;
     const id = list ? currentGameId() : null;
     if (!result || !list || id === null) return;

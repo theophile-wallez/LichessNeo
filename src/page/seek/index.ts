@@ -7,6 +7,7 @@ import { openGame, socketUrl } from './connection.ts';
 import { seekNextGame, type LobbySeek, type SeekRequest } from './lobby-seek.ts';
 import { nextGameOf, nextGameOfLink, type NextGame } from './next-game.ts';
 import { rangeKey, waited, type PoolMember } from './pool-link.ts';
+import { ROUND_PARTS } from '#shared/lichess-dom/round.ts';
 
 // A game's "New opponent" (or our "New 10 min", content/game/new-game.ts, or the
 // review's) seeks the next game right there, as the big apps do, rather than on the home
@@ -16,8 +17,7 @@ import { rangeKey, waited, type PoolMember } from './pool-link.ts';
 
 // And the review's link to a new game like the one reviewed, beside its tabs
 // (page/review/view/new-game.ts).
-const BUTTON =
-  'main.round .rcontrols .follow-up :is(.new-opponent, .ln-ext-new-game), #ln-ext-review-modes .ln-ext-new-game';
+const BUTTON = `${ROUND_PARTS.page} ${ROUND_PARTS.followUp} :is(.new-opponent, .ln-ext-new-game), #ln-ext-review-modes .ln-ext-new-game`;
 const SECOND_MS = 1000;
 
 interface Seeking {

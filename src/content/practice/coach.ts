@@ -6,6 +6,7 @@ import { onEveryTick } from '#content/sync-loop.ts';
 import { readExercise, readSaying } from './saying.ts';
 import { readTurn } from './turn.ts';
 import { buildTurnRow, type TurnRow } from './turn-row.ts';
+import { ANALYSIS_PARTS } from '#shared/lichess-dom/analysis.ts';
 
 // A practice drill's coach (styles/practice-run/drill.css): at the top of the
 // goal's card, under the exercise's place in the lesson, it says the goal in
@@ -38,7 +39,8 @@ function rowOf(card: CoachCard): TurnRow {
 
 function sync(missed: string): void {
   const side = queryOne(document, 'main.analyse .practice__side', HTMLElement);
-  const underboard = side && queryOne(document, 'main.analyse .analyse__underboard', HTMLElement);
+  const underboard =
+    side && queryOne(document, `${ANALYSIS_PARTS.page} ${ANALYSIS_PARTS.underboard}`, HTMLElement);
   const exercise = side && readExercise(side);
   if (!underboard || !exercise) return;
   const saying = readSaying(underboard, { exercise: exercise.id, missed });

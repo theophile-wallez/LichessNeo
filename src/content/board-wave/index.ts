@@ -14,6 +14,8 @@ import { currentSettings, onSettings } from '#content/settings/settings.ts';
 import { themeAccent } from './accent.ts';
 import { loadWave, warmWave } from './load.ts';
 import { endPlan, winPalette } from './plan.ts';
+import { ROUND_PARTS } from '#shared/lichess-dom/round.ts';
+import { ANALYSIS_PARTS } from '#shared/lichess-dom/analysis.ts';
 
 // The board's wave (wave/) as the player's game ends, unless the settings pick
 // the confetti or nothing, when the page world says it has (page/game-over). At a
@@ -22,7 +24,7 @@ import { endPlan, winPalette } from './plan.ts';
 const findBoard = (): HTMLElement | null =>
   queryOne(
     document,
-    'main:is(.round, .analyse) :is(.round__app__board, .analyse__board) .cg-wrap',
+    `:is(${ROUND_PARTS.page}, ${ANALYSIS_PARTS.page}) :is(${ROUND_PARTS.board}, ${ANALYSIS_PARTS.board}) .cg-wrap`,
     HTMLElement,
   );
 

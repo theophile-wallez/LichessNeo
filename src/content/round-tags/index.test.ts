@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { KNOWN_ROUND_NAMES, roundToken } from '#shared/round-tags.ts';
+import { KNOWN_ROUND_NAMES, roundToken, type RoundNames } from '#shared/lichess-dom/round-tags.ts';
 import { StorageKey } from '#shared/storage.ts';
 import { RENAMED, roundMarkup } from './fixtures.ts';
 
@@ -7,7 +7,7 @@ const TICK_MS = 250;
 const SHEET = `${roundToken('rmoves')} ${roundToken('move')}.${roundToken('active')}{color:red}`;
 
 /** The feature and its loop afresh, as on a page load. */
-async function load(): Promise<typeof import('./index.ts')> {
+async function load(): Promise<{ readonly roundNames: () => RoundNames }> {
   vi.resetModules();
   const feature = await import('./index.ts');
   const { startSyncLoop } = await import('#content/sync-loop.ts');

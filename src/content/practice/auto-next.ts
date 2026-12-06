@@ -2,6 +2,7 @@ import { queryOne, setData } from '#shared/dom.ts';
 import type { Feature } from '#shared/features.ts';
 import { message } from '#content/platform/runtime.ts';
 import { onEveryTick } from '#content/sync-loop.ts';
+import { ANALYSIS_PARTS } from '#shared/lichess-dom/analysis.ts';
 
 // What a drill's "Load next exercise immediately" does, under its label
 // (styles/practice-run/drill.css): Lichess's label holds its switch and its
@@ -10,7 +11,7 @@ import { onEveryTick } from '#content/sync-loop.ts';
 function sync(hint: string): void {
   const toggle = queryOne(
     document,
-    'main.analyse .analyse__underboard > .cmn-toggle-wrap',
+    `${ANALYSIS_PARTS.page} ${ANALYSIS_PARTS.underboard} > .cmn-toggle-wrap`,
     HTMLLabelElement,
   );
   if (toggle) setData(toggle, 'lnExtHint', hint);

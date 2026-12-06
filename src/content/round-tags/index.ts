@@ -6,14 +6,14 @@ import {
   KNOWN_ROUND_NAMES,
   ROUND_ROLES,
   type RoundNames,
-} from '#shared/round-tags.ts';
+} from '#shared/lichess-dom/round-tags.ts';
 import { readStoredJson, StorageKey, writeStoredJson } from '#shared/storage.ts';
 import { extensionUrl } from '#content/platform/runtime.ts';
 import { onEveryTick } from '#content/sync-loop.ts';
 import { discoverRoundNames, type FoundNames } from './discover.ts';
 import { fillRoundSheet } from './sheet.ts';
 
-// The day Lichess renames the game move list's tags (#shared/round-tags.ts), the move list
+// The day Lichess renames the game move list's tags (#shared/lichess-dom/round-tags.ts), the move list
 // keeps its look: the names the page uses are told from its markup, and our rules for the
 // list are put in a sheet of their own under those names. The names are kept for the next
 // game page, whose first paint then has them.

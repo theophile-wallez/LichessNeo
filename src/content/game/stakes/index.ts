@@ -14,6 +14,7 @@ import { withExactRatings } from './exact.ts';
 import { ratedGame, type RatedGame } from './round.ts';
 import { gameStakes, type Stakes } from './rules.ts';
 import { TV_PAGE, tvGame } from './tv.ts';
+import { ROUND_PARTS } from '#shared/lichess-dom/round.ts';
 
 // What a player wins, draws or loses in a rated game in play, in one pill on
 // the captured pieces' line of their bar (styles/game/stakes.css): the
@@ -63,7 +64,7 @@ export function createStakesSync(
   let drawn = '';
   return () => {
     const main = queryOne(document, 'main.round', HTMLElement);
-    const wrap = main && queryOne(main, '.round__app__board .cg-wrap', Element);
+    const wrap = main && queryOne(main, `${ROUND_PARTS.board} .cg-wrap`, Element);
     if (!main || !wrap) return;
     const id = currentGameId();
     const game = id === null ? null : gameOf(id);
@@ -75,7 +76,7 @@ export function createStakesSync(
     const bottom = ownBottom(main);
     const bottomColor = wrapOrientation(wrap);
     const shown = (color: Color): boolean => game.own === null || game.own === color;
-    const off = !currentSettings().ratingStakes || main.querySelector('.result-wrap') !== null;
+    const off = !currentSettings().ratingStakes || main.querySelector(ROUND_PARTS.result) !== null;
     top.element.toggleAttribute('hidden', off || !shown(opposite(bottomColor)));
     bottom.element.toggleAttribute('hidden', off || !shown(bottomColor));
     const key = `${game.id}|${bottomColor}`;

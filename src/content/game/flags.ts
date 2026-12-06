@@ -3,6 +3,8 @@ import { queryAll, setDataText, setStyleProperty } from '#shared/dom.ts';
 import type { Feature } from '#shared/features.ts';
 import { flagImageUrl } from '#shared/flag.ts';
 import { onEveryTick } from '#content/sync-loop.ts';
+import { ROUND_PARTS } from '#shared/lichess-dom/round.ts';
+import { GAME_PLAYERS } from '#shared/lichess-dom/game-meta.ts';
 
 // Country flags in the player bars (styles/playerbar.css). The round data has
 // no country, so it comes from the players' profiles: `/api/users` takes a
@@ -14,7 +16,7 @@ import { onEveryTick } from '#content/sync-loop.ts';
 const BARS = [
   'main.round .ruser > a.user-link',
   'main.analyse > .ln-ext-player > a.user-link',
-  'main.round .game__meta__players a.user-link',
+  `${ROUND_PARTS.page} ${GAME_PLAYERS} a.user-link`,
 ].join(', ');
 
 const UsersSchema = z.array(

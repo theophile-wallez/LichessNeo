@@ -1,4 +1,5 @@
 import { createElement, queryOne } from '#shared/dom.ts';
+import { ANALYSIS_PARTS } from '#shared/lichess-dom/analysis.ts';
 
 // The review's own elements, made once and kept: renders refill them, and
 // they're put back where they belong if Lichess redraws their parent.
@@ -57,7 +58,7 @@ const isInPanel = ({ panel }: ReviewElements, element: HTMLElement): boolean =>
 /** Puts the elements in the analysis page; false when it has no board yet. */
 export function attach(elements: ReviewElements): boolean {
   const main = queryOne(document, 'main.analyse', HTMLElement);
-  const board = main && queryOne(main, '.analyse__board', HTMLElement);
+  const board = main && queryOne(main, ANALYSIS_PARTS.board, HTMLElement);
   if (!main || !board) return false;
   const { panel, modes, graphBox, controls, bar } = elements;
   for (const element of [panel, modes, graphBox, controls, bar])

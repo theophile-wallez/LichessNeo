@@ -4,6 +4,7 @@ import { createOwnedElement } from '#shared/owned-element.ts';
 import { showPanelPart } from '#content/layout/panel-tabs.ts';
 import { onEveryTick } from '#content/sync-loop.ts';
 import { readChapters, STUDY_PAGE, studyName } from './chapters.ts';
+import { ANALYSIS_PARTS } from '#shared/lichess-dom/analysis.ts';
 
 // A study's head at the top of its panel (styles/study-page/head.css): its flair, its
 // name, its chapters and members, its likes and its sharing. Lichess draws them under the
@@ -11,7 +12,7 @@ import { readChapters, STUDY_PAGE, studyName } from './chapters.ts';
 // sharing opens the panel's Infos, where Lichess draws it.
 
 const HEAD = 'ln-ext-study-head';
-const UNDERBOARD = ':scope > .analyse__underboard';
+const UNDERBOARD = `:scope > ${ANALYSIS_PARTS.underboard}`;
 
 interface Head {
   readonly root: HTMLElement;
@@ -39,7 +40,7 @@ function onShare(): void {
   const share = clickLichess(`${UNDERBOARD} .study__buttons .share`);
   // Below 1020px the panel's parts follow one another: the page scrolls down to it.
   if (share && !matchMedia('(min-width: 1020px)').matches)
-    share.closest('.analyse__underboard')?.scrollIntoView({ behavior: 'smooth' });
+    share.closest(ANALYSIS_PARTS.underboard)?.scrollIntoView({ behavior: 'smooth' });
 }
 
 function buildHead(): HTMLElement {

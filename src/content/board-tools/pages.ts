@@ -1,4 +1,6 @@
 import { queryOne } from '#shared/dom.ts';
+import { ROUND_PARTS } from '#shared/lichess-dom/round.ts';
+import { ANALYSIS_PARTS } from '#shared/lichess-dom/analysis.ts';
 
 // The pages that get board tools, and how each reaches Lichess's menu: the
 // game page's board menu opens on its `h` key, the analysis menu only from
@@ -27,7 +29,7 @@ export function pressKey(target: EventTarget, key: string): void {
 
 export const ROUND: BoardPage = {
   main: 'main.round',
-  board: '.round__app__board',
+  board: ROUND_PARTS.board,
   tools: ['menu', 'flip', 'zen'],
   menuToggle: '.board-menu-toggle-btn',
   menuRows: '.board-menu > section:first-child',
@@ -36,7 +38,7 @@ export const ROUND: BoardPage = {
 
 export const ANALYSIS: BoardPage = {
   main: 'main.analyse',
-  board: '.analyse__board',
+  board: ANALYSIS_PARTS.board,
   tools: ['menu', 'flip'],
   menuToggle: '.analyse__controls > .fbt[data-act="menu"]',
   menuRows: '.analyse__tools > .action-menu .action-menu__tools',
