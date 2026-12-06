@@ -1,5 +1,5 @@
 import { fenTurn } from '#shared/chess/index.ts';
-import { isSacrifice } from '#page/review/chess/material.ts';
+import { isSacrifice } from '#page/review/chess/sacrifice.ts';
 import { normalizeUci, uciToSan } from '#page/review/chess/notation.ts';
 import { isError, type MoveClass, RANK } from '#page/review/classes/classes.ts';
 import { forColor, moveAccuracy } from '#page/review/evaluation/score.ts';
@@ -24,12 +24,7 @@ export function lossClass(loss: number): MoveClass {
 
 function topClass(input: JudgeInput, { before, after, loss, second }: Standing): MoveClass {
   const { previousPosition, position } = input;
-  if (
-    after >= 50 &&
-    before < 95 &&
-    loss < 2 &&
-    isSacrifice(previousPosition.fen, position.fen, position.uci)
-  )
+  if (after >= 50 && before < 95 && loss < 2 && isSacrifice(previousPosition, position))
     return 'brilliant';
   // The only good move: the second best was far worse. Taking back is always
   // the only move, and never hard to find.

@@ -1,13 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { parseFen, type Square } from '#shared/chess/index.ts';
 import { fixtureGames } from '#page/review/fixtures/replay.ts';
-import {
-  attackerSquares,
-  attackerValues,
-  exchangeGain,
-  isHanging,
-  isSacrifice,
-} from './material.ts';
+import { attackerSquares, attackerValues, exchangeGain, isHanging } from './material.ts';
+import { isSacrifice } from './sacrifice.ts';
 import { normalizeUci, sanOf, uciToSan } from './notation.ts';
 // What the original script wrote for these moves.
 import legacy from './fixtures/legacy.json' with { type: 'json' };
@@ -63,9 +58,7 @@ describe('isSacrifice', () => {
     const expected = [...legacy.sacrifices];
     for (const game of fixtureGames())
       for (const [i, node] of game.nodes.slice(1).entries())
-        expect(isSacrifice(game.nodes[i]?.fen ?? '', node.fen, node.uci ?? '')).toBe(
-          expected.shift(),
-        );
+        expect(isSacrifice(game.nodes[i] ?? { fen: '' }, node)).toBe(expected.shift());
     expect(expected).toHaveLength(0);
   });
 
@@ -73,7 +66,7 @@ describe('isSacrifice', () => {
     // Rxd5, taking a rook defended by a pawn: an even trade.
     const before = '4k3/8/4p3/3r4/8/8/8/3RK3 w - - 0 1';
     const after = '4k3/8/4p3/3R4/8/8/8/4K3 b - - 0 1';
-    expect(isSacrifice(before, after, 'd1d5')).toBe(false);
+    expect(isSacrifice({ fen: before }, { fen: after, uci: 'd1d5' })).toBe(false);
   });
 
   it('is not a sacrifice when the only taker is pinned to its king', () => {
@@ -81,7 +74,7 @@ describe('isSacrifice', () => {
     // check from the g8 rook, so the bishop just wins a pawn.
     const before = '6rr/1pkq1p2/1p1pb3/2p1b3/P1P1P2p/1P5P/3QBRP1/3R2K1 b - - 0 26';
     const after = '6rr/1pkq1p2/1p1p4/2p1b3/P1P1P2p/1P5b/3QBRP1/3R2K1 w - - 0 27';
-    expect(isSacrifice(before, after, 'e6h3')).toBe(false);
+    expect(isSacrifice({ fen: before }, { fen: after, uci: 'e6h3' })).toBe(false);
   });
 });
 

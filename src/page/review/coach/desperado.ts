@@ -1,27 +1,12 @@
-import {
-  type Board,
-  isInCheck,
-  parseSquare,
-  type Piece,
-  PIECE_VALUES,
-  type Square,
-} from '#shared/chess/index.ts';
+import { parseSquare, type Piece, PIECE_VALUES } from '#shared/chess/index.ts';
 import { isHanging, pieceOn } from '#page/review/chess/material.ts';
-import { destinations, moved as movedTo } from '#page/review/chess/moves.ts';
+import { escapes } from '#page/review/chess/sacrifice.ts';
 import type { FactInput } from './fact.ts';
 import { type Fact, oneOf, said } from './said.ts';
 
 // A desperado: in the middle of a trade, a piece lost where it stood takes
 // something rather than taking back, and is taken there instead. Said of a
 // good capture, which the engine approves.
-
-/** Whether the piece on `from` has an empty square to go to where it isn't lost. */
-function escapes(board: Board, from: Square, piece: Piece): boolean {
-  return destinations(board, from, piece).some(to => {
-    const after = movedTo(board, from, to);
-    return !board.has(to) && !isInCheck(after, piece.color) && !isHanging(after, to, piece);
-  });
-}
 
 /** The capture, after the other side's, by a piece that was hanging, taken by the engine's reply. */
 export function desperadoFact({ move, facts, before }: FactInput, moved: Piece): Fact | null {

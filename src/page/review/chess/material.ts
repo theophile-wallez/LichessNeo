@@ -3,7 +3,6 @@ import {
   attackers,
   isInCheck,
   opposite,
-  parseFen,
   parseSquare,
   PIECE_VALUES,
 } from '#shared/chess/index.ts';
@@ -73,21 +72,4 @@ export function isHanging(board: Board, square: Square, piece: Piece): boolean {
     Math.min(...hits) < PIECE_VALUES[piece.role] ||
     attackers(board, square, piece.color).length === 0
   );
-}
-
-/**
- * A sound piece sacrifice: the moved piece can be taken by something cheaper,
- * or for free, and it wasn't just a trade.
- */
-export function isSacrifice(fenBefore: string, fenAfter: string, uci: string): boolean {
-  const before = parseFen(fenBefore).board;
-  const after = parseFen(fenAfter).board;
-  const dest = parseSquare(uci.slice(2, 4));
-  const piece = dest ? after.get(dest) : undefined;
-  if (!dest || !piece || piece.role === 'pawn' || piece.role === 'king') return false;
-  const value = PIECE_VALUES[piece.role];
-  const taken = before.get(dest);
-  const captured = taken ? PIECE_VALUES[taken.role] : 0;
-  if (captured >= value) return false;
-  return isHanging(after, dest, piece);
 }

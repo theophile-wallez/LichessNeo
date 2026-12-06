@@ -1839,9 +1839,9 @@
         ]
       },
       {
-        "remark": "Under pressure, the right answer.",
+        "remark": "Wow! Giving up material for a winning attack.",
         "parts": [
-          ["Every other move would have left White worse off."],
+          ["The [[p:wq]]queen is offered, and Black can’t safely take it."],
           ["A complete turnaround: now White has a slight edge.", true]
         ]
       },
@@ -2186,9 +2186,9 @@
         ]
       },
       {
-        "remark": "Sous la pression, la bonne réponse.",
+        "remark": "Waouh ! Du matériel donné pour une attaque gagnante.",
         "parts": [
-          ["Tout autre coup mettait les Blancs en difficulté."],
+          ["La [[p:wq]]dame est offerte, et les Noirs ne peuvent pas la prendre sans risque."],
           ["Retournement complet : maintenant les Blancs ont un léger avantage.", true]
         ]
       },
@@ -3993,8 +3993,11 @@
         "parts": [["No escape for the king now."]]
       },
       {
-        "remark": "Nicely done, the position stays healthy.",
-        "parts": [["Nicely done, the position stays healthy."], ["Equality is restored.", true]]
+        "remark": "That took courage, and it pays off.",
+        "parts": [
+          ["The [[p:br]]rook is offered, and White can’t safely take it."],
+          ["Equality is restored.", true]
+        ]
       },
       {
         "remark": "Taking is right here.",
@@ -4290,8 +4293,11 @@
         "parts": [["Plus d’échappatoire pour le roi."]]
       },
       {
-        "remark": "Bien joué, la position reste saine.",
-        "parts": [["Bien joué, la position reste saine."], ["L’équilibre est rétabli.", true]]
+        "remark": "Il fallait oser, et ça paie.",
+        "parts": [
+          ["La [[p:br]]tour est offerte, et les Blancs ne peuvent pas la prendre sans risque."],
+          ["L’équilibre est rétabli.", true]
+        ]
       },
       {
         "remark": "Prendre est la bonne décision ici.",
@@ -6047,8 +6053,8 @@
         ]
       },
       {
-        "remark": "Nicely done, the position stays healthy.",
-        "parts": [["No time wasted: Black’s mistake is punished."]]
+        "remark": "Material is temporary; this idea isn’t.",
+        "parts": [["The [[p:wn]]knight is offered, and Black can’t safely take it."]]
       },
       {
         "remark": "Solid play. Keep going.",
@@ -6369,8 +6375,10 @@
         ]
       },
       {
-        "remark": "Bien joué, la position reste saine.",
-        "parts": [["Pas de temps perdu : l’erreur des Noirs est punie."]]
+        "remark": "Le matériel passe, l’idée reste.",
+        "parts": [
+          ["Le [[p:wn]]cavalier est offert, et les Noirs ne peuvent pas le prendre sans risque."]
+        ]
       },
       {
         "remark": "Du jeu solide. Continue.",

@@ -1,6 +1,7 @@
 import { type Board, type Color, opposite, parseFen, type Piece } from '#shared/chess/index.ts';
 import { forkedBy } from '#page/review/chess/fork.ts';
 import { pieceOn } from '#page/review/chess/material.ts';
+import { type Offer, sacrificed } from '#page/review/chess/sacrifice.ts';
 import { roleOfLetter, sanOf } from '#page/review/chess/notation.ts';
 import { isError, type MoveClass } from '#page/review/classes/classes.ts';
 import { moveToken } from '#page/review/comment/tokens.ts';
@@ -85,8 +86,8 @@ export function punishes(move: MoveVerdict): boolean {
 // What stands out in a move that needs no correction: what its line wins (a
 // sacrifice aside, which says what it offers, or the pin that keeps it from
 // being taken), the only move.
-function standoutFact(input: FactInput, moved: Piece | undefined): Fact | null {
-  const { move, facts, me, them } = input;
+function standoutFact(input: FactInput): Fact | null {
+  const { move } = input;
   const sacrifice = move.moveClass === 'brilliant';
   const gain = sacrifice ? null : (gainFact(input) ?? inBetweenFact(input));
   if (gain !== null) return gain;
@@ -98,15 +99,19 @@ function standoutFact(input: FactInput, moved: Piece | undefined): Fact | null {
   const matesOnly = move.san.includes('=') || (!input.theirs && /[x+]/.test(move.san));
   const threat = sacrifice ? null : threatsFact(input, matesOnly);
   if (threat !== null) return threat;
-  const pinned = sacrifice ? pinnedOfferFact(input) : null;
-  if (pinned !== null) return pinned;
-  if (move.moveClass === 'brilliant' && moved) {
-    const piece: Piece = { role: moved.role, color: me };
-    const taken = pieceOn(before, move.uci.slice(2, 4));
-    const ways = taken ? facts.offeredFor(piece, taken, them) : facts.offered(piece, them);
-    return said(oneOf(ways, move), 'sacrifice');
-  }
-  return onlyMoveFact(input);
+  const offer = sacrifice ? sacrificed(move.previousPosition, move.position) : null;
+  if (offer === null) return onlyMoveFact(input);
+  const put = offer.square === move.uci.slice(2, 4);
+  return (put ? pinnedOfferFact(input) : null) ?? offerFact(input, offer, put);
+}
+
+// The piece offered, for what it takes when the move puts it there.
+function offerFact({ move, facts, before, them }: FactInput, offer: Offer, put: boolean): Fact {
+  const taken = put ? before.get(offer.square) : undefined;
+  const ways = taken
+    ? facts.offeredFor(offer.piece, taken, them)
+    : facts.offered(offer.piece, them);
+  return said(oneOf(ways, move), 'sacrifice');
 }
 
 // The only move, unless it captures, which the capture says: what it takes is the point.
@@ -153,8 +158,8 @@ function punishedFact({ move, facts, them, sign }: FactInput): Fact | null {
 
 // A mate under way, what stands out, else the fork a quiet move makes: a
 // capture says what it takes first.
-function tacticFact(input: FactInput, moved: Piece | undefined): Fact | null {
-  const standout = mateUnderWay(input) ?? standoutFact(input, moved);
+function tacticFact(input: FactInput): Fact | null {
+  const standout = mateUnderWay(input) ?? standoutFact(input);
   if (standout !== null) return standout;
   return input.move.san.includes('x') ? null : forkFact(input);
 }
@@ -183,7 +188,7 @@ function goodFindings(input: FactInput): Findings {
   const dest = move.uci.slice(2, 4);
   const moved = pieceOn(after, dest);
   // Checks to a draw are the story, whatever else they parry.
-  const tactic = perpetualFact(input) ?? withGift(input, tacticFact(input, moved));
+  const tactic = perpetualFact(input) ?? withGift(input, tacticFact(input));
   if (tactic !== null) return alone(tactic);
   const promotion = roleOfLetter(/=([QRBN])/.exec(move.san)?.[1] ?? '');
   if (promotion)

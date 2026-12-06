@@ -6,6 +6,15 @@ html.ln-ext-shapes main .main-board :is(svg.cg-shapes, svg.cg-shapes-below) > g 
   display: none;
 }
 
+/* The review drops the engine's arrows (isReviewing, page/board/draw.ts): the pieces chessground
+ * stands at the end of a promotion's arrow go with them, or they pile up on the square. */
+html.ln-ext-shapes:is(.ln-ext-review-moves, .ln-ext-review-summary, .ln-ext-review-openings)
+  main
+  .main-board
+  cg-auto-pieces {
+  display: none;
+}
+
 /* z-index 1 like chessground's under-piece layer, and after it in the DOM, so the fills also
  * cover the last-move highlight. */
 svg.ln-ext-marks {

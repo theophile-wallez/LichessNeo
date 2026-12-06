@@ -1848,7 +1848,7 @@
         },
         {
           "ply": 53,
-          "cls": "excellent",
+          "cls": "brilliant",
           "loss": 0,
           "accuracy": 99.9999,
           "best": "a2a4",
@@ -1860,7 +1860,7 @@
           "loss": 0,
           "accuracy": 99.9999,
           "best": "a7a6",
-          "previous": [53, "excellent"]
+          "previous": [53, "brilliant"]
         },
         {
           "ply": 55,
@@ -2323,7 +2323,7 @@
         },
         {
           "ply": 53,
-          "cls": "excellent",
+          "cls": "brilliant",
           "loss": 0,
           "accuracy": 99.9999,
           "best": "a2a4",
@@ -2335,7 +2335,7 @@
           "loss": 0,
           "accuracy": 99.9999,
           "best": "a7a6",
-          "previous": [53, "excellent"]
+          "previous": [53, "brilliant"]
         },
         {
           "ply": 55,
@@ -2458,9 +2458,9 @@
           "good": 1,
           "best": 8,
           "great": 3,
-          "excellent": 11,
+          "excellent": 10,
           "inaccuracy": 1,
-          "brilliant": 1,
+          "brilliant": 2,
           "miss": 1
         },
         "b": {
