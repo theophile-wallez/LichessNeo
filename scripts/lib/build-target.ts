@@ -13,6 +13,7 @@ import { assertLicensed, LICENSES } from './licenses.ts';
 import { fromRoot } from './paths.ts';
 import { assertRecordedTakes, RECORDED_FOLDER } from './recorded-takes.ts';
 import { replaceDir } from './replace-dir.ts';
+import { roundSheet } from './round-sheet.ts';
 
 export const TARGETS: readonly Target[] = ['chrome', 'chrome-store', 'firefox'];
 
@@ -43,7 +44,12 @@ async function settleAll<T>(tasks: readonly Promise<T>[]): Promise<T[]> {
 }
 
 /** Bundles the scripts, and returns the modules bundled into them. */
-async function bundleScripts({ out, release, preview }: BuildOptions): Promise<string[]> {
+async function bundleScripts(
+  { out, release, preview }: BuildOptions,
+  css: string,
+): Promise<string[]> {
+  // Read by content/round-tags, which fills it in the day Lichess renames the move list's tags.
+  const sheet = JSON.stringify(roundSheet(css));
   // A failed build removes its staging folder: no bundle may still be writing into it.
   const bundles = await settleAll(
     SCRIPTS.map(({ input, output, format }) =>
@@ -57,6 +63,7 @@ async function bundleScripts({ out, release, preview }: BuildOptions): Promise<s
             LN_EXT_DEV_BUILD: String(!release),
             LN_EXT_PREVIEW: JSON.stringify(release ? '' : (preview?.name ?? '')),
             LN_EXT_PREVIEW_LINKS: JSON.stringify(release ? [] : (preview?.links ?? [])),
+            LN_EXT_ROUND_SHEET: sheet,
           },
         },
         output: {
@@ -94,9 +101,8 @@ async function buildInto(options: BuildOptions): Promise<void> {
   await cp(fromRoot('public'), out, { recursive: true });
   assertRecordedTakes(await readdir(path.join(out, RECORDED_FOLDER)));
   for (const { from, to } of LICENSES) await cp(fromRoot(from), path.join(out, to));
-  const moduleIds = await bundleScripts(options);
-  assertLicensed(moduleIds);
   const css = await bundleStyles(options);
+  assertLicensed(await bundleScripts(options, css));
   const manifest = ManifestSchema.parse(createManifest(target, version));
   assertExtensionUrls(css, {
     exists: file => existsSync(path.join(out, file)),

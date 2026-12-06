@@ -87,6 +87,9 @@ so the logic can be unit-tested without a page.
   and the user menu's Size slider), controls height, and the right-hand
   panel's tabs, which give the moves, the chat and the game info (and on a
   broadcast's game the round's games and its live board) one area to share.
+- `round-tags`: the game move list's tag names, told from its markup, and our
+  rules for it under those names the day Lichess renames them (the build's
+  copy of those rules, `scripts/lib/round-sheet.ts`), kept for the next page.
 - `game`.
 - `board-tools`: the cog, bookmark star and flip button beside the game and
   analysis boards, the star's row in their menus, the analysis menu floating

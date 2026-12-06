@@ -6,10 +6,12 @@ the root's [AGENTS.md](../../../AGENTS.md).
 
 - **Obfuscated tags.** The game move list's tag names change between Lichess
   releases (now `r7lV`, `DV2X`, `UkxZ`, `aux8`, `MaXN`, active class `bfCf`):
-  `styles/game/move-list.css` lists old and new ones in `:is()`. If the move
-  list loses its style, find the new names in Lichess's round bundle (lila's
-  `ui/round/css/_constants.scss`). `content/layout/panel-tabs.ts` names
-  them too, and `pnpm lichess:drift` says when they change.
+  our stylesheets list old and new ones in `:is()`, and `#shared/round-tags.ts`
+  lists them for the scripts. Until a release names new ones, `content/round-tags`
+  tells them from the page's markup and puts our rules for the list under them,
+  so the list keeps its look. `pnpm lichess:drift` says when they change: then
+  put the new names first in both (lila's `ui/round/css/_constants.scss`), and
+  the build checks that the stylesheets name each part.
 - **Game over.** The end-of-game buttons are `.rcontrols > .follow-up`
   (rematch, new opponent, tournament, then the analysis link, always last).
   "New opponent" exists only for lobby and pool games; otherwise

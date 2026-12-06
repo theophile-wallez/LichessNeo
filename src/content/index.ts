@@ -19,6 +19,7 @@ import { accountRating } from './sidebar/account-rating.ts';
 import { commandPalette } from './command-palette/index.ts';
 import { coachChoice } from './bootstrap/coach-choice.ts';
 import { fideOffset } from './pages/fide.ts';
+import { roundTags } from './round-tags/index.ts';
 import { marks } from './layout/marks.ts';
 import { hasFlags } from './layout/has-flags.ts';
 import { lichessPrefs } from './layout/lichess-prefs.ts';
@@ -132,6 +133,7 @@ const FEATURES = [
   currentSection,
   coachChoice,
   fideOffset,
+  roundTags,
   marks,
   hasFlags,
   lichessPrefs,

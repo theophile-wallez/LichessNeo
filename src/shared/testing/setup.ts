@@ -14,3 +14,5 @@ if (!('rows' in HTMLTableSectionElement.prototype)) {
 Reflect.set(globalThis, 'LN_EXT_DEV_BUILD', false);
 Reflect.set(globalThis, 'LN_EXT_PREVIEW', '');
 Reflect.set(globalThis, 'LN_EXT_PREVIEW_LINKS', []);
+// The move list's rules (content/round-tags), which a test passes itself.
+Reflect.set(globalThis, 'LN_EXT_ROUND_SHEET', '');

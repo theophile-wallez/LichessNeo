@@ -88,6 +88,8 @@ export const StorageKey = {
   settings: prefixed('settings'),
   // The picked color themes' palettes, kept here too to be drawn from document_start (content/colors).
   palettes: prefixed('palettes'),
+  // The game move list's tag names last seen, when Lichess renamed them (content/round-tags).
+  roundTags: prefixed('round-tags'),
 } satisfies Record<string, string | ((...args: never[]) => string)>;
 
 export const SessionKey = {

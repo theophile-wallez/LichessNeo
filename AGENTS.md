@@ -620,9 +620,12 @@ link to it, and a line here). The rest hold everywhere:
   lila's commits since the last review that changed markup we style. A daily
   workflow (`lichess-drift.yml`) runs it and keeps an issue labeled
   `lichess-drift` open while there is something to review, closed by the first
-  clean run after `--mark`. Prefer what lasts: a structure or an element's type
-  (`script[type='application/json']`, the round's one `a.analysis`) over an
-  id or an obfuscated name.
+  clean run after `--mark`. The move list's tags, renamed on lichess.org within a
+  day, sooner than a release clears review, heal by themselves:
+  `content/round-tags` tells the page's names from its markup and puts our rules
+  for the list under them (`#shared/round-tags.ts` lists the names we know). Prefer
+  what lasts: a structure or an element's type (`script[type='application/json']`,
+  the round's one `a.analysis`) over an id or an obfuscated name.
 - **Coordinates.** Lichess swaps `body.coords-out` for `coords-in` while its
   eval gauge shows (`forceInnerCoords`), so only the `<body>` the server sent
   says the user's pick: `content/layout/lichess-prefs.ts` copies an inside

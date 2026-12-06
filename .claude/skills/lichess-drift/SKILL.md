@@ -32,6 +32,10 @@ Read lila's commit (`git -C <lila> show <sha>`) to find what replaced it.
   it (`:is(new, old)`), so tabs on Lichess's former release keep working. Add
   the old name to `allowed` in `scripts/lichess-drift.json`, with the commit
   and "drop it in <month two months on>".
+  The game move list's tags are also in `ROUND_TAGS` (`#shared/round-tags.ts`):
+  new names first there too. Users have the list styled meanwhile
+  (`content/round-tags` heals it), but the first game page after a rename
+  draws it unstyled for a moment.
 - **Gone with nothing in its place.** Drop the rule: it's dead.
 - **Not lila's.** A name from a package lila bundles (multiple-select,
   flatpickr, lichess-pgn-viewer) or one lila builds from a prefix the check

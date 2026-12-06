@@ -8,7 +8,9 @@ import {
 } from '#shared/dom.ts';
 import type { Feature } from '#shared/features.ts';
 import { createOwnedElement } from '#shared/owned-element.ts';
+import { roundSelector } from '#shared/round-tags.ts';
 import { message } from '#content/platform/runtime.ts';
+import { roundNames } from '#content/round-tags/index.ts';
 import { onEveryTick } from '#content/sync-loop.ts';
 
 // The right-hand panel's tabs (styles/panel-tabs.css): from 1020px the moves, the chat and,
@@ -42,7 +44,7 @@ interface Host {
   /** The message naming the part the panel opens on. */
   readonly moves: string;
   /** Its move on the board, scrolled back into view as the moves come on show again. */
-  readonly activeMove?: string;
+  readonly activeMove?: () => string;
   /** Parts offered before the chat, where the page has them. */
   readonly before: readonly PartSpec[];
   /** Parts offered in the chat's place where the page has none. */
@@ -56,8 +58,11 @@ const HOSTS: readonly Host[] = [
     page: 'main.round',
     chat: '.round__side > .mchat',
     moves: 'roundPanelMoves',
-    // The move list's tags, new and old (styles/game/move-list.css).
-    activeMove: ':is(r7lV, i5d) :is(aux8, Z7yx):is(.bfCf, .a1t)',
+    // The move list's tags, ours and those the page uses (content/round-tags).
+    activeMove: () => {
+      const { rmoves, move, active } = roundNames();
+      return `${roundSelector('rmoves', rmoves)} ${roundSelector('move', move)}${roundSelector('active', active)}`;
+    },
     before: [],
     instead: [{ part: 'meta', message: 'roundPanelGame', selector: '.round__side > .game__meta' }],
     after: [],
@@ -216,7 +221,7 @@ const focusOf = (host: Host, part: Part): string | undefined =>
 // The panel's parts keep their scroll only while they show.
 function scrollIntoPlace(host: Host, page: HTMLElement, part: Part): void {
   if (part !== 'chat') {
-    const focus = part === 'moves' ? host.activeMove : focusOf(host, part);
+    const focus = part === 'moves' ? host.activeMove?.() : focusOf(host, part);
     const item = focus ? queryOne(page, focus, HTMLElement) : null;
     if (item) centerInScroller(item);
     return;
