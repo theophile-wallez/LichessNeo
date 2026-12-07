@@ -168,7 +168,8 @@
   }
 
   /* Dropdowns (account, notifications, challenges, friends) open beside the sidebar, their
-     foot level with the buttons'; their look is dropdowns.css's. */
+     foot level with the buttons' (but the challenges, challenges.css); their look is
+     dropdowns.css's. */
   #top .site-buttons .dropdown {
     position: fixed !important;
     top: auto !important;
