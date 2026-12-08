@@ -5,8 +5,9 @@ import { fr } from '#page/review/i18n/fr.ts';
 import { findings } from './fact.ts';
 
 // What the better move is said to have done, against the move played: the
-// other piece to take with, not the danger both moves left, a pawn taken as
-// a pawn once the kings are out, a trade into a won pawn ending.
+// other piece to take with, not the danger both moves left nor the line both
+// opened, a pawn taken as a pawn once the kings are out, a trade into a won
+// pawn ending.
 
 const PLAY = /@[ab]:[^\]]*/g;
 
@@ -37,6 +38,13 @@ describe('the better move', () => {
     const text = factOf(fen, ['b5f1', 'b5a4'], [60, 55]);
     expect(text).toMatch(/keeping the \[\[p:bn\]\]knight pinned to the \[\[p:bq\]\]queen/);
     expect(text).not.toMatch(/danger|harm/);
+  });
+
+  it('isn’t said to open the line the move played opened too', () => {
+    // BqY9XBzt, 15… d6: d5 frees the bishop on c8, and so did d6.
+    const fen = 'r1b2rk1/pp1p1ppp/8/4B3/3P4/1PPBP3/5PPP/R3K2R b KQ - 0 15';
+    expect(factOf(fen, ['d7d6', 'd7d5'], [30, 34])).not.toMatch(/diagonal/);
+    expect(factOf(fen, ['h7h6', 'd7d5'], [30, 34])).toMatch(/opening the diagonal/);
   });
 
   it('takes a pawn by the king as a pawn in an endgame', () => {

@@ -22,6 +22,7 @@ import { bestWins } from './line-facts.ts';
 import { doubleThreatOf } from './double-threat.ts';
 import { reasonMarks, withMove } from './drawing.ts';
 import { leadsToPawnEnding } from './pawn-ending.ts';
+import { openedLineOf } from './open-line.ts';
 import { reasonOf } from './plan.ts';
 import { isEndgame } from './structure.ts';
 import { type Drawing, drawn, type Fact, oneOf, said } from './said.ts';
@@ -126,6 +127,16 @@ export function bestMarks(input: FactInput, reason: Reason | null): Mark[] | nul
   return withMove(move.best, 'defense', reasonMarks(reason, { ...scene, toMove: them }));
 }
 
+// Whether the move played opened the same line for the same slider: d6 frees
+// the bishop on c8 as much as d5 does.
+function openedToo({ move, before, after }: FactInput, reason: Reason): boolean {
+  if (reason.kind !== 'opensLine') return false;
+  const from = parseSquare(move.uci.slice(0, 2));
+  const to = parseSquare(move.uci.slice(2, 4));
+  const played = from !== null && to !== null ? openedLineOf(before, after, [from, to]) : null;
+  return played?.from === reason.from && played.line === reason.line;
+}
+
 // What of the engine's move's reason the move played didn't do too: the
 // same piece out of danger is no difference.
 function beyondPlayed({ move }: FactInput, reason: Reason | null): Reason | null {
@@ -141,7 +152,9 @@ const toldWhy = (input: FactInput, reason: Reason | null): string | null =>
 
 /** What the engine's move did, said after it, and drawn. */
 function whyBest(input: FactInput): { why: string | null; drawing: Drawing | null } {
-  const reason = bestReason(input);
+  const found = bestReason(input);
+  // A line the move played opened too is no reason, nor anything to draw.
+  const reason = found && openedToo(input, found) ? null : found;
   const told = beyondPlayed(input, reason);
   const drawing = drawn(reasonTopic(reason), bestMarks(input, reason));
   return { why: toldWhy(input, told), drawing };
