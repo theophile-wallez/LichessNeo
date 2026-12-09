@@ -1,16 +1,15 @@
 /* ---- Castling --- */
 
-/* Four chips that light up, two per side, instead of checkboxes. Lichess's labels put the
- * side's name before the short castle's box and the long castle's after its box. */
+/* A row per side: its name, then a chip per right that lights up when on, in place of
+ * Lichess's checkboxes. */
 .board-editor .castling {
-  display: grid !important;
-  grid-template-columns: 1fr 1fr;
-  gap: 6px;
+  display: flex !important;
+  flex-direction: column;
+  gap: 8px !important;
   margin: 0 !important;
 }
 
 .board-editor .castling > strong {
-  grid-column: 1 / -1;
   color: var(--ln-ext-text-dim);
   font-size: 11px;
   font-weight: 800;
@@ -18,17 +17,39 @@
   text-transform: uppercase;
 }
 
-.board-editor .castling > div {
-  display: contents !important;
+.board-editor .castling-table {
+  grid-template-columns: auto 1fr 1fr !important;
+  gap: 6px 8px !important;
+  margin: 0 !important;
 }
 
-.board-editor .castling label {
+.board-editor .castling-color-name {
+  padding-inline-end: 4px;
+  color: var(--ln-ext-text-dim);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.board-editor .castling-check {
   position: relative;
-  display: flex !important;
+  display: block !important;
+}
+
+/* The checkbox stays, out of sight, so the chip keeps the keyboard. */
+.board-editor .castling-check .form-check__input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.board-editor .castling-label {
+  display: flex;
   align-items: center;
   justify-content: center;
   height: 32px;
-  margin: 0 !important;
+  margin: 0;
   border-radius: 8px;
   background: var(--ln-ext-bg-raised);
   color: var(--ln-ext-text-dim);
@@ -41,27 +62,25 @@
     box-shadow 0.15s !important;
 }
 
-.board-editor .castling label:hover {
+.board-editor .castling-label:hover {
   color: var(--ln-ext-text);
 }
 
-.board-editor .castling label:has(> input:checked) {
+.board-editor .castling-check:has(input:checked) .castling-label {
   background: color-mix(in srgb, var(--ln-ext-accent) 22%, transparent);
   box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ln-ext-accent) 60%, transparent);
   color: var(--ln-ext-text-strong);
 }
 
-.board-editor .castling label:has(> input:focus-visible) {
+.board-editor .castling-check:has(input:focus-visible) .castling-label {
   outline: 2px solid var(--ln-ext-accent);
   outline-offset: 2px;
 }
 
-/* Hidden but still focusable, so the chip keeps the keyboard. */
-.board-editor .castling input {
-  position: absolute;
-  margin: 0;
-  opacity: 0;
-  pointer-events: none;
+/* A right the position rules out: the king or the rook isn't on its square. */
+.board-editor .castling-check:has(input:disabled) .castling-label {
+  opacity: 0.4;
+  cursor: not-allowed;
 }
 
 /* ---- En passant --- */
