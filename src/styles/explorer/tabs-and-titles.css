@@ -97,14 +97,14 @@
   font-size: 15px;
 }
 
-/* "Masters database" reads "Masters", like the other tabs. The player tab keeps
- * "as white": that's what a click on it switches. */
-.explorer-box .explorer-title > .active:is(.masters, .lichess) {
+/* "Masters database" reads "Masters", like the other tabs (Broadcasts too). The
+ * player tab keeps "as white": that's what a click on it switches. */
+.explorer-box .explorer-title > .active:is(.masters, .lichess, .broadcasts) {
   font-size: 0 !important;
   gap: 0;
 }
 
-.explorer-box .explorer-title > .active:is(.masters, .lichess)::before {
+.explorer-box .explorer-title > .active:is(.masters, .lichess, .broadcasts)::before {
   margin-right: 6px !important;
 }
 

@@ -198,13 +198,10 @@ html.light :is(main.analyse, main.puzzle, .board-editor) .ceval[data-ln-ext-lead
   text-align: center;
 }
 
-:is(main.analyse, main.puzzle, .board-editor) .pv_box .pv-san {
+/* `.pv-san` is the moves' tag on Lichess's former release (lila adeb31e). */
+:is(main.analyse, main.puzzle, .board-editor) .pv_box :is(san, .pv-san) {
   color: var(--ln-ext-text);
   font-weight: 700;
-}
-
-:is(main.analyse, main.puzzle, .board-editor) .pv_box .pv-wrap-toggle {
-  display: none !important;
 }
 
 /* The best line's first move as a suggestion, its sequel dimmed. */
@@ -216,17 +213,20 @@ html.light :is(main.analyse, main.puzzle, .board-editor) .ceval[data-ln-ext-lead
 :is(main.analyse, main.puzzle, .board-editor)
   .pv_box
   .pv:first-child
-  > span:not(.pv-san, .pv-wrap-toggle) {
+  > :is(number, span:not(.pv-san)) {
   color: var(--ln-ext-font-dimmer);
   font-size: 12px;
 }
 
-:is(main.analyse, main.puzzle, .board-editor) .pv_box .pv:first-child .pv-san {
+:is(main.analyse, main.puzzle, .board-editor) .pv_box .pv:first-child :is(san, .pv-san) {
   color: var(--ln-ext-text-dim);
   font-weight: 600;
 }
 
-:is(main.analyse, main.puzzle, .board-editor) .pv_box .pv:first-child .pv-san[data-move-index='0'] {
+:is(main.analyse, main.puzzle, .board-editor)
+  .pv_box
+  .pv:first-child
+  :is(san, .pv-san)[data-move-index='0'] {
   flex: none;
   padding: 3px 10px 3px 30px;
   border-radius: 7px;
@@ -244,6 +244,6 @@ html.light
   :is(main.analyse, main.puzzle, .board-editor)
   .pv_box
   .pv:first-child
-  .pv-san[data-move-index='0'] {
+  :is(san, .pv-san)[data-move-index='0'] {
   background-image: url('chrome-extension://__MSG_@@extension_id__/img/hugeicons/idea-01--b98a0c.svg');
 }
