@@ -1,21 +1,146 @@
-MIT License
+Lichess Neo License (Source-Available, Personal Use Only)
 
 Copyright (c) 2026 Théophile Wallez
+All rights reserved, except as expressly granted below.
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+1. Scope
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+This license governs the "Work": all source code, scripts, stylesheets,
+documentation, website files (site/), store listings and artwork (store/),
+3D coach models and animations, board photographs and textures, piece sets,
+sound recordings (including the Boxwood set), and other original files in
+this repository, except for the third-party and separately licensed portions
+listed in Section 6.
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+2. Permitted Uses
+
+Subject to the terms of this license, the copyright holder grants you a
+non-exclusive, royalty-free, non-transferable permission to:
+
+- View, clone, and fork this repository on GitHub in accordance with
+  GitHub's Terms of Service.
+- Copy, modify, compile, build, and run the Work solely for your own
+  personal, non-commercial use on your own devices.
+- Submit pull requests, patches, or bug reports to the official repository
+  (https://github.com/theophile-wallez/LichessNeo).
+
+3. Prohibited Uses
+
+Without the copyright holder's prior written permission, you may NOT:
+
+- Commercial use: Use the Work, or any modified or derivative version of it,
+  for any commercial, business, or revenue-generating purpose — including
+  selling it, displaying ads, placing it behind a paywall, collecting paid
+  sponsorships or donations tied to a fork, or bundling it into a commercial
+  product or service.
+- Redistribution or publishing: Publish, distribute, sublicense, sell, or
+  otherwise make available to third parties any copy, build, package, or
+  derivative version of the Work — including as a browser extension or
+  add-on (Chrome Web Store, Firefox Add-ons / AMO, Microsoft Edge Add-ons,
+  Opera Add-ons, Safari App Store, or any other store), a downloadable ZIP
+  or GitHub Release for others to install, a userscript, a desktop or mobile
+  application, or a hosted web service or mirror.
+
+Keeping a public fork on GitHub solely for your own personal use or to
+submit pull requests to the official repository is permitted, provided you
+do not publish releases, packages, or installable builds for others, or
+promote the fork as an alternative distribution.
+
+4. Name and Branding
+
+This license grants no rights to use the name "Lichess Neo", its logos,
+icons, promotional artwork, or the domain "lichessneo.com" (or any
+confusingly similar name or mark) in connection with any fork, derivative
+work, store listing, website, or promotion, except as reasonably necessary to
+truthfully identify and link back to the official repository.
+
+Lichess Neo is an unofficial fan project and is not affiliated with,
+endorsed by, or sponsored by Lichess.org.
+
+5. Contributions
+
+By submitting a pull request, patch, or other contribution to the official
+repository, you retain copyright in your contribution and grant the
+copyright holder a perpetual, worldwide, non-exclusive, royalty-free,
+irrevocable, sublicensable license to use, modify, distribute, and relicense
+your contribution as part of the Work under this license and any future
+license.
+
+6. Third-Party and Separately Licensed Portions
+
+This license does not restrict rights granted under the separate licenses of
+the following portions, which remain governed by their own licenses:
+
+- Example pack and samples (packs/example/, packs/samples/,
+  packs/warm-wood.zip): CC0 1.0 Universal. You are free to copy, modify, and
+  share them to create your own packs.
+- Opening theory texts (src/page/review/theory/, tools/openings/theory/,
+  site/demo/theory.json): Creative Commons Attribution-ShareAlike 4.0
+  International (CC BY-SA 4.0), adapted from Wikibooks and Wikipedia (see
+  public/licenses/wikibooks-opening-theory.txt).
+- Chess openings dataset (src/page/review/practice/openings-data.ts): CC0 1.0
+  Universal (see public/licenses/chess-openings.txt).
+- Board wave effect (src/content/board-wave/wave/): MIT License,
+  Copyright (c) 2026 Jakub Antalik (see
+  public/licenses/distortion-waves.md).
+- Website third-party fonts, pieces, and browser logos (site/fonts/,
+  site/pieces/cburnett/, site/logos/): SIL Open Font License, GPLv2+,
+  MPL 2.0, and the licenses and trademark notices listed in
+  site/fonts/README.md, site/pieces/cburnett/README.md, and
+  site/logos/README.md.
+- Hugeicons SVGs (public/img/hugeicons/ and inline Hugeicons in
+  store/templates/store.css): MIT License, from @hugeicons/core-free-icons.
+- Bundled third-party packages (including the packages listed in
+  scripts/lib/licenses.ts and shipped in each build's licenses/ folder, as
+  well as number-flow bundled into the site demo): licensed under their
+  respective MIT licenses.
+
+7. Prior MIT Releases and Earlier Contributions
+
+Versions of this repository published prior to this license change (all
+commits preceding the commit introducing this license, including release
+v0.2.537 and earlier) were released under the MIT License. This license
+applies from this commit forward and does not retroactively revoke rights
+previously granted under the MIT License for those earlier versions.
+
+Earlier contributions submitted under the MIT License prior to this change
+(including contributions by Andre Junior, GitHub: andrelsjunior, in PRs
+#9-#13) remain subject to the following preserved MIT notice:
+
+  MIT License
+
+  Copyright (c) 2026 Théophile Wallez and prior MIT contributors
+  (including Andre Junior)
+
+  Permission is hereby granted, free of charge, to any person obtaining a
+  copy of this software and associated documentation files (the "Software"),
+  to deal in the Software without restriction, including without limitation
+  the rights to use, copy, modify, merge, publish, distribute, sublicense,
+  and/or sell copies of the Software, and to permit persons to whom the
+  Software is furnished to do so, subject to the following conditions:
+
+  The above copyright notice and this permission notice shall be included in
+  all copies or substantial portions of the Software.
+
+  THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+  IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+  FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL
+  THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+  LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+  FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
+  DEALINGS IN THE SOFTWARE.
+
+8. Termination
+
+Any violation of the terms of this license automatically terminates the
+permissions granted to you under Section 2.
+
+9. No Warranty and Limitation of Liability
+
+THE WORK IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
 IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
 FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
 AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF OR IN CONNECTION WITH THE WORK OR THE USE OR OTHER DEALINGS
+IN THE WORK.
