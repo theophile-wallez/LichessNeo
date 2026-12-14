@@ -111,4 +111,8 @@
   text-shadow: none !important;
   background: currentColor;
   mask: var(--ln-ext-glyph) center / 1em 1em no-repeat;
+  /* Lichess's glyph overflows a line shorter than itself, but the icon can't paint past its
+   * box: a block glyph (a flex item's, under `line-height: 1.2em` or 0) is at least 1em tall.
+   * An inline one ignores it, and its background already covers the font's height. */
+  min-height: 1em;
 }
