@@ -123,7 +123,8 @@ no errors, and the warnings the notes below explain.
   add-on runs on Firefox for Android 142 and later).
 - **Tags:** chess, lichess, theme, dark mode, game review.
 - **Support site:** https://github.com/theophile-wallez/LichessNeo/issues
-- **License:** MIT.
+- **License:** Custom License (paste the text of `LICENSE` in AMO's developer
+  dashboard: source-available, personal use only).
 - **Privacy policy:** none; the manifest declares no data collection
   (`data_collection_permissions: none`).
 - **Screenshots:** the five 1280×800 images, with their captions:

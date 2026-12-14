@@ -184,4 +184,13 @@ responsible for any problem that comes from using it. See the
 
 ## License
 
-[MIT](LICENSE)
+[Source-available, personal use only](LICENSE). You can read, fork, modify and
+build the code for your own personal, non-commercial use, or open pull requests
+here. Commercial use, redistribution (including publishing a fork on browser
+extension stores), and reusing the "Lichess Neo" name or branding require prior
+written permission.
+
+Third-party code and assets (including the CC BY-SA 4.0 opening theory texts,
+MIT-licensed libraries and the CC0 example pack in
+[packs/example](packs/example)) keep their own licenses; see [LICENSE](LICENSE)
+for the full terms.

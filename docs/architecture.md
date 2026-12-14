@@ -47,10 +47,10 @@ Each directory has its own `tsconfig.json`, so a page-world file that names
 
 `src/manifest.ts` defines the manifest for every target (Chrome, the Chrome
 Web Store, Firefox). `scripts/build.ts` bundles each script with rolldown into
-an IIFE, joins the stylesheets, copies `public/` and the bundled packages'
-licenses (`scripts/lib/licenses.ts`) and writes the manifest. It builds beside
-`dist/<target>/`, then swaps the result in whole: the browser, and its dev
-reload, never see a half-written or failed build.
+an IIFE, joins the stylesheets, copies `public/`, `LICENSE` and the bundled
+packages' licenses (`scripts/lib/licenses.ts`) and writes the manifest. It
+builds beside `dist/<target>/`, then swaps the result in whole: the browser,
+and its dev reload, never see a half-written or failed build.
 
 ## Features
 

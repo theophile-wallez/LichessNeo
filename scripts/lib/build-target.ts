@@ -99,6 +99,7 @@ async function checkFirefoxBuild(out: string): Promise<void> {
 async function buildInto(options: BuildOptions): Promise<void> {
   const { target, out, version } = options;
   await cp(fromRoot('public'), out, { recursive: true });
+  await cp(fromRoot('LICENSE'), path.join(out, 'LICENSE'));
   assertRecordedTakes(await readdir(path.join(out, RECORDED_FOLDER)));
   for (const { from, to } of LICENSES) await cp(fromRoot(from), path.join(out, to));
   const css = await bundleStyles(options);
