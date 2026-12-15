@@ -5,6 +5,8 @@ import { StoredRecordCodec } from '#page/review/evaluation/stored.ts';
 import { fixtureGames, replay } from '#page/review/fixtures/replay.ts';
 import { en } from '#page/review/i18n/en.ts';
 import { fr } from '#page/review/i18n/fr.ts';
+import { hindi } from '#page/review/i18n/hi.ts';
+import { russian } from '#page/review/i18n/ru.ts';
 import type { ReviewLanguage } from '#page/review/i18n/types.ts';
 import { judge } from '#page/review/judge/judge.ts';
 import type { MoveVerdict } from '#page/review/judge/types.ts';
@@ -208,5 +210,32 @@ describe('trajectory', () => {
 describe('hash', () => {
   it('is the original’s FNV-1a', () => {
     for (const [text, value] of units.hashes) expect(hash(String(text))).toBe(value);
+  });
+});
+
+describe('Hindi and Russian fixture game comments', () => {
+  it.each([
+    ['hi', hindi],
+    ['ru', russian],
+  ] as const)('explains every fixture move cleanly in %s for every viewer', (code, build) => {
+    for (const viewer of [null, 'white', 'black'] as const) {
+      const language = build(viewer);
+      for (const game of fixtureGames()) {
+        const context = { gameId: game.id, coach: game.coach, language };
+        for (const move of replay(game)) {
+          const parts = explanation(move, context, {
+            opening: game.opening,
+            threats: NO_THREATS,
+            turning: false,
+            recent: new Set(),
+          });
+          expect(parts.length, `${code} ${game.name} ${move.ply}`).toBeGreaterThan(0);
+          for (const part of parts) {
+            expect(part.text, `${code} ${game.name} ${move.ply}`).not.toBe('');
+            expect(part.text).not.toMatch(/\bundefined\b|\bnull\b|\{m\}|पर पर/);
+          }
+        }
+      }
+    }
   });
 });

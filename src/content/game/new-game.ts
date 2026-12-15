@@ -1,6 +1,6 @@
 import { createElement, queryOne, setData } from '#shared/dom.ts';
 import type { Feature } from '#shared/features.ts';
-import { isFrench } from '#shared/lang.ts';
+import { supportedLang } from '#shared/lang.ts';
 import { onEveryTick } from '#content/sync-loop.ts';
 import { finishedGame, type FinishedGame } from './move-times.ts';
 import { newGameLabel } from '#shared/time-control.ts';
@@ -14,7 +14,7 @@ import { ROUND_PARTS } from '#shared/lichess-dom/round.ts';
 export function syncNewGame(game: FinishedGame | null): void {
   const followUp = queryOne(document, `${ROUND_PARTS.page} ${ROUND_PARTS.followUp}`, HTMLElement);
   if (!followUp || !game) return;
-  const label = newGameLabel(game.clock, isFrench());
+  const label = newGameLabel(game.clock, supportedLang());
   const lichessButton = queryOne(followUp, '.new-opponent', HTMLElement);
   if (lichessButton) {
     setData(lichessButton, 'lnExtLabel', label);

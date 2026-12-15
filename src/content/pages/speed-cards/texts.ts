@@ -1,4 +1,6 @@
 import type { SeekPerf } from '#shared/custom-seek.ts';
+import { HINDI_SPEED } from './texts-hi.ts';
+import { RUSSIAN_SPEED } from './texts-ru.ts';
 
 // The speed cards' words, in the languages the home's hero speaks
 // (hero-texts.ts); English otherwise. The heading is Lichess's own: its quick
@@ -131,6 +133,8 @@ const TEXTS: Readonly<Record<string, SpeedTexts>> = {
     cancel: 'Cancelar',
     play: pool => `Jogar uma partida ${pool}`,
   },
+  hi: HINDI_SPEED,
+  ru: RUSSIAN_SPEED,
 };
 
 /** The cards' words for a page language (`fr`, `pt-BR`…). */

@@ -96,6 +96,30 @@ html[lang^='pt'] main.lobby .lobby__feed::before {
 html[lang^='pt'] main.lobby .lobby__streams::before {
   content: 'Transmissões ao vivo';
 }
+html[lang^='hi'] main.lobby .lobby__tv::before {
+  content: 'चुनिंदा खेल';
+}
+html[lang^='hi'] main.lobby .lobby__blog::before {
+  content: 'ब्लॉग से';
+}
+html[lang^='hi'] main.lobby .lobby__feed::before {
+  content: 'नया क्या है';
+}
+html[lang^='hi'] main.lobby .lobby__streams::before {
+  content: 'लाइव स्ट्रीम';
+}
+html[lang^='ru'] main.lobby .lobby__tv::before {
+  content: 'Партия в эфире';
+}
+html[lang^='ru'] main.lobby .lobby__blog::before {
+  content: 'Из блога';
+}
+html[lang^='ru'] main.lobby .lobby__feed::before {
+  content: 'Что нового';
+}
+html[lang^='ru'] main.lobby .lobby__streams::before {
+  content: 'Прямые трансляции';
+}
 
 /* Lichess repeats the support links inside these blocks on some widths. */
 main.lobby :is(.lobby__tv, .lobby__puzzle) > .lobby__support-link {

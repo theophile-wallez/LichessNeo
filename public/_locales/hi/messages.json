@@ -1,0 +1,1904 @@
+{
+  "messagesLanguage": {
+    "message": "hi"
+  },
+  "extDescription": {
+    "message": "एक आधुनिक Lichess: खुला-खुला लेआउट, चंचल पृष्ठ, आपका बोर्ड, मोहरे, ध्वनियाँ और हर खेल की समीक्षा।"
+  },
+  "sidebarCollapse": {
+    "message": "साइडबार सिकोड़ें"
+  },
+  "navLobby": {
+    "message": "लॉबी"
+  },
+  "sidebarExpand": {
+    "message": "साइडबार फैलाएँ"
+  },
+  "puzzleMenu": {
+    "message": "पहेली का विवरण और सेटिंग्स"
+  },
+  "puzzleSolved": {
+    "message": "पहले ही प्रयास में"
+  },
+  "puzzleFailed": {
+    "message": "चूक"
+  },
+  "settingsLink": {
+    "message": "Lichess Neo"
+  },
+  "settingsPageAppearance": {
+    "message": "सूरत"
+  },
+  "settingsPageBoard": {
+    "message": "बोर्ड और ध्वनियाँ"
+  },
+  "settingsPageCoach": {
+    "message": "कोच"
+  },
+  "settingsPageAnalysis": {
+    "message": "विश्लेषण"
+  },
+  "settingsGroupYou": {
+    "message": "आप"
+  },
+  "settingsGroupRatings": {
+    "message": "रेटिंग"
+  },
+  "settingsGroupReview": {
+    "message": "खेल समीक्षा"
+  },
+  "settingsGroupAnalysisBoard": {
+    "message": "विश्लेषण बोर्ड"
+  },
+  "looksBoard": {
+    "message": "बोर्ड"
+  },
+  "looksBoardBody": {
+    "message": "आपके खेलों, पहेलियों और विश्लेषणों का बोर्ड।"
+  },
+  "looksPieces": {
+    "message": "मोहरे"
+  },
+  "looksPiecesBody": {
+    "message": "हर बोर्ड पर मोहरे।"
+  },
+  "looksSounds": {
+    "message": "ध्वनियाँ"
+  },
+  "looksSoundsBody": {
+    "message": "चालों और खेलों की ध्वनियाँ।"
+  },
+  "looksOurs": {
+    "message": "Lichess Neo"
+  },
+  "looksPacks": {
+    "message": "आपके पैक"
+  },
+  "looksPacksMine": {
+    "message": "आपकी फ़ाइलों से"
+  },
+  "looksClassic": {
+    "message": "क्लासिक"
+  },
+  "looksBacklit": {
+    "message": "बैकलिट"
+  },
+  "looksWood": {
+    "message": "लकड़ी"
+  },
+  "looksMarble": {
+    "message": "संगमरमर"
+  },
+  "looksMisc": {
+    "message": "विविध"
+  },
+  "looksCustom": {
+    "message": "अनुकूलित"
+  },
+  "looksLichess": {
+    "message": "Lichess"
+  },
+  "looksLichessFailed": {
+    "message": "Lichess की सूची लोड नहीं हो सकी।"
+  },
+  "looksDeleteBoard": {
+    "message": "$1 हटाएँ"
+  },
+  "looksPreview": {
+    "message": "पूर्वावलोकन"
+  },
+  "looksPreviewBody": {
+    "message": "आपका बोर्ड, मोहरे और ध्वनियाँ, एक छोटी सी बाजी में।"
+  },
+  "looksPreviewPlay": {
+    "message": "बाजी खेलें"
+  },
+  "settingsPageProfile": {
+    "message": "प्रोफ़ाइल और रेटिंग"
+  },
+  "avatarTitle": {
+    "message": "आपका अवतार"
+  },
+  "avatarBody": {
+    "message": "केवल आपको दिखाई देता है।"
+  },
+  "avatarModeName": {
+    "message": "मेरा नाम"
+  },
+  "avatarModeCoach": {
+    "message": "एक कोच"
+  },
+  "avatarModePicture": {
+    "message": "एक तस्वीर"
+  },
+  "avatarNameNote": {
+    "message": "कोच और रंग जो आपका नाम आपको देता है: वही जो सबको दिखते हैं।"
+  },
+  "avatarCoach": {
+    "message": "कोच"
+  },
+  "avatarColor": {
+    "message": "रंग"
+  },
+  "avatarColorBlue": {
+    "message": "नीला"
+  },
+  "avatarColorPurple": {
+    "message": "बैंगनी"
+  },
+  "avatarColorPink": {
+    "message": "गुलाबी"
+  },
+  "avatarColorRed": {
+    "message": "लाल"
+  },
+  "avatarColorOrange": {
+    "message": "नारंगी"
+  },
+  "avatarColorGreen": {
+    "message": "हरा"
+  },
+  "avatarColorCyan": {
+    "message": "सियान"
+  },
+  "avatarUpload": {
+    "message": "एक तस्वीर चुनें"
+  },
+  "avatarPictureNote": {
+    "message": "PNG, JPEG, WebP या GIF। बीच में वर्गाकार काटा जाता है और केवल इसी ब्राउज़र में रखा जाता है।"
+  },
+  "avatarPictureFailed": {
+    "message": "यह तस्वीर पढ़ी नहीं जा सकी।"
+  },
+  "avatarEdit": {
+    "message": "अपना अवतार बदलें"
+  },
+  "nameTitle": {
+    "message": "आपका नाम"
+  },
+  "nameBody": {
+    "message": "केवल आपको दिखाई देता है।"
+  },
+  "nameSave": {
+    "message": "सहेजें"
+  },
+  "nameReset": {
+    "message": "मेरा उपयोगकर्ता नाम इस्तेमाल करें"
+  },
+  "coachPickTitle": {
+    "message": "आपका कोच"
+  },
+  "coachPickBody": {
+    "message": "आपका कोच आपके खेलों की समीक्षा करता है, पहेलियों में आपका हौसला बढ़ाता है और अभ्यास के लक्ष्य आपको पढ़कर सुनाता है।"
+  },
+  "coachPickHello": {
+    "message": "नमस्ते, मैं $1 हूँ! आइए साथ मिलकर शतरंज में बेहतर बनें।"
+  },
+  "coachNone": {
+    "message": "कोई नहीं"
+  },
+  "coachRandom": {
+    "message": "रैंडम"
+  },
+  "coachPickNone": {
+    "message": "कोई कोच नहीं, कोई रोबोट नहीं: सुझाव रहते हैं, लेकिन कहने वाला कोई नहीं।"
+  },
+  "coachPickRandom": {
+    "message": "हर पृष्ठ पर एक नया कोच! यहाँ यह $1 है।"
+  },
+  "homeCoachTitle": {
+    "message": "मुखपृष्ठ का कोच"
+  },
+  "homeCoachBody": {
+    "message": "मुखपृष्ठ पर आपका स्वागत करने वाला कोच। यह आपका कोच है, जब तक कि आप मुखपृष्ठ को अपना अलग कोच न दें।"
+  },
+  "homeCoachFollow": {
+    "message": "मेरा कोच"
+  },
+  "homeCoachOwn": {
+    "message": "कोई दूसरा कोच"
+  },
+  "coachPawn": {
+    "message": "प्यादा"
+  },
+  "coachFennec": {
+    "message": "फ़ेनेक"
+  },
+  "coachDino": {
+    "message": "डिनो"
+  },
+  "coachAxolotl": {
+    "message": "ऐक्सोलोटल"
+  },
+  "coachFrog": {
+    "message": "मेंढक"
+  },
+  "coachBee": {
+    "message": "मधुमक्खी"
+  },
+  "coachOctopus": {
+    "message": "ऑक्टोपस"
+  },
+  "coachRobot": {
+    "message": "रोबोट"
+  },
+  "coachMushroom": {
+    "message": "मशरूम"
+  },
+  "coachSnail": {
+    "message": "घोंघा"
+  },
+  "coachGhost": {
+    "message": "भूत"
+  },
+  "coachCactus": {
+    "message": "कैक्टस"
+  },
+  "coachToast": {
+    "message": "टोस्ट"
+  },
+  "coachRook": {
+    "message": "हाथी"
+  },
+  "coachKnight": {
+    "message": "घोड़ा"
+  },
+  "coachBishop": {
+    "message": "ऊँट"
+  },
+  "coachKing": {
+    "message": "राजा"
+  },
+  "coachQueen": {
+    "message": "वज़ीर"
+  },
+  "coachBunny": {
+    "message": "ख़रगोश"
+  },
+  "coachCat": {
+    "message": "बिल्ली"
+  },
+  "coachDragon": {
+    "message": "ड्रैगन"
+  },
+  "coachBoiledEgg": {
+    "message": "अंडा"
+  },
+  "coachSoda": {
+    "message": "सोडा"
+  },
+  "coachCloud": {
+    "message": "बादल"
+  },
+  "coachSlime": {
+    "message": "स्लाइम"
+  },
+  "coachStar": {
+    "message": "तारा"
+  },
+  "settingUiSounds": {
+    "message": "इंटरफ़ेस ध्वनियाँ"
+  },
+  "settingUiSoundsBody": {
+    "message": "एक्सटेंशन के नियंत्रणों का उपयोग करते समय छोटी ध्वनियाँ, जैसे Stockfish के स्तर स्लाइडर की खट-खट। Lichess की ध्वनियाँ और आपके पैक की ध्वनियाँ नहीं बदलतीं।"
+  },
+  "settingCoachMotion": {
+    "message": "एनिमेटेड कोच"
+  },
+  "settingCoachMotionBody": {
+    "message": "आपका कोच 3D में चलता है और आपकी चालों और आपके क्लिकों पर प्रतिक्रिया देता है। बंद होने पर यह एक स्थिर चित्र रहता है, साधारण कंप्यूटर के लिए हल्का।"
+  },
+  "settingAnalysisCoach": {
+    "message": "विश्लेषण बोर्ड पर कोच"
+  },
+  "settingAnalysisCoachBody": {
+    "message": "विश्लेषण बोर्ड पर, कोच आपकी हर चाल का आकलन करता है। बंद होने पर बोर्ड Lichess के इंजन के हवाले छोड़ दिया जाता है। आपके खेलों की समीक्षाओं में कोच रहता है।"
+  },
+  "settingCoachBoard": {
+    "message": "बोर्ड पर कोच के चित्र"
+  },
+  "settingCoachBoardBody": {
+    "message": "चाल समझाते समय कोच बोर्ड पर जो चित्र बनाता है। सभी दिखाएँ, कोई नहीं, या केवल वही जो आपको पसंद हों।"
+  },
+  "settingClassStyle": {
+    "message": "मूल्यांकन शैली"
+  },
+  "settingClassStyleBody": {
+    "message": "समीक्षा सर्वश्रेष्ठ, उत्कृष्ट और अच्छी चालों को कैसे चिह्नित करती है: एक तारा, एक अंगूठा ऊपर और एक सही का निशान, या तीन, दो और एक बिंदु।"
+  },
+  "settingReviewRating": {
+    "message": "सारांश में अनुमानित Elo दिखाएँ"
+  },
+  "settingReviewRatingBody": {
+    "message": "खेल के बाद, समीक्षा आपके स्तर का अनुमान लगाती है, जैसे “आपने 1600 Elo के खिलाड़ी की तरह खेला।”"
+  },
+  "classStyleIcons": {
+    "message": "चिह्न"
+  },
+  "classStyleDots": {
+    "message": "बिंदु"
+  },
+  "drawingsAll": {
+    "message": "सभी"
+  },
+  "drawingsNone": {
+    "message": "कोई नहीं"
+  },
+  "drawingsCount": {
+    "message": "$1 में से $2"
+  },
+  "drawingMates": {
+    "message": "शह और मात"
+  },
+  "drawingMatesBody": {
+    "message": "राजा के चारों ओर जाल"
+  },
+  "drawingForks": {
+    "message": "फोर्क"
+  },
+  "drawingForksBody": {
+    "message": "एक साथ दो मोहरों पर हमला"
+  },
+  "drawingPins": {
+    "message": "पिन और स्क्यूअर"
+  },
+  "drawingPinsBody": {
+    "message": "मोहरों से गुज़रने वाली रेखा"
+  },
+  "drawingLines": {
+    "message": "एक्स-रे और खुला हमला"
+  },
+  "drawingLinesBody": {
+    "message": "आकर्षण, रास्ता खाली करना, कटी रेखाएँ"
+  },
+  "drawingHanging": {
+    "message": "असुरक्षित मोहरे"
+  },
+  "drawingHangingBody": {
+    "message": "जो गिरते हैं, जो फँस जाते हैं"
+  },
+  "drawingChecks": {
+    "message": "शह"
+  },
+  "drawingChecksBody": {
+    "message": "प्रति-शह, बीच की शह"
+  },
+  "drawingThreats": {
+    "message": "धमकियाँ"
+  },
+  "drawingThreatsBody": {
+    "message": "हमले में आए मोहरे, बचाए गए मोहरे"
+  },
+  "drawingPlans": {
+    "message": "योजनाएँ"
+  },
+  "drawingPlansBody": {
+    "message": "स्तंभ, विकर्ण, आगे की चौकियाँ"
+  },
+  "drawingPawns": {
+    "message": "मुक्त प्यादे"
+  },
+  "drawingPawnsBody": {
+    "message": "प्यादे का रास्ता, दायरे का नियम"
+  },
+  "drawingEndings": {
+    "message": "एंडगेम"
+  },
+  "drawingEndingsBody": {
+    "message": "ऑपोज़िशन, मुख्य घर, ल्यूकेना"
+  },
+  "packsTitle": {
+    "message": "पैक"
+  },
+  "packsBeta": {
+    "message": "बीटा"
+  },
+  "packsBody": {
+    "message": "आपके अपने बोर्ड, मोहरे और ध्वनियाँ: अपनी फ़ाइलें उनकी पंक्ति पर छोड़ें, या GitHub से एक पैक आयात करें। किसी टाइल पर क्लिक करके उसे इस्तेमाल करें, या उपयोगकर्ता मेनू में चुनें।"
+  },
+  "packsEmpty": {
+    "message": "अभी तक कोई पैक आयात नहीं किया गया।"
+  },
+  "packsUnreadable": {
+    "message": "आयात किए गए पैक पढ़े नहीं जा सके।"
+  },
+  "packsPartBoard": {
+    "message": "बोर्ड"
+  },
+  "packsPartPieces": {
+    "message": "मोहरे"
+  },
+  "packsPartSounds": {
+    "message": "ध्वनियाँ"
+  },
+  "packsPartBoards": {
+    "message": "$1 बोर्ड"
+  },
+  "packsPartPieceSets": {
+    "message": "$1 मोहरों के सेट"
+  },
+  "packsPartSoundSets": {
+    "message": "$1 ध्वनियों के सेट"
+  },
+  "packsRemove": {
+    "message": "हटाएँ"
+  },
+  "packsUpdate": {
+    "message": "अपडेट"
+  },
+  "packsFromZip": {
+    "message": "स्थानीय ZIP"
+  },
+  "packsImportedTitle": {
+    "message": "आयात किए गए पैक"
+  },
+  "packsEdit": {
+    "message": "संपादित करें"
+  },
+  "packsLink": {
+    "message": "GitHub पर किसी पैक का लिंक"
+  },
+  "packsImport": {
+    "message": "आयात"
+  },
+  "packsPrivate": {
+    "message": "निजी रिपॉजिटरी?"
+  },
+  "packsToken": {
+    "message": "GitHub टोकन"
+  },
+  "packsTokenNote": {
+    "message": "एक सूक्ष्म-स्तरीय टोकन जो केवल इस रिपॉजिटरी की सामग्री पढ़ सकता है, इस आयात के लिए उपयोग होता है और कभी सहेजा नहीं जाता।"
+  },
+  "packsImporting": {
+    "message": "आयात हो रहा है…"
+  },
+  "packsImported": {
+    "message": "“$1” आयात किया गया।"
+  },
+  "packsUpdated": {
+    "message": "“$1” अपडेट हो गया है।"
+  },
+  "packsEdited": {
+    "message": "“$1” सहेजा गया।"
+  },
+  "packsImportFailed": {
+    "message": "पैक आयात नहीं किया जा सका।"
+  },
+  "packsNoLink": {
+    "message": "पहले किसी पैक का लिंक चिपकाएँ।"
+  },
+  "packsHelp": {
+    "message": "पैक कैसे बनाएँ"
+  },
+  "packsOrLocal": {
+    "message": "या अपने कंप्यूटर से"
+  },
+  "packsDropPiecesHint": {
+    "message": "12 चित्र: wK, wQ… bP"
+  },
+  "packsAddPieces": {
+    "message": "मोहरे जोड़ें"
+  },
+  "packsDropBoardHint": {
+    "message": "पूरे बोर्ड की एक तस्वीर"
+  },
+  "packsAddBoard": {
+    "message": "एक बोर्ड जोड़ें"
+  },
+  "packsDropSoundsHint": {
+    "message": "नामित move-self, capture…"
+  },
+  "packsAddSounds": {
+    "message": "ध्वनियाँ जोड़ें"
+  },
+  "packsDropPack": {
+    "message": "स्थानीय पैक आयात करें (.zip)"
+  },
+  "packsCompose": {
+    "message": "साझा करने के लिए पैक बनाएँ"
+  },
+  "packsComposeHint": {
+    "message": "इसके बोर्ड, मोहरे और ध्वनियाँ चुनें, इसे नाम दें, और ZIP के रूप में निर्यात करें जिसे कोई भी अपने पैक कार्ड पर छोड़ सके।"
+  },
+  "packsComposeOpen": {
+    "message": "बोर्ड, मोहरे और ध्वनियाँ चुनें, और उन्हें साझा करने के लिए ZIP के रूप में निर्यात करें।"
+  },
+  "packsComposeName": {
+    "message": "पैक का नाम"
+  },
+  "packsComposeDefault": {
+    "message": "मेरा पैक"
+  },
+  "packsComposeBoards": {
+    "message": "बोर्ड"
+  },
+  "packsComposePieces": {
+    "message": "मोहरे"
+  },
+  "packsComposeSounds": {
+    "message": "ध्वनियाँ"
+  },
+  "packsMine": {
+    "message": "आपके"
+  },
+  "packsComposeExport": {
+    "message": "निर्यात (.zip)"
+  },
+  "packsShareTitle": {
+    "message": "इसे GitHub पर साझा करें"
+  },
+  "packsShareHint": {
+    "message": "इसे इस नाम की रिपॉजिटरी में अनज़िप करें, इस विषय के साथ: अन्य इसे पैक के बीच पाएँगे और इसके लिंक से आयात करेंगे।"
+  },
+  "packsShareRepo": {
+    "message": "रिपॉजिटरी"
+  },
+  "packsShareTopic": {
+    "message": "विषय"
+  },
+  "packsShareHelp": {
+    "message": "पैक कैसे साझा करें"
+  },
+  "packsDialogPieces": {
+    "message": "मोहरे आयात करें"
+  },
+  "packsDialogBoard": {
+    "message": "बोर्ड आयात करें"
+  },
+  "packsDialogSounds": {
+    "message": "ध्वनियाँ आयात करें"
+  },
+  "packsDialogEditPieces": {
+    "message": "अपने मोहरे संपादित करें"
+  },
+  "packsDialogEditBoard": {
+    "message": "अपना बोर्ड संपादित करें"
+  },
+  "packsDialogEditSounds": {
+    "message": "अपनी ध्वनियाँ संपादित करें"
+  },
+  "packsDialogPiecesHint": {
+    "message": "wK, bQ… नाम वाली स्वतः अपने वर्ग में चली जाती हैं। किसी वर्ग पर क्लिक करके उसकी तस्वीर चुनें, या उस पर फ़ाइल खींचें।"
+  },
+  "packsDialogBoardHint": {
+    "message": "64 वर्गों की एक तस्वीर, a8 ऊपर बाएँ। दूसरी चुनने के लिए उस पर क्लिक करें।"
+  },
+  "packsDialogSoundsHint": {
+    "message": "move-self, capture… नाम वाली स्वतः अपनी पंक्ति में चली जाती हैं। केवल वही चुनें जो आपको पसंद हों: बाकी Lichess बजाएगा।"
+  },
+  "packsDialogName": {
+    "message": "नाम"
+  },
+  "packsDialogNamePieces": {
+    "message": "इन मोहरों का नाम"
+  },
+  "packsDialogNameBoard": {
+    "message": "इस बोर्ड का नाम"
+  },
+  "packsDialogNameSounds": {
+    "message": "इन ध्वनियों का नाम"
+  },
+  "packsDialogReplaces": {
+    "message": "आपके “$1” को बदलता है।"
+  },
+  "packsDialogTaken": {
+    "message": "आपके पास पहले से “$1” है: कोई दूसरा नाम चुनें।"
+  },
+  "packsDialogNoName": {
+    "message": "इसे एक नाम दें।"
+  },
+  "packsDialogMissing": {
+    "message": "अभी भी गायब: $1।"
+  },
+  "packsDialogNoBoard": {
+    "message": "एक तस्वीर चुनें।"
+  },
+  "packsDialogNoSound": {
+    "message": "कम से कम एक ध्वनि जोड़ें।"
+  },
+  "packsDialogLoose": {
+    "message": "पहचाना नहीं गया: प्रत्येक को उसके स्थान पर खींचें, या उसे छूकर फिर उसके स्थान को छूएँ।"
+  },
+  "packsDialogAdd": {
+    "message": "फ़ाइलें जोड़ें"
+  },
+  "packsDialogPick": {
+    "message": "एक फ़ाइल चुनें"
+  },
+  "packsDialogChange": {
+    "message": "कोई दूसरा चुनें"
+  },
+  "packsDialogPlay": {
+    "message": "चलाएँ"
+  },
+  "packsDialogClear": {
+    "message": "हटाएँ"
+  },
+  "packsDialogCancel": {
+    "message": "रद्द करें"
+  },
+  "packsDialogImport": {
+    "message": "आयात करें"
+  },
+  "packsDialogSave": {
+    "message": "सहेजें"
+  },
+  "packsDialogSaving": {
+    "message": "सहेजा जा रहा है…"
+  },
+  "packsDialogClose": {
+    "message": "बंद करें"
+  },
+  "packsRoleKing": {
+    "message": "राजा"
+  },
+  "packsRoleQueen": {
+    "message": "वज़ीर"
+  },
+  "packsRoleRook": {
+    "message": "हाथी"
+  },
+  "packsRoleBishop": {
+    "message": "ऊँट"
+  },
+  "packsRoleKnight": {
+    "message": "घोड़ा"
+  },
+  "packsRolePawn": {
+    "message": "प्यादा"
+  },
+  "packsSideWhite": {
+    "message": "सफ़ेद"
+  },
+  "packsSideBlack": {
+    "message": "काला"
+  },
+  "packsNotImage": {
+    "message": "$1 एक छवि नहीं है।"
+  },
+  "packsNotSound": {
+    "message": "$1 एक ध्वनि नहीं है।"
+  },
+  "packsSoundMoveSelf": {
+    "message": "आपकी चाल, या आपके पक्ष की चाल"
+  },
+  "packsSoundMoveOpponent": {
+    "message": "दूसरे पक्ष की चाल"
+  },
+  "packsSoundMoveCheck": {
+    "message": "शह देने वाली चाल"
+  },
+  "packsSoundMoveSlide": {
+    "message": "एक लंबी चाल"
+  },
+  "packsSoundMoveSlideCheck": {
+    "message": "शह देने वाली एक लंबी चाल"
+  },
+  "packsSoundMoveKnight": {
+    "message": "घोड़े की चाल"
+  },
+  "packsSoundCapture": {
+    "message": "एक कैप्चर"
+  },
+  "packsSoundCaptureCheck": {
+    "message": "शह देने वाला एक कैप्चर"
+  },
+  "packsSoundCaptureSlide": {
+    "message": "एक लंबी चाल के अंत में एक कैप्चर"
+  },
+  "packsSoundCaptureSlideCheck": {
+    "message": "वही, शह के साथ"
+  },
+  "packsSoundCastle": {
+    "message": "कैसलिंग"
+  },
+  "packsSoundPromote": {
+    "message": "एक प्रमोशन"
+  },
+  "packsSoundCapturePromote": {
+    "message": "कैप्चर करने वाला एक प्रमोशन"
+  },
+  "packsSoundCheckmate": {
+    "message": "शह और मात"
+  },
+  "packsSoundPremove": {
+    "message": "एक प्रीमूव सेट"
+  },
+  "packsSoundIllegal": {
+    "message": "एक चाल जिसे बोर्ड स्वीकार नहीं करता"
+  },
+  "packsSoundNotify": {
+    "message": "एक चुनौती, एक संदेश, एक पुष्टि"
+  },
+  "packsSoundTenseconds": {
+    "message": "कम समय"
+  },
+  "packsSoundGameStart": {
+    "message": "एक खेल की शुरुआत"
+  },
+  "packsSoundGameEnd": {
+    "message": "एक खेल का अंत"
+  },
+  "packsDialogMoreSounds": {
+    "message": "$1 और ध्वनियाँ, जो कुछ ही सेट में हैं"
+  },
+  "packsExample": {
+    "message": "उदाहरण"
+  },
+  "appearanceTitle": {
+    "message": "रंग"
+  },
+  "appearanceBody": {
+    "message": "लाइट या डार्क, Lichess के अपने थीम मेनू की तरह, और प्रत्येक के लिए एक कलर थीम।"
+  },
+  "colorSchemeTitle": {
+    "message": "रंग योजना"
+  },
+  "schemeSystem": {
+    "message": "सिस्टम"
+  },
+  "schemeLight": {
+    "message": "लाइट"
+  },
+  "schemeDark": {
+    "message": "डार्क"
+  },
+  "themesTitle": {
+    "message": "थीम"
+  },
+  "themeForLight": {
+    "message": "$1, लाइट योजना के लिए"
+  },
+  "themeForDark": {
+    "message": "$1, डार्क योजना के लिए"
+  },
+  "prefNeoDefault": {
+    "message": "Neo"
+  },
+  "themeNeo": {
+    "message": "Neo"
+  },
+  "themeLichess": {
+    "message": "Lichess"
+  },
+  "themeOcean": {
+    "message": "ओशन"
+  },
+  "themeGrove": {
+    "message": "ग्रोव"
+  },
+  "themeEmber": {
+    "message": "एम्बर"
+  },
+  "themeIris": {
+    "message": "आइरिस"
+  },
+  "themeBlossom": {
+    "message": "ब्लॉसम"
+  },
+  "themeMidnight": {
+    "message": "मिडनाइट"
+  },
+  "schemeToggleToDark": {
+    "message": "डार्क मोड में बदलें"
+  },
+  "schemeToggleToLight": {
+    "message": "लाइट मोड में बदलें"
+  },
+  "preferencesButton": {
+    "message": "Lichess प्राथमिकताएँ"
+  },
+  "themeRuby": {
+    "message": "रूबी"
+  },
+  "themeDune": {
+    "message": "ड्यून"
+  },
+  "themeMatcha": {
+    "message": "मैचा"
+  },
+  "themeAurora": {
+    "message": "ऑरोरा"
+  },
+  "themeFjord": {
+    "message": "फ्यॉर्ड"
+  },
+  "themeMocha": {
+    "message": "मोका"
+  },
+  "themePlum": {
+    "message": "प्लम"
+  },
+  "themeTwilight": {
+    "message": "ट्वाइलाइट"
+  },
+  "themeCreate": {
+    "message": "थीम बनाएँ"
+  },
+  "themeAdd": {
+    "message": "थीम जोड़ें"
+  },
+  "themeCopy": {
+    "message": "$1 की कॉपी करके अपनी बनाएँ"
+  },
+  "themeEdit": {
+    "message": "$1 संपादित करें"
+  },
+  "themeCopyName": {
+    "message": "$1 की कॉपी"
+  },
+  "editorNew": {
+    "message": "नई थीम"
+  },
+  "editorEdit": {
+    "message": "थीम संपादित करें"
+  },
+  "editorName": {
+    "message": "थीम का नाम"
+  },
+  "editorUntitled": {
+    "message": "मेरी थीम"
+  },
+  "editorTint": {
+    "message": "पृष्ठभूमि रंग"
+  },
+  "editorStrength": {
+    "message": "रंग की तीव्रता"
+  },
+  "editorAccent": {
+    "message": "एक्सेंट"
+  },
+  "editorLowContrast": {
+    "message": "इस एक्सेंट पर सफ़ेद टेक्स्ट पढ़ना मुश्किल है: कोई गहरा रंग आज़माएँ।"
+  },
+  "editorDelete": {
+    "message": "हटाएँ"
+  },
+  "editorDeleteConfirm": {
+    "message": "हटाने के लिए फिर से क्लिक करें"
+  },
+  "editorShare": {
+    "message": "कोड कॉपी करें"
+  },
+  "editorCopied": {
+    "message": "कॉपी हो गया"
+  },
+  "editorCancel": {
+    "message": "रद्द करें"
+  },
+  "editorSave": {
+    "message": "सहेजें"
+  },
+  "themeCodePlaceholder": {
+    "message": "किसी थीम का कोड पेस्ट करें"
+  },
+  "themeCodeAdd": {
+    "message": "जोड़ें"
+  },
+  "themeCodeInvalid": {
+    "message": "यह किसी थीम का कोड नहीं है।"
+  },
+  "settingRoundness": {
+    "message": "गोलाई"
+  },
+  "settingRoundnessBody": {
+    "message": "साइट के कार्ड, बटन और मेनू के कोने कितने गोल हैं। यह Lichess की अपनी सेटिंग है, जो उसके थीम मेनू में भी है।"
+  },
+  "settingNavigation": {
+    "message": "नेविगेशन"
+  },
+  "settingNavigationBody": {
+    "message": "चौड़ी विंडो पर साइट का मेनू कहाँ दिखे: आइकन की एक रेल, बाईं ओर एक साइडबार (सक्रिय सेक्शन के पेज उसके नीचे दिखाकर या बिना दिखाए), या ऊपर एक हेडर।"
+  },
+  "navigationSidebar": {
+    "message": "साइडबार"
+  },
+  "navigationUnfolded": {
+    "message": "खुला हुआ"
+  },
+  "navigationRail": {
+    "message": "रेल"
+  },
+  "navigationHeader": {
+    "message": "हेडर"
+  },
+  "settingSidebarRating": {
+    "message": "साइडबार में रेटिंग"
+  },
+  "settingSidebarRatingBody": {
+    "message": "आपके नाम के पास रेटिंग, या कोई नहीं। डिफ़ॉल्ट रूप से, वह स्पीड जिसे आप सबसे ज़्यादा खेलते हैं।"
+  },
+  "settingChesscomRating": {
+    "message": "Chess.com रेटिंग"
+  },
+  "settingChesscomRatingBody": {
+    "message": "हर रेटिंग जैसी यह Chess.com पर होगी: गेम में, प्रोफाइल पर, सूचियों और लीडरबोर्ड में। उस पर माउस ले जाकर Lichess रेटिंग देखें। Bullet, Blitz, रैपिड और क्लासिकल; बाकी Lichess की ही रहेंगी।"
+  },
+  "settingChesscomStudy": {
+    "message": "रेटिंग कैसे बदली जाती हैं"
+  },
+  "settingChesscomStudyBody": {
+    "message": "इसके पीछे का अध्ययन: दोनों साइटों पर स्थापित रेटिंग वाले 35,515 खिलाड़ी, और एक ही नाम वाले खिलाड़ी को उसी खिलाड़ी से कैसे अलग पहचाना जाता है।"
+  },
+  "settingChesscomStudyOpen": {
+    "message": "नए टैब में खोलें"
+  },
+  "lichessRatingTip": {
+    "message": "Lichess पर $1"
+  },
+  "settingGameIntro": {
+    "message": "गेम एनिमेशन"
+  },
+  "settingGameIntroBody": {
+    "message": "आपके द्वारा खेले जाने वाले प्रत्येक गेम की शुरुआत में क्या चलता है, खिलाड़ी आने के बाद, और इसके अंत में।"
+  },
+  "animationsStart": {
+    "message": "शुरुआत"
+  },
+  "animationsEnd": {
+    "message": "अंत"
+  },
+  "endResultsTitle": {
+    "message": "कब"
+  },
+  "endResultsWin": {
+    "message": "मैं जीतता/जीतती हूँ"
+  },
+  "endResultsNotLoss": {
+    "message": "मैं जीतता/जीतती हूँ या ड्रॉ"
+  },
+  "endResultsAll": {
+    "message": "हर गेम"
+  },
+  "winColorTitle": {
+    "message": "जीत के रंग"
+  },
+  "winColorGreen": {
+    "message": "हरा"
+  },
+  "winColorRainbow": {
+    "message": "इंद्रधनुष"
+  },
+  "winColorOcean": {
+    "message": "समुद्र"
+  },
+  "winColorSunset": {
+    "message": "सूर्यास्त"
+  },
+  "winColorAccent": {
+    "message": "थीम"
+  },
+  "endAnimationConfetti": {
+    "message": "कॉन्फेटी"
+  },
+  "endAnimationWave": {
+    "message": "लहर"
+  },
+  "endAnimationNone": {
+    "message": "कोई एनिमेशन नहीं"
+  },
+  "introNew": {
+    "message": "नया"
+  },
+  "introOff": {
+    "message": "कोई एनिमेशन नहीं"
+  },
+  "introSalute": {
+    "message": "सलाम"
+  },
+  "introSetup": {
+    "message": "सेटअप"
+  },
+  "introMarch": {
+    "message": "मार्च"
+  },
+  "introWeave": {
+    "message": "बुनाई"
+  },
+  "introWave": {
+    "message": "लहर"
+  },
+  "introRipple": {
+    "message": "तरंग"
+  },
+  "introTicket": {
+    "message": "टिकट"
+  },
+  "introCamps": {
+    "message": "दो शिविर"
+  },
+  "introCredits": {
+    "message": "क्रेडिट्स"
+  },
+  "introFaceOff": {
+    "message": "आमने-सामने"
+  },
+  "introPreviewPlay": {
+    "message": "चलाएँ"
+  },
+  "introPreviewOpponent": {
+    "message": "विपक्षी"
+  },
+  "ratingMostPlayed": {
+    "message": "सबसे ज़्यादा खेला गया"
+  },
+  "ratingHidden": {
+    "message": "छिपा हुआ"
+  },
+  "speedUltraBullet": {
+    "message": "UltraBullet"
+  },
+  "speedBullet": {
+    "message": "Bullet"
+  },
+  "speedBlitz": {
+    "message": "Blitz"
+  },
+  "speedRapid": {
+    "message": "रैपिड"
+  },
+  "speedClassical": {
+    "message": "क्लासिकल"
+  },
+  "speedCorrespondence": {
+    "message": "पत्राचार"
+  },
+  "streamersLive": {
+    "message": "अभी लाइव"
+  },
+  "streamersOffline": {
+    "message": "ऑफ़लाइन"
+  },
+  "racerTagline": {
+    "message": "सबसे तेज़ जीतता है।"
+  },
+  "racerPitch": {
+    "message": "90 सेकंड में जितनी हो सके उतनी पहेलियाँ हल करें, दुनिया भर के खिलाड़ियों के खिलाफ, या अपने दोस्तों के साथ।"
+  },
+  "racerStepSame": {
+    "message": "वही पहेलियाँ"
+  },
+  "racerStepSameBody": {
+    "message": "रेस में सभी को ये मिलती हैं, और हर सही चाल आपकी कार को आगे ले जाती है।"
+  },
+  "racerStepTime": {
+    "message": "90 सेकंड"
+  },
+  "racerStepTimeBody": {
+    "message": "हर सही चाल एक पॉइंट है। अंत में सबसे ज़्यादा पॉइंट जीतता है।"
+  },
+  "racerStepCombo": {
+    "message": "कॉम्बो बोनस देते हैं"
+  },
+  "racerStepComboBody": {
+    "message": "लगातार सही चालें कॉम्बो बार भरती हैं, बोनस पॉइंट के लिए। एक गलत चाल उसे खाली कर देती है।"
+  },
+  "openingTraining": {
+    "message": "ओपनिंग प्रशिक्षण"
+  },
+  "openingPractice": {
+    "message": "इस ओपनिंग का अभ्यास करें"
+  },
+  "racerMore": {
+    "message": "और पहेली चुनौतियाँ"
+  },
+  "racerStorm": {
+    "message": "Puzzle Storm"
+  },
+  "racerStormBody": {
+    "message": "घड़ी के खिलाफ अकेले"
+  },
+  "racerStreak": {
+    "message": "Puzzle Streak"
+  },
+  "racerStreakBody": {
+    "message": "एक गलती और खेल खत्म"
+  },
+  "racerThemes": {
+    "message": "पहेली थीम"
+  },
+  "racerThemesBody": {
+    "message": "एक पैटर्न का अभ्यास करें"
+  },
+  "videosCount": {
+    "message": "$1 वीडियो · सभी मुफ्त"
+  },
+  "recentGamesTitle": {
+    "message": "हाल के गेम"
+  },
+  "recentGamesAll": {
+    "message": "सभी देखें"
+  },
+  "recentGamesWin": {
+    "message": "जीत"
+  },
+  "recentGamesLoss": {
+    "message": "हार"
+  },
+  "recentGamesDraw": {
+    "message": "ड्रॉ"
+  },
+  "recentGamesStockfish": {
+    "message": "Stockfish स्तर $1"
+  },
+  "recentGamesAnonymous": {
+    "message": "गुमनाम"
+  },
+  "recentGamesAnalyse": {
+    "message": "विश्लेषण करें"
+  },
+  "recentGamesEvery": {
+    "message": "सभी"
+  },
+  "medalsTitle": {
+    "message": "पदक"
+  },
+  "medalGames": {
+    "message": "गेम"
+  },
+  "medalWins": {
+    "message": "जीत"
+  },
+  "medalPeak": {
+    "message": "टॉप रेटिंग"
+  },
+  "medalPuzzles": {
+    "message": "पहेलियाँ"
+  },
+  "medalStorm": {
+    "message": "Puzzle Storm"
+  },
+  "medalStreak": {
+    "message": "Puzzle Streak"
+  },
+  "medalVariants": {
+    "message": "वेरिएंट"
+  },
+  "medalVeteran": {
+    "message": "वरिष्ठता"
+  },
+  "medalMarathon": {
+    "message": "खेला गया समय"
+  },
+  "medalBronze": {
+    "message": "कांस्य"
+  },
+  "medalSilver": {
+    "message": "रजत"
+  },
+  "medalGold": {
+    "message": "स्वर्ण"
+  },
+  "medalCrystal": {
+    "message": "क्रिस्टल"
+  },
+  "medalLocked": {
+    "message": "अभी तक नहीं जीता"
+  },
+  "medalNext": {
+    "message": "$1 पर अगला"
+  },
+  "medalTop": {
+    "message": "हर चरण जीता"
+  },
+  "medalNew": {
+    "message": "नया"
+  },
+  "pdashSolved": {
+    "message": "पहली कोशिश में हल"
+  },
+  "pdashPerformance": {
+    "message": "प्रदर्शन"
+  },
+  "pdashAgainst": {
+    "message": "$1 रेटिंग वाली पहेलियों के खिलाफ"
+  },
+  "pdashReplay": {
+    "message": "उन्हें फिर से चलाएँ"
+  },
+  "pdashWork": {
+    "message": "इन पर काम करें"
+  },
+  "pdashWorkSub": {
+    "message": "उनके स्तर के खिलाफ सबसे कम"
+  },
+  "pdashStrengths": {
+    "message": "आपकी ताकत"
+  },
+  "pdashStrengthsSub": {
+    "message": "उनके स्तर के खिलाफ सबसे ज़्यादा"
+  },
+  "pdashTrain": {
+    "message": "प्रशिक्षण"
+  },
+  "pdashKeep": {
+    "message": "जारी रखें"
+  },
+  "pdashByTheme": {
+    "message": "थीम के अनुसार"
+  },
+  "pdashByThemeSub": {
+    "message": "पहेलियों के स्तर के खिलाफ आपका प्रदर्शन, 3 या अधिक पहेलियों वाली थीम"
+  },
+  "pdashPuzzles": {
+    "message": "पहेलियाँ"
+  },
+  "pdashBelow": {
+    "message": "उनके स्तर से नीचे"
+  },
+  "pdashAbove": {
+    "message": "उनके स्तर से ऊपर"
+  },
+  "pdashFewer": {
+    "message": "+ $1 थीम जिनमें 3 से कम पहेलियाँ हैं"
+  },
+  "pdashCoachMixed": {
+    "message": "$1 पर मज़बूत, $2 पर कमज़ोर।"
+  },
+  "pdashCoachMixedBody": {
+    "message": "आप $1 पर पहेलियों के स्तर से $2 पॉइंट ऊपर खेलते हैं, और $3 पर उससे $4 नीचे: रोज़ कुछ $3 पहेलियाँ सबसे तेज़ी से फायदा देंगी।"
+  },
+  "pdashCoachStrong": {
+    "message": "सब कुछ आपके पक्ष में है।"
+  },
+  "pdashCoachStrongBody": {
+    "message": "आपका सबसे अच्छा $1 है, पहेलियों के स्तर से $2 पॉइंट ऊपर। कठिन पहेलियाँ आपको आगे बढ़ाती रहेंगी।"
+  },
+  "pdashCoachWeak": {
+    "message": "एक कठिन दौर।"
+  },
+  "pdashCoachWeakBody": {
+    "message": "$1 सबसे ज़्यादा नुकसान देता है, पहेलियों के स्तर से $2 पॉइंट नीचे: रोज़ कुछ इस पर काम करने से सबसे तेज़ी से फायदा होगा।"
+  },
+  "pdashCoachEarly": {
+    "message": "अभी कुछ कहना जल्दबाज़ी होगी।"
+  },
+  "pdashCoachEarlyBody": {
+    "message": "कुछ और पहेलियाँ हल करें और मैं आपको दिखाऊँगा कि आप कहाँ चमकते हैं।"
+  },
+  "pdashCoachNext": {
+    "message": "अगली टिप"
+  },
+  "pdashCoachBest": {
+    "message": "$1 आपका हथियार है।"
+  },
+  "pdashCoachBestBody": {
+    "message": "$2 में से $1 पहली कोशिश में हल हो गईं: अपने खेलों में इसे खोजें, यहीं आप वार करते हैं।"
+  },
+  "pdashCoachWorst": {
+    "message": "$1 आपको सबसे ज़्यादा मुश्किल पड़ता है।"
+  },
+  "pdashCoachWorstBody": {
+    "message": "$2 में से केवल $1 पहली कोशिश में हल हो गईं। इसकी पहेलियाँ नीचे सूची में, एक क्लिक की दूरी पर हैं।"
+  },
+  "pdashCoachEasy": {
+    "message": "क्या यह आपके लिए बहुत आसान है?"
+  },
+  "pdashCoachEasyBody": {
+    "message": "$1% पहली कोशिश में हल: कठिन पहेलियाँ आपको और सिखाएँगी।"
+  },
+  "pdashCoachHard": {
+    "message": "आराम से करें।"
+  },
+  "pdashCoachHardBody": {
+    "message": "$1% पहली कोशिश में हल: अपनी चाल चलने से पहले प्रतिद्वंद्वी का हर जवाब जाँचें।"
+  },
+  "pdashCoachReplay": {
+    "message": "$1 पहेलियाँ फिर से खेलने के लिए।"
+  },
+  "pdashCoachReplayBody": {
+    "message": "चूक को दोबारा देखना उसे फिर से चूकने से रोकने का सबसे तेज़ तरीका है।"
+  },
+  "pdashCoachBack": {
+    "message": "पिछली टिप"
+  },
+  "pdashSolvedOf": {
+    "message": "$2 में से $1"
+  },
+  "pdashSolvedOver": {
+    "message": "$1 में पहेलियाँ"
+  },
+  "pdashBest": {
+    "message": "सर्वश्रेष्ठ थीम"
+  },
+  "pdashBestAgainst": {
+    "message": "अपने स्तर के विरुद्ध"
+  },
+  "pdashFailedOne": {
+    "message": "पहेली छूटी, तब से अनसुलझी"
+  },
+  "pdashFailed": {
+    "message": "पहेलियाँ छूटीं, तब से अनसुलझी"
+  },
+  "pdashAllClear": {
+    "message": "फिर से खेलने के लिए कुछ नहीं: हर चूक तब से हल हो गई है।"
+  },
+  "pdashStartHere": {
+    "message": "यहाँ से शुरू करें"
+  },
+  "pdashBestWeapon": {
+    "message": "आपका सर्वश्रेष्ठ हथियार"
+  },
+  "pdashTrainNow": {
+    "message": "अभी इसका अभ्यास करें"
+  },
+  "pdashKeepSharp": {
+    "message": "इसे तेज़ रखें"
+  },
+  "pdashThenThese": {
+    "message": "फिर ये"
+  },
+  "pdashAlsoStrong": {
+    "message": "ये भी मजबूत"
+  },
+  "pdashFactPerformance": {
+    "message": "प्रदर्शन"
+  },
+  "pdashFactLevel": {
+    "message": "पहेलियों का स्तर"
+  },
+  "pdashFactPlayed": {
+    "message": "खेली गईं"
+  },
+  "pdashReplayCount": {
+    "message": "$1 फिर से खेलें"
+  },
+  "phistKicker": {
+    "message": "पिछले 7 दिन"
+  },
+  "phistSolved": {
+    "message": "$1 में से पहली कोशिश में हल"
+  },
+  "phistRunDay": {
+    "message": "$2 लगातार $1।"
+  },
+  "phistRunOn": {
+    "message": "$2 को लगातार $1।"
+  },
+  "phistSharp": {
+    "message": "एक शानदार सप्ताह।"
+  },
+  "phistSteady": {
+    "message": "एक संतुलित सप्ताह।"
+  },
+  "phistTough": {
+    "message": "इस सप्ताह कठिन पहेलियाँ।"
+  },
+  "phistMissedOne": {
+    "message": "एक अभी भी आपको हरा रही है: क्या हम उस पर वापस जाएँ?"
+  },
+  "phistMissedMany": {
+    "message": "$1 अभी भी आपको हरा रही हैं: क्या हम उन पर वापस जाएँ?"
+  },
+  "practiceAutoNextHint": {
+    "message": "हल करते ही सीधे अगली पर जाएँ।"
+  },
+  "practiceMissed": {
+    "message": "सही नहीं! एक और कोशिश करें।"
+  },
+  "phistAllClear": {
+    "message": "फिर से कोशिश करने के लिए कुछ नहीं बचा: नई पहेलियों पर जाएँ।"
+  },
+  "phistNone": {
+    "message": "पिछले 7 दिनों में कोई पहेली नहीं।"
+  },
+  "phistNoneBody": {
+    "message": "रोज़ कुछ पहेलियाँ आपको तेज़ रखेंगी।"
+  },
+  "phistRetryOne": {
+    "message": "छूटी हुई पहेली फिर से हल करें"
+  },
+  "phistRetryMany": {
+    "message": "$1 छूटी हुई पहेलियाँ फिर से हल करें"
+  },
+  "phistKeepGoing": {
+    "message": "जारी रखें"
+  },
+  "phistStart": {
+    "message": "पहेलियाँ हल करें"
+  },
+  "phistToRetry": {
+    "message": "फिर से कोशिश करने के लिए"
+  },
+  "phistToRetrySub": {
+    "message": "छूटी हुई, तब से अनसुलझी"
+  },
+  "phistRetry": {
+    "message": "फिर से कोशिश करें"
+  },
+  "variationFolded": {
+    "message": "$1 चालें"
+  },
+  "noticeBackOnline": {
+    "message": "फिर से जुड़े"
+  },
+  "noticeClose": {
+    "message": "बंद करें"
+  },
+  "teamJoined": {
+    "message": "आप टीम में शामिल हो गए"
+  },
+  "teamLeft": {
+    "message": "आपने टीम छोड़ दी"
+  },
+  "underboardClose": {
+    "message": "बंद करें"
+  },
+  "coachPickerTitle": {
+    "message": "अपना कोच चुनें"
+  },
+  "coachPickerBody": {
+    "message": "हर कोच समीक्षा को अपने तरीके से बताता है। आपकी पसंद पहेलियों और अभ्यासों पर भी लागू होती है।"
+  },
+  "coachPickerClose": {
+    "message": "बंद करें"
+  },
+  "settingsPagePlay": {
+    "message": "खेल"
+  },
+  "pairingCardsTitle": {
+    "message": "आपके होम कार्ड"
+  },
+  "pairingCardsBody": {
+    "message": "होम की त्वरित जोड़ी इन्हें इसी क्रम में दिखाती है। किसी कार्ड के समय नियंत्रण पर एक क्लिक उस खेल को खोजता है।"
+  },
+  "pairingReset": {
+    "message": "डिफ़ॉल्ट बहाल करें"
+  },
+  "pairingMoveUp": {
+    "message": "ऊपर ले जाएँ"
+  },
+  "pairingMoveDown": {
+    "message": "नीचे ले जाएँ"
+  },
+  "pairingRemove": {
+    "message": "हटाएँ"
+  },
+  "pairingSuggestionsTitle": {
+    "message": "सुझाव"
+  },
+  "pairingSuggestionsBody": {
+    "message": "जो आप हाल ही में सबसे ज़्यादा खेलते हैं, और जिसका अभी तक कार्ड नहीं है।"
+  },
+  "pairingSuggestionsLoading": {
+    "message": "आपके हाल के खेल पढ़े जा रहे हैं…"
+  },
+  "pairingSuggestionsNone": {
+    "message": "जो आप अक्सर खेलते हैं, उसका पहले से कार्ड है।"
+  },
+  "pairingGames": {
+    "message": "$1 हाल के खेल"
+  },
+  "pairingDefaultCard": {
+    "message": "एक डिफ़ॉल्ट कार्ड"
+  },
+  "pairingAdd": {
+    "message": "जोड़ें"
+  },
+  "pairingCreateTitle": {
+    "message": "अपना खुद का कार्ड बनाएँ"
+  },
+  "pairingCreateBody": {
+    "message": "एक वेरिएंट और चार तक समय नियंत्रण, आपकी पसंद के, रेटेड या नहीं।"
+  },
+  "pairingVariant": {
+    "message": "वेरिएंट"
+  },
+  "pairingMinutes": {
+    "message": "प्रति खिलाड़ी मिनट"
+  },
+  "pairingIncrement": {
+    "message": "सेकंड में वृद्धि"
+  },
+  "pairingMode": {
+    "message": "मोड"
+  },
+  "pairingRated": {
+    "message": "रेटेड"
+  },
+  "pairingCasual": {
+    "message": "कैज़ुअल"
+  },
+  "pairingFull": {
+    "message": "अधिकतम $1 कार्ड: दूसरा जोड़ने के लिए एक हटाएँ।"
+  },
+  "pairingThere": {
+    "message": "इस खेल का पहले से कार्ड है।"
+  },
+  "variantStandard": {
+    "message": "स्टैंडर्ड"
+  },
+  "variantChess960": {
+    "message": "Chess960"
+  },
+  "variantCrazyhouse": {
+    "message": "Crazyhouse"
+  },
+  "variantKingOfTheHill": {
+    "message": "King of the Hill"
+  },
+  "variantThreeCheck": {
+    "message": "Three-check"
+  },
+  "variantAntichess": {
+    "message": "Antichess"
+  },
+  "variantAtomic": {
+    "message": "Atomic"
+  },
+  "variantHorde": {
+    "message": "Horde"
+  },
+  "variantRacingKings": {
+    "message": "Racing Kings"
+  },
+  "pairingAddClock": {
+    "message": "समय नियंत्रण जोड़ें"
+  },
+  "pairingRemoveClock": {
+    "message": "यह समय नियंत्रण हटाएँ"
+  },
+  "pairingEdit": {
+    "message": "संपादित करें"
+  },
+  "pairingEditTitle": {
+    "message": "कार्ड संपादित करें"
+  },
+  "pairingEditBody": {
+    "message": "इसका वेरिएंट, इसका मोड और चार तक समय नियंत्रण, जैसा आप चाहें।"
+  },
+  "pairingSave": {
+    "message": "सहेजें"
+  },
+  "pairingCancel": {
+    "message": "रद्द करें"
+  },
+  "settingsPageBackup": {
+    "message": "बैकअप"
+  },
+  "settingsPageSupport": {
+    "message": "समर्थन"
+  },
+  "supportLead": {
+    "message": "मुफ़्त, विज्ञापन-मुक्त और GitHub पर सार्वजनिक। दो छोटे काम इसे अधिक खिलाड़ियों तक पहुँचने में मदद करते हैं।"
+  },
+  "supportTitle": {
+    "message": "क्या आप Lichess Neo का आनंद ले रहे हैं?"
+  },
+  "supportStarStep": {
+    "message": "01 · 10 सेकंड"
+  },
+  "supportReviewStep": {
+    "message": "02 · 1 मिनट"
+  },
+  "supportStarTitle": {
+    "message": "GitHub पर स्टार दें"
+  },
+  "supportStarBody": {
+    "message": "प्रोजेक्ट अधिक खिलाड़ियों और डेवलपर्स को दिखाई देगा।"
+  },
+  "supportStar": {
+    "message": "स्टार दें"
+  },
+  "supportReviewTitle": {
+    "message": "$1 पर इसकी राय दें"
+  },
+  "supportReviewBody": {
+    "message": "कुछ सितारे और एक शब्द: इसे इंस्टॉल करने से पहले लोग यही पढ़ते हैं।"
+  },
+  "supportReviewOther": {
+    "message": "या $1 पर"
+  },
+  "supportReview": {
+    "message": "रिव्यू लिखें"
+  },
+  "backupExportTitle": {
+    "message": "मेरी सेटिंग्स निर्यात करें"
+  },
+  "backupExportBody": {
+    "message": "Lichess Neo की सभी सेटिंग्स वाली एक फ़ाइल: रूप, कोच, आपके बोर्ड, आपका अवतार और आपके आयातित पैक। ब्राउज़र का डेटा साफ़ करने के बाद उन्हें वापस पाने के लिए इसे रखें, या साझा करें।"
+  },
+  "backupExport": {
+    "message": "निर्यात करें"
+  },
+  "backupExportFailed": {
+    "message": "सेटिंग्स पढ़ी नहीं जा सकीं: पेज पुनः लोड करें और फिर कोशिश करें।"
+  },
+  "backupImportTitle": {
+    "message": "सेटिंग्स आयात करें"
+  },
+  "backupImportBody": {
+    "message": "Lichess Neo से निर्यात की गई एक फ़ाइल चुनें, आपकी या किसी अन्य खिलाड़ी की। यह आपकी सेटिंग्स को बदल देती है; आपके पैक बने रहते हैं।"
+  },
+  "backupImport": {
+    "message": "एक फ़ाइल चुनें"
+  },
+  "backupSummary": {
+    "message": "$1 का बैकअप।"
+  },
+  "backupSummaryPacks": {
+    "message": "पैक: $1।"
+  },
+  "backupRestore": {
+    "message": "मेरी सेटिंग्स बदलें"
+  },
+  "backupCancel": {
+    "message": "रद्द करें"
+  },
+  "backupInvalid": {
+    "message": "यह फ़ाइल Lichess Neo बैकअप नहीं है।"
+  },
+  "backupRestoreFailed": {
+    "message": "सेटिंग्स सहेजी नहीं जा सकीं: फिर कोशिश करें।"
+  },
+  "relayPanelGames": {
+    "message": "खेल"
+  },
+  "relayPanelLive": {
+    "message": "लाइव"
+  },
+  "roundPanelMoves": {
+    "message": "चालें"
+  },
+  "roundPanelChat": {
+    "message": "चैट"
+  },
+  "roundPanelGame": {
+    "message": "खेल"
+  },
+  "cardLive": {
+    "message": "लाइव"
+  },
+  "cardFide": {
+    "message": "FIDE $1"
+  },
+  "cardTop": {
+    "message": "शीर्ष $1%"
+  },
+  "cardHighest": {
+    "message": "सर्वश्रेष्ठ $1"
+  },
+  "cardOpponents": {
+    "message": "औसत प्रतिद्वंद्वी $1"
+  },
+  "cardWinShare": {
+    "message": "$1% जीते"
+  },
+  "cardDrawShare": {
+    "message": "$1% ड्रॉ"
+  },
+  "cardLossShare": {
+    "message": "$1% हारे"
+  },
+  "cardStreak": {
+    "message": "लगातार $1 जीत"
+  },
+  "cardBeat": {
+    "message": "$1 ($2) को हराया"
+  },
+  "zenExit": {
+    "message": "Zen मोड छोड़ें"
+  },
+  "simulFormDetails": {
+    "message": "विवरण"
+  },
+  "simulFormExtraTime": {
+    "message": "आपका अतिरिक्त समय"
+  },
+  "simulFormClockWith": {
+    "message": "$1 खिलाड़ियों के साथ आपकी घड़ी पर"
+  },
+  "simulFormClockAlone": {
+    "message": "आपकी घड़ी पर"
+  },
+  "simulFormClockOthers": {
+    "message": "आपके हर प्रतिद्वंद्वी को $1 मिलता है।"
+  },
+  "simulFormPreview": {
+    "message": "सूची में पूर्वावलोकन"
+  },
+  "simulFormYouPlay": {
+    "message": "आप खेलते हैं"
+  },
+  "simulFormYourClock": {
+    "message": "आपकी घड़ी"
+  },
+  "simulFormPerPlayer": {
+    "message": "$1 + $2 प्रति खिलाड़ी"
+  },
+  "simulFormConditions": {
+    "message": "$1 शर्तें"
+  },
+  "simulFormStarts": {
+    "message": "शुरू होता है"
+  },
+  "paletteSearch": {
+    "message": "खोज"
+  },
+  "palettePlaceholder": {
+    "message": "एक खिलाड़ी, एक पेज, एक क्रिया खोजें…"
+  },
+  "paletteGroupPages": {
+    "message": "पेज"
+  },
+  "paletteGroupActions": {
+    "message": "क्रियाएँ"
+  },
+  "paletteGroupPlayers": {
+    "message": "खिलाड़ी"
+  },
+  "paletteMyProfile": {
+    "message": "मेरी प्रोफ़ाइल"
+  },
+  "paletteNothing": {
+    "message": "कुछ नहीं मिला"
+  },
+  "paletteMove": {
+    "message": "नेविगेट करने के लिए"
+  },
+  "paletteOpen": {
+    "message": "खोलने के लिए"
+  },
+  "studyChapterOf": {
+    "message": "$2 में से अध्याय $1"
+  },
+  "studyPreviousChapter": {
+    "message": "पिछला अध्याय"
+  },
+  "studyNextChapter": {
+    "message": "अगला अध्याय"
+  },
+  "studyAddChapter": {
+    "message": "एक अध्याय जोड़ें"
+  },
+  "studyPanelInfo": {
+    "message": "जानकारी"
+  },
+  "stakesWin": {
+    "message": "जीत"
+  },
+  "stakesDraw": {
+    "message": "ड्रॉ"
+  },
+  "stakesLoss": {
+    "message": "हार"
+  },
+  "settingRatingStakes": {
+    "message": "दाँव पर अंक"
+  },
+  "settingRatingStakesBody": {
+    "message": "रेटेड खेल में, आपकी घड़ी के पास एक बैज दिखाता है कि जीत, ड्रॉ या हार से कितने अंक मिलेंगे या कटेंगे। खेल देखते हुए, हर खिलाड़ी के।"
+  },
+  "repliesTitle": {
+    "message": "त्वरित जवाब"
+  },
+  "repliesBody": {
+    "message": "खेल का चैट एक क्लिक में जो संदेश देता है: शुरू में और अंत में अधिकतम $1, एक पंक्ति में, लंबी पंक्ति छोटी की हुई।"
+  },
+  "repliesReset": {
+    "message": "Lichess वाले वापस रखें"
+  },
+  "repliesStart": {
+    "message": "खेल की शुरुआत में"
+  },
+  "repliesEnd": {
+    "message": "खेल के अंत में"
+  },
+  "repliesMessage": {
+    "message": "संदेश"
+  },
+  "repliesPlaceholder": {
+    "message": "अपना खुद का संदेश"
+  },
+  "repliesAdd": {
+    "message": "जोड़ें"
+  },
+  "repliesLichess": {
+    "message": "Lichess से:"
+  },
+  "repliesEmpty": {
+    "message": "कोई नहीं: यहाँ चैट कोई संदेश नहीं देता।"
+  },
+  "repliesMoveUp": {
+    "message": "ऊपर ले जाएँ"
+  },
+  "repliesMoveDown": {
+    "message": "नीचे ले जाएँ"
+  },
+  "repliesRemove": {
+    "message": "हटाएँ"
+  },
+  "packsPlaySet": {
+    "message": "सेट चलाएँ"
+  },
+  "packsStopSet": {
+    "message": "रोकें"
+  },
+  "packsSoundCount": {
+    "message": "$1 ध्वनियाँ"
+  },
+  "packsSoundCountOne": {
+    "message": "1 ध्वनि"
+  },
+  "packsSoundNameMoveSelf": {
+    "message": "आपकी चाल"
+  },
+  "packsSoundNameMoveOpponent": {
+    "message": "उनकी चाल"
+  },
+  "packsSoundNameMoveCheck": {
+    "message": "शह"
+  },
+  "packsSoundNameMoveSlide": {
+    "message": "लंबी चाल"
+  },
+  "packsSoundNameMoveSlideCheck": {
+    "message": "लंबी चाल, शह"
+  },
+  "packsSoundNameMoveKnight": {
+    "message": "घोड़े की चाल"
+  },
+  "packsSoundNameCapture": {
+    "message": "कैप्चर"
+  },
+  "packsSoundNameCaptureCheck": {
+    "message": "कैप्चर, शह"
+  },
+  "packsSoundNameCaptureSlide": {
+    "message": "लंबा कैप्चर"
+  },
+  "packsSoundNameCaptureSlideCheck": {
+    "message": "लंबा कैप्चर, शह"
+  },
+  "packsSoundNameCastle": {
+    "message": "कैसलिंग"
+  },
+  "packsSoundNamePromote": {
+    "message": "पदोन्नति"
+  },
+  "packsSoundNameCapturePromote": {
+    "message": "पदोन्नति, कैप्चर"
+  },
+  "packsSoundNameCheckmate": {
+    "message": "शह और मात"
+  },
+  "packsSoundNamePremove": {
+    "message": "प्रीमूव"
+  },
+  "packsSoundNameIllegal": {
+    "message": "अस्वीकृत चाल"
+  },
+  "packsSoundNameNotify": {
+    "message": "अधिसूचना"
+  },
+  "packsSoundNameTenseconds": {
+    "message": "कम समय"
+  },
+  "packsSoundNameGameStart": {
+    "message": "खेल की शुरुआत"
+  },
+  "packsSoundNameGameEnd": {
+    "message": "खेल का अंत"
+  }
+}

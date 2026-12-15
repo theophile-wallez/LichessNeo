@@ -29,10 +29,16 @@ describe('the game over’s words', () => {
     expect(formatAccuracy(79.96, accuracyDecimals(80))).toBe('80%');
   });
 
-  it('speaks French on a French page, English elsewhere', () => {
+  it('speaks the page’s language, English elsewhere', () => {
     document.documentElement.lang = 'fr';
     expect(gameOverTexts().title('win', 'bob')).toBe('Vous avez battu bob !');
     expect(gameOverTexts().title('loss', 'bob')).toBe('Vous avez perdu');
+    document.documentElement.lang = 'hi-IN';
+    expect(gameOverTexts().title('win', 'bob')).toContain('bob');
+    expect(gameOverTexts().results.win).not.toBe('Victory');
+    document.documentElement.lang = 'ru-RU';
+    expect(gameOverTexts().title('win', 'bob')).toContain('bob');
+    expect(gameOverTexts().reasons.stalemate).toBe('патом');
     document.documentElement.lang = 'de';
     expect(gameOverTexts().title('win', 'bob')).toBe('You beat bob!');
   });
@@ -51,6 +57,16 @@ describe('the game over’s words', () => {
       'best moves',
       'best move',
       'best moves',
+    ]);
+    document.documentElement.lang = 'ru';
+    const ru = gameOverTexts();
+    expect([1, 2, 5, 11, 21, 22].map(count => ru.countLabel('blunder', count))).toEqual([
+      'зевок',
+      'зевка',
+      'зевков',
+      'зевков',
+      'зевок',
+      'зевка',
     ]);
   });
 

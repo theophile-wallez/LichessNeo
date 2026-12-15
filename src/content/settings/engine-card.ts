@@ -1,5 +1,5 @@
 import { saveReviewEngine } from '#content/review-engine/index.ts';
-import { isFrench } from '#shared/lang.ts';
+import { supportedLang } from '#shared/lang.ts';
 import { EnginePanel } from '#shared/review-engine/panel.ts';
 import { engineWords } from '#shared/review-engine/words.ts';
 import { currentSettings, onSettings } from './settings.ts';
@@ -13,7 +13,7 @@ const POSITIONS = 81;
 export function buildEngineCard(): HTMLElement {
   const panel = new EnginePanel({
     page: true,
-    words: engineWords(isFrench()),
+    words: engineWords(supportedLang()),
     positions: POSITIONS,
     onChange: options => saveReviewEngine(options),
   });

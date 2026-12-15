@@ -1,10 +1,12 @@
 import { describe, expect, it } from 'vitest';
-import { ENGLISH, engineWords, FRENCH } from './words.ts';
+import { ENGLISH, engineWords, FRENCH, HINDI, RUSSIAN } from './words.ts';
 
 describe('engineWords', () => {
   it("picks the page's language", () => {
-    expect(engineWords(true)).toBe(FRENCH);
-    expect(engineWords(false)).toBe(ENGLISH);
+    expect(engineWords('fr')).toBe(FRENCH);
+    expect(engineWords('en')).toBe(ENGLISH);
+    expect(engineWords('hi')).toBe(HINDI);
+    expect(engineWords('ru')).toBe(RUSSIAN);
   });
 
   it('says what a game was analysed with, by its depth and engine', () => {
@@ -42,5 +44,19 @@ describe('engineWords', () => {
     expect(FRENCH.coresMoved(2, 'light')).toBe(
       'Maintenant sur 2 cœurs, car le moteur léger demande moins de mémoire.',
     );
+  });
+
+  it('inflects Russian engines, threads and cores across one, few and many', () => {
+    expect(RUSSIAN.layout(1, 1)).toBe('1 движок × 1 поток');
+    expect(RUSSIAN.layout(2, 4)).toBe('2 движка × 4 потока');
+    expect(RUSSIAN.layout(5, 11)).toBe('5 движков × 11 потоков');
+    expect(RUSSIAN.coresMoved(1, 'full')).toContain('1 ядро');
+    expect(RUSSIAN.coresMoved(3, 'light')).toContain('3 ядра');
+    expect(RUSSIAN.coresMoved(5, 'light')).toContain('5 ядер');
+  });
+
+  it('names Hindi engine kinds in Hindi rather than raw keys', () => {
+    expect(HINDI.coresMoved(2, 'light')).not.toContain('light');
+    expect(HINDI.coresMoved(2, 'full')).not.toContain('full');
   });
 });

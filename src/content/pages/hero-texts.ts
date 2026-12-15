@@ -1,3 +1,6 @@
+import { HINDI_HERO } from './hero-texts-hi.ts';
+import { RUSSIAN_HERO } from './hero-texts-ru.ts';
+
 // The home hero's text, in the languages styles/home/ also translates the cards
 // and speeds into; English otherwise.
 
@@ -127,6 +130,8 @@ const HERO_TEXTS: Readonly<Record<string, HeroText>> = {
     ],
     sub: 'Enfrente milhares de jogadores do mundo todo, resolva problemas e evolua, totalmente grátis.',
   },
+  hi: HINDI_HERO,
+  ru: RUSSIAN_HERO,
 };
 
 /** The hero's text for a page language (`fr`, `pt-BR`…). */

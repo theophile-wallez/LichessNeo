@@ -1,6 +1,6 @@
 import type { Feature } from '#shared/features.ts';
 import { oncePerFrame } from '#shared/frame.ts';
-import { isFrench } from '#shared/lang.ts';
+import { supportedLang, type SupportedLang } from '#shared/lang.ts';
 import { mayChangeShapes } from './changes.ts';
 import { createShapeDrawer } from './draw.ts';
 import { onReviewArrowsChange } from './review-arrows.ts';
@@ -9,8 +9,15 @@ import { onReviewArrowsChange } from './review-arrows.ts';
 // ringed, thick arrows (L-shaped for a knight), the Game Review's arrows and its coach's drawings,
 // and checkmate.
 
+const MATE_LABELS: Readonly<Record<SupportedLang, string>> = {
+  en: 'Checkmate',
+  fr: 'Échec et mat',
+  hi: 'शह और मात',
+  ru: 'Мат',
+};
+
 function start(): void {
-  const mateLabel = isFrench() ? 'Échec et mat' : 'Checkmate';
+  const mateLabel = MATE_LABELS[supportedLang()];
   // Draw at most once a frame, and only when something asks for it. Drawing on
   // every frame kept Chrome restyling every animation on any page with a board.
   const redraw = oncePerFrame(createShapeDrawer({ mateLabel }));

@@ -1,4 +1,4 @@
-import { isFrench } from '#shared/lang.ts';
+import { supportedLang } from '#shared/lang.ts';
 import { engineWords } from '#shared/review-engine/words.ts';
 import { message } from '#content/platform/runtime.ts';
 import { buildClassStyleRow } from './class-style-row.ts';
@@ -13,7 +13,7 @@ import { buildSwitchList } from './switch-list.ts';
 // analysis board.
 
 export const buildAnalysisPage = (): readonly HTMLElement[] => [
-  groupTitle(engineWords(isFrench()).group),
+  groupTitle(engineWords(supportedLang()).group),
   buildEngineCard(),
   groupTitle(message('settingsGroupReview')),
   buildClassStyleRow(),

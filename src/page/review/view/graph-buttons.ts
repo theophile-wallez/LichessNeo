@@ -2,7 +2,7 @@ import DashboardSpeed02Icon from '@hugeicons/core-free-icons/DashboardSpeed02Ico
 import { queryOne, setData, setText } from '#shared/dom.ts';
 import { hugeicon } from '#shared/hugeicons.ts';
 import { html, type SafeHtml, setHtml } from '#shared/html.ts';
-import { isFrench } from '#shared/lang.ts';
+import { supportedLang } from '#shared/lang.ts';
 import { hueOf, tierOf } from '#shared/review-engine/options.ts';
 import { engineWords } from '#shared/review-engine/words.ts';
 import type { Analysis } from '#page/lichess/analysis.ts';
@@ -38,7 +38,7 @@ export function syncEngineButton(session: Session): void {
   const { depth } = reviewEngine();
   const share = runningShare(session);
   const percent = share === null ? null : Math.floor(share * 100);
-  const { title, depth: depthWord } = engineWords(isFrench());
+  const { title, depth: depthWord } = engineWords(supportedLang());
   setData(button, 'lnExtHue', hueOf(tierOf(depth)));
   button.classList.toggle('active', open);
   if (button.getAttribute('aria-expanded') !== String(open))

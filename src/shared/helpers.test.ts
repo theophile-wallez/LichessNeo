@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it } from 'vitest';
 import { z } from 'zod/mini';
 import { parseJson } from './json.ts';
-import { isFrench, pageLang, pageLocale } from './lang.ts';
+import { isFrench, pageLang, pageLocale, supportedLang } from './lang.ts';
 import { clamp, roundTenth } from './math.ts';
 import { nonEmpty } from './text.ts';
 import { lenient } from './zod.ts';
@@ -17,6 +17,13 @@ describe('lang', () => {
     document.documentElement.lang = 'fr-CA';
     expect(pageLocale()).toBe('fr-CA');
     expect(isFrench()).toBe(true);
+    expect(supportedLang()).toBe('fr');
+    document.documentElement.lang = 'hi-IN';
+    expect(supportedLang()).toBe('hi');
+    document.documentElement.lang = 'ru-RU';
+    expect(supportedLang()).toBe('ru');
+    document.documentElement.lang = 'de';
+    expect(supportedLang()).toBe('en');
   });
 });
 

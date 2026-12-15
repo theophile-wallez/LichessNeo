@@ -3,6 +3,8 @@ import type { Piece } from '#shared/chess/index.ts';
 import { pairOf as pairEn } from './en-grammar.ts';
 import { fr, french } from './fr.ts';
 import { pairOf as pairFr } from './fr-grammar.ts';
+import { pairOf as pairHi, pairOfObl as pairHiObl } from './hi-grammar.ts';
+import { pairOf as pairRu, ruPlural } from './ru-grammar.ts';
 import type { Viewer } from './types.ts';
 
 const black = (role: Piece['role']): Piece => ({ role, color: 'black' });
@@ -48,5 +50,27 @@ describe('the French sentences', () => {
     const { hintSquare } = fr.ui.retry;
     expect(hintSquare('d1', black('queen'))).toMatch(/^Elle part de la case d1/);
     expect(hintSquare('g1', black('knight'))).toMatch(/^Il part de la case g1/);
+  });
+});
+
+describe('Hindi and Russian grammar', () => {
+  it('declines Hindi pairs in nominative and oblique', () => {
+    const knights = [black('knight'), black('knight')] as const;
+    expect(pairHi(null, ...knights)).toBe('दोनों [[p:bn]]घोड़े');
+    expect(pairHi('black', ...knights)).toBe('आपके दोनों [[p:bn]]घोड़े');
+    expect(pairHiObl('black', black('knight'), black('pawn'))).toBe(
+      'आपके [[p:bn]]घोड़े और आपके [[p:bp]]प्यादे',
+    );
+  });
+
+  it('declines Russian pairs and inflects Russian 3-form plurals', () => {
+    const knights = [black('knight'), black('knight')] as const;
+    const rooks = [black('rook'), black('rook')] as const;
+    expect(pairRu(null, ...knights, 'nom')).toBe('оба [[p:bn]]коня');
+    expect(pairRu(null, ...knights, 'acc')).toBe('обоих [[p:bn]]коней');
+    expect(pairRu(null, ...rooks, 'nom')).toBe('обе [[p:br]]ладьи');
+    expect(
+      [0, 1, 2, 4, 5, 11, 21, 22].map(count => ruPlural(count, 'ход', 'хода', 'ходов')),
+    ).toEqual(['ходов', 'ход', 'хода', 'хода', 'ходов', 'ходов', 'ход', 'хода']);
   });
 });

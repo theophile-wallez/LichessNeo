@@ -1,5 +1,5 @@
 import { html, type SafeHtml } from '#shared/html.ts';
-import { isFrench } from '#shared/lang.ts';
+import { supportedLang } from '#shared/lang.ts';
 import { runTexts } from '#shared/review-engine/panel-view.ts';
 import { gridColumns, WIDE_ROW } from '#shared/review-engine/progress-grid.ts';
 import { engineWords } from '#shared/review-engine/words.ts';
@@ -16,7 +16,7 @@ import { statesOf, statusOf } from './engine-status.ts';
 export function cardProgress(session: Session): SafeHtml | null {
   const status = statusOf(session);
   if (!status.running) return null;
-  const texts = runTexts({ options: reviewEngine(), words: engineWords(isFrench()), status });
+  const texts = runTexts({ options: reviewEngine(), words: engineWords(supportedLang()), status });
   const states = statesOf(session);
   return html`<div class="ln-ext-end__run">
     <div class="ln-ext-engine__run"><span><b>${texts.running}</b>${texts.left}</span><strong>${texts.percent}<small>%</small></strong></div>

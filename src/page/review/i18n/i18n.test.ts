@@ -3,7 +3,9 @@ import { MOVE_CLASSES } from '#page/review/classes/classes.ts';
 import { STUDIES } from '#page/review/theory/book.ts';
 import { en, english } from './en.ts';
 import { fr, french } from './fr.ts';
+import { hi, hindi } from './hi.ts';
 import { pageLanguage } from './language.ts';
+import { ru, russian } from './ru.ts';
 import type { ReviewLanguage } from './types.ts';
 // The original script's strings, per language.
 import legacy from './fixtures/legacy.json' with { type: 'json' };
@@ -132,7 +134,7 @@ describe.each(LANGUAGES)('%s', (lang, language) => {
 
 describe('the remarks', () => {
   it('speak of the opponent’s moves in words of their own, and of every move alike when watching', () => {
-    for (const language of [english, french]) {
+    for (const language of [english, french, hindi, russian]) {
       const reader = language('white');
       expect(reader.remarks('black')).not.toEqual(reader.remarks('white'));
       expect(Object.keys(reader.remarks('black'))).toEqual(Object.keys(reader.remarks('white')));
@@ -141,6 +143,29 @@ describe('the remarks', () => {
       expect(language('black').remarks('black')).toEqual(reader.remarks('white'));
     }
   });
+});
+
+describe('Hindi and Russian review languages', () => {
+  it.each([
+    ['hi', hi, 'या'],
+    ['ru', ru, 'или'],
+  ] as const)(
+    'provide complete class labels, verdicts and theory formatting in %s',
+    (_, language, orWord) => {
+      expect(language.theory.study).toBeNull();
+      expect(language.theory.next(['[[m:w:Nf3]]', '[[m:w:Bc4]]'])[0]).toContain(
+        `Nf3]] ${orWord} [[m:w:Bc4`,
+      );
+      for (const moveClass of MOVE_CLASSES) {
+        expect(language.classLabels[moveClass]).not.toBe('');
+        expect(language.classSentences[moveClass]).toContain('{m}');
+        expect(language.countTip('white', moveClass, 2)).toContain('2');
+      }
+      expect(language.mateSentence).toContain('{m}');
+      expect(language.ui.lines.best('12. [[m:w:Nf3]]')).toContain('12. [[m:w:Nf3]]');
+      expect(language.ui.lines.allows('[[m:w:Bg5]]', '12. [[m:w:Nf3]]')).toContain('[[m:w:Bg5]]');
+    },
+  );
 });
 
 describe('typography', () => {
@@ -158,6 +183,10 @@ describe('pageLanguage', () => {
   it('follows the page’s language', () => {
     document.documentElement.lang = 'fr-FR';
     expect(pageLanguage()).toBe(fr);
+    document.documentElement.lang = 'hi-IN';
+    expect(pageLanguage()).toBe(hi);
+    document.documentElement.lang = 'ru-RU';
+    expect(pageLanguage()).toBe(ru);
     document.documentElement.lang = 'de';
     expect(pageLanguage()).toBe(en);
   });

@@ -1,4 +1,4 @@
-import { isFrench } from '#shared/lang.ts';
+import { supportedLang, type SupportedLang } from '#shared/lang.ts';
 import { PERCENT } from './model.ts';
 
 // The answer's names come translated by the server; its numbers come raw, so
@@ -36,11 +36,18 @@ export function numberFormats(locale: string | undefined): Formats {
   };
 }
 
+const AVERAGE_WORDS: Readonly<Record<SupportedLang, string>> = {
+  en: 'Average',
+  fr: 'Moyenne',
+  hi: 'औसत',
+  ru: 'Среднее',
+};
+
 /**
  * What the player's own average is called. Lichess translates no plain
- * "average" of its own, so it's ours, in the two languages the coach speaks.
+ * "average" of its own, so it's ours, in the languages the coach speaks.
  */
-export const averageWord = (): string => (isFrench() ? 'Moyenne' : 'Average');
+export const averageWord = (): string => AVERAGE_WORDS[supportedLang()];
 
 /** A text category reads as it is; a date's seconds become a day. */
 export const categoryLabel =

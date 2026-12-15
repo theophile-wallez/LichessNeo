@@ -1,4 +1,4 @@
-import { isFrench } from '#shared/lang.ts';
+import { supportedLang } from '#shared/lang.ts';
 import { bundledMessage } from './messages.ts';
 
 // The extension APIs the content script uses, in one place.
@@ -25,13 +25,14 @@ export const askWorker = (message: unknown): Promise<unknown> =>
 
 // chrome.i18n speaks the browser's language, which may not be Lichess's (an English
 // Chrome on a French Lichess): the page world's review follows Lichess's, and so do these.
-const browserFrench = (): boolean => chrome.i18n.getMessage('messagesLanguage', []) === 'fr';
+const browserLanguage = (): string => chrome.i18n.getMessage('messagesLanguage', []);
 
 /** One of the extension's messages (public/_locales), in the page's language, `$1`… filled in. */
 export function message(name: string, ...substitutions: string[]): string {
-  const french = isFrench();
-  if (french === browserFrench()) return chrome.i18n.getMessage(name, substitutions);
-  return bundledMessage(french ? 'fr' : 'en', name, substitutions);
+  const language = supportedLang();
+  if (language === supportedLang(browserLanguage()))
+    return chrome.i18n.getMessage(name, substitutions);
+  return bundledMessage(language, name, substitutions);
 }
 
 /** A value of the browser's synced storage, which follows the user to their other browsers. */

@@ -1,0 +1,1904 @@
+{
+  "messagesLanguage": {
+    "message": "ru"
+  },
+  "extDescription": {
+    "message": "Современный Lichess: просторный интерфейс, яркие страницы, свои доска, фигуры и звуки, а также разбор каждой партии."
+  },
+  "sidebarCollapse": {
+    "message": "Свернуть боковую панель"
+  },
+  "navLobby": {
+    "message": "Лобби"
+  },
+  "sidebarExpand": {
+    "message": "Развернуть боковую панель"
+  },
+  "puzzleMenu": {
+    "message": "Детали задачи и настройки"
+  },
+  "puzzleSolved": {
+    "message": "С первой попытки"
+  },
+  "puzzleFailed": {
+    "message": "Не решено"
+  },
+  "settingsLink": {
+    "message": "Lichess Neo"
+  },
+  "settingsPageAppearance": {
+    "message": "Внешний вид"
+  },
+  "settingsPageBoard": {
+    "message": "Доска и звуки"
+  },
+  "settingsPageCoach": {
+    "message": "Тренер"
+  },
+  "settingsPageAnalysis": {
+    "message": "Анализ"
+  },
+  "settingsGroupYou": {
+    "message": "Вы"
+  },
+  "settingsGroupRatings": {
+    "message": "Рейтинги"
+  },
+  "settingsGroupReview": {
+    "message": "Разбор партий"
+  },
+  "settingsGroupAnalysisBoard": {
+    "message": "Доска анализа"
+  },
+  "looksBoard": {
+    "message": "Доска"
+  },
+  "looksBoardBody": {
+    "message": "Доска для ваших партий, задач и анализа."
+  },
+  "looksPieces": {
+    "message": "Фигуры"
+  },
+  "looksPiecesBody": {
+    "message": "Фигуры на всех досках."
+  },
+  "looksSounds": {
+    "message": "Звуки"
+  },
+  "looksSoundsBody": {
+    "message": "Звуки ходов и партий."
+  },
+  "looksOurs": {
+    "message": "Lichess Neo"
+  },
+  "looksPacks": {
+    "message": "Ваши наборы"
+  },
+  "looksPacksMine": {
+    "message": "Из ваших файлов"
+  },
+  "looksClassic": {
+    "message": "Классика"
+  },
+  "looksBacklit": {
+    "message": "Подсветка"
+  },
+  "looksWood": {
+    "message": "Дерево"
+  },
+  "looksMarble": {
+    "message": "Мрамор"
+  },
+  "looksMisc": {
+    "message": "Разное"
+  },
+  "looksCustom": {
+    "message": "Свои"
+  },
+  "looksLichess": {
+    "message": "Lichess"
+  },
+  "looksLichessFailed": {
+    "message": "Не удалось загрузить список Lichess."
+  },
+  "looksDeleteBoard": {
+    "message": "Удалить $1"
+  },
+  "looksPreview": {
+    "message": "Предпросмотр"
+  },
+  "looksPreviewBody": {
+    "message": "Ваша доска, фигуры и звуки — в короткой партии."
+  },
+  "looksPreviewPlay": {
+    "message": "Сыграть партию"
+  },
+  "settingsPageProfile": {
+    "message": "Профиль и рейтинги"
+  },
+  "avatarTitle": {
+    "message": "Ваш аватар"
+  },
+  "avatarBody": {
+    "message": "Виден только вам."
+  },
+  "avatarModeName": {
+    "message": "Моё имя"
+  },
+  "avatarModeCoach": {
+    "message": "Тренер"
+  },
+  "avatarModePicture": {
+    "message": "Картинка"
+  },
+  "avatarNameNote": {
+    "message": "Тренер и цвет, закреплённые за вашим именем: их видят все."
+  },
+  "avatarCoach": {
+    "message": "Тренер"
+  },
+  "avatarColor": {
+    "message": "Цвет"
+  },
+  "avatarColorBlue": {
+    "message": "Синий"
+  },
+  "avatarColorPurple": {
+    "message": "Фиолетовый"
+  },
+  "avatarColorPink": {
+    "message": "Розовый"
+  },
+  "avatarColorRed": {
+    "message": "Красный"
+  },
+  "avatarColorOrange": {
+    "message": "Оранжевый"
+  },
+  "avatarColorGreen": {
+    "message": "Зелёный"
+  },
+  "avatarColorCyan": {
+    "message": "Бирюзовый"
+  },
+  "avatarUpload": {
+    "message": "Выбрать картинку"
+  },
+  "avatarPictureNote": {
+    "message": "PNG, JPEG, WebP или GIF. Обрезается по центру в квадрат и хранится только в этом браузере."
+  },
+  "avatarPictureFailed": {
+    "message": "Не удалось прочитать эту картинку."
+  },
+  "avatarEdit": {
+    "message": "Сменить аватар"
+  },
+  "nameTitle": {
+    "message": "Ваше имя"
+  },
+  "nameBody": {
+    "message": "Видно только вам."
+  },
+  "nameSave": {
+    "message": "Сохранить"
+  },
+  "nameReset": {
+    "message": "Использовать моё имя пользователя"
+  },
+  "coachPickTitle": {
+    "message": "Ваш тренер"
+  },
+  "coachPickBody": {
+    "message": "Тренер разбирает ваши партии, поддерживает вас в задачах и объясняет цели тренировочных упражнений."
+  },
+  "coachPickHello": {
+    "message": "Привет, я $1! Давайте вместе станем сильнее в шахматах."
+  },
+  "coachNone": {
+    "message": "Нет"
+  },
+  "coachRandom": {
+    "message": "Случайный"
+  },
+  "coachPickNone": {
+    "message": "Без тренера и робота: советы остаются, но некому их озвучивать."
+  },
+  "coachPickRandom": {
+    "message": "Новый тренер на каждой странице! Здесь это $1."
+  },
+  "homeCoachTitle": {
+    "message": "Тренер главной страницы"
+  },
+  "homeCoachBody": {
+    "message": "Тренер, который приветствует вас на главной странице. Это ваш тренер, если вы не выбрали для главной страницы другого."
+  },
+  "homeCoachFollow": {
+    "message": "Мой тренер"
+  },
+  "homeCoachOwn": {
+    "message": "Другой тренер"
+  },
+  "coachPawn": {
+    "message": "Пешка"
+  },
+  "coachFennec": {
+    "message": "Фенек"
+  },
+  "coachDino": {
+    "message": "Динозавр"
+  },
+  "coachAxolotl": {
+    "message": "Аксолотль"
+  },
+  "coachFrog": {
+    "message": "Лягушка"
+  },
+  "coachBee": {
+    "message": "Пчела"
+  },
+  "coachOctopus": {
+    "message": "Осьминог"
+  },
+  "coachRobot": {
+    "message": "Робот"
+  },
+  "coachMushroom": {
+    "message": "Грибок"
+  },
+  "coachSnail": {
+    "message": "Улитка"
+  },
+  "coachGhost": {
+    "message": "Призрак"
+  },
+  "coachCactus": {
+    "message": "Кактус"
+  },
+  "coachToast": {
+    "message": "Тост"
+  },
+  "coachRook": {
+    "message": "Ладья"
+  },
+  "coachKnight": {
+    "message": "Конь"
+  },
+  "coachBishop": {
+    "message": "Слон"
+  },
+  "coachKing": {
+    "message": "Король"
+  },
+  "coachQueen": {
+    "message": "Ферзь"
+  },
+  "coachBunny": {
+    "message": "Кролик"
+  },
+  "coachCat": {
+    "message": "Кот"
+  },
+  "coachDragon": {
+    "message": "Дракон"
+  },
+  "coachBoiledEgg": {
+    "message": "Яйцо"
+  },
+  "coachSoda": {
+    "message": "Газировка"
+  },
+  "coachCloud": {
+    "message": "Облако"
+  },
+  "coachSlime": {
+    "message": "Слайм"
+  },
+  "coachStar": {
+    "message": "Звезда"
+  },
+  "settingUiSounds": {
+    "message": "Звуки интерфейса"
+  },
+  "settingUiSoundsBody": {
+    "message": "Небольшие звуки при работе с элементами расширения, например щелчки ползунка уровня Stockfish. Звуки Lichess и вашего набора не меняются."
+  },
+  "settingCoachMotion": {
+    "message": "Анимированные тренеры"
+  },
+  "settingCoachMotionBody": {
+    "message": "Ваш тренер двигается в 3D и реагирует на ваши ходы и клики. Выключено — остаётся неподвижной картинкой, легче для скромного компьютера."
+  },
+  "settingAnalysisCoach": {
+    "message": "Тренер на доске анализа"
+  },
+  "settingAnalysisCoachBody": {
+    "message": "На доске анализа тренер оценивает каждый ваш ход. Выключено — доску контролирует движок Lichess. В разборах ваших партий тренер остаётся."
+  },
+  "settingCoachBoard": {
+    "message": "Рисунки тренера на доске"
+  },
+  "settingCoachBoardBody": {
+    "message": "Что тренер рисует на доске, объясняя ход. Показать все, ни одного или только любимые."
+  },
+  "settingClassStyle": {
+    "message": "Стиль оценки"
+  },
+  "settingClassStyleBody": {
+    "message": "Как разбор отмечает лучшие, очень хорошие и хорошие ходы: звезда, палец вверх и галочка — или три, две и одна точка."
+  },
+  "settingReviewRating": {
+    "message": "Показывать расчётный Elo в сводке"
+  },
+  "settingReviewRatingBody": {
+    "message": "После партии разбор оценивает ваш уровень, например: «Вы сыграли на уровне 1600 Elo»."
+  },
+  "classStyleIcons": {
+    "message": "Иконки"
+  },
+  "classStyleDots": {
+    "message": "Точки"
+  },
+  "drawingsAll": {
+    "message": "Все"
+  },
+  "drawingsNone": {
+    "message": "Ни одного"
+  },
+  "drawingsCount": {
+    "message": "$1 из $2"
+  },
+  "drawingMates": {
+    "message": "Маты"
+  },
+  "drawingMatesBody": {
+    "message": "Сеть вокруг короля"
+  },
+  "drawingForks": {
+    "message": "Вилки"
+  },
+  "drawingForksBody": {
+    "message": "Две фигуры под ударом одновременно"
+  },
+  "drawingPins": {
+    "message": "Связки и сквозные удары"
+  },
+  "drawingPinsBody": {
+    "message": "Линия через фигуры"
+  },
+  "drawingLines": {
+    "message": "Рентген и вскрытые удары"
+  },
+  "drawingLinesBody": {
+    "message": "Завлечения, освобождение линий, перекрытия"
+  },
+  "drawingHanging": {
+    "message": "Висячие фигуры"
+  },
+  "drawingHangingBody": {
+    "message": "Что теряется, что в ловушке"
+  },
+  "drawingChecks": {
+    "message": "Шахи"
+  },
+  "drawingChecksBody": {
+    "message": "Встречные шахи, промежуточные шахи"
+  },
+  "drawingThreats": {
+    "message": "Угрозы"
+  },
+  "drawingThreatsBody": {
+    "message": "Атака на фигуры, спасение фигур"
+  },
+  "drawingPlans": {
+    "message": "Планы"
+  },
+  "drawingPlansBody": {
+    "message": "Вертикали, диагонали, форпосты"
+  },
+  "drawingPawns": {
+    "message": "Проходные пешки"
+  },
+  "drawingPawnsBody": {
+    "message": "Дорога пешки, правило квадрата"
+  },
+  "drawingEndings": {
+    "message": "Эндшпиль"
+  },
+  "drawingEndingsBody": {
+    "message": "Оппозиция, ключевые поля, Лусена"
+  },
+  "packsTitle": {
+    "message": "Наборы"
+  },
+  "packsBeta": {
+    "message": "Бета"
+  },
+  "packsBody": {
+    "message": "Ваши доски, фигуры и звуки: перетащите файлы на их строку или импортируйте набор с GitHub. Нажмите на плитку, чтобы использовать его, или выберите в меню пользователя."
+  },
+  "packsEmpty": {
+    "message": "Наборы ещё не импортированы."
+  },
+  "packsUnreadable": {
+    "message": "Не удалось прочитать импортированные наборы."
+  },
+  "packsPartBoard": {
+    "message": "Доска"
+  },
+  "packsPartPieces": {
+    "message": "Фигуры"
+  },
+  "packsPartSounds": {
+    "message": "Звуки"
+  },
+  "packsPartBoards": {
+    "message": "Досок: $1"
+  },
+  "packsPartPieceSets": {
+    "message": "Наборов фигур: $1"
+  },
+  "packsPartSoundSets": {
+    "message": "Наборов звуков: $1"
+  },
+  "packsRemove": {
+    "message": "Убрать"
+  },
+  "packsUpdate": {
+    "message": "Обновить"
+  },
+  "packsFromZip": {
+    "message": "Локальный zip"
+  },
+  "packsImportedTitle": {
+    "message": "Импортированные наборы"
+  },
+  "packsEdit": {
+    "message": "Изменить"
+  },
+  "packsLink": {
+    "message": "Ссылка на набор на GitHub"
+  },
+  "packsImport": {
+    "message": "Импортировать"
+  },
+  "packsPrivate": {
+    "message": "Приватный репозиторий?"
+  },
+  "packsToken": {
+    "message": "Токен GitHub"
+  },
+  "packsTokenNote": {
+    "message": "Токен с ограниченными правами, который может только читать содержимое этого репозитория; используется для этого импорта и нигде не сохраняется."
+  },
+  "packsImporting": {
+    "message": "Импорт…"
+  },
+  "packsImported": {
+    "message": "Набор «$1» импортирован."
+  },
+  "packsUpdated": {
+    "message": "Набор «$1» актуален."
+  },
+  "packsEdited": {
+    "message": "«$1» сохранён."
+  },
+  "packsImportFailed": {
+    "message": "Не удалось импортировать набор."
+  },
+  "packsNoLink": {
+    "message": "Сначала вставьте ссылку на набор."
+  },
+  "packsHelp": {
+    "message": "Как создать набор"
+  },
+  "packsOrLocal": {
+    "message": "или с вашего компьютера"
+  },
+  "packsDropPiecesHint": {
+    "message": "12 изображений: wK, wQ… bP"
+  },
+  "packsAddPieces": {
+    "message": "Добавить фигуры"
+  },
+  "packsDropBoardHint": {
+    "message": "Изображение всей доски"
+  },
+  "packsAddBoard": {
+    "message": "Добавить доску"
+  },
+  "packsDropSoundsHint": {
+    "message": "С названиями move-self, capture…"
+  },
+  "packsAddSounds": {
+    "message": "Добавить звуки"
+  },
+  "packsDropPack": {
+    "message": "Импортировать локальный набор (.zip)"
+  },
+  "packsCompose": {
+    "message": "Создать набор, чтобы поделиться"
+  },
+  "packsComposeHint": {
+    "message": "Выберите доски, фигуры и звуки, дайте название и экспортируйте в zip — любой сможет перетащить его на свою карточку «Наборы»."
+  },
+  "packsComposeOpen": {
+    "message": "Выберите доски, фигуры и звуки и экспортируйте их в zip, чтобы поделиться."
+  },
+  "packsComposeName": {
+    "message": "Название набора"
+  },
+  "packsComposeDefault": {
+    "message": "Мой набор"
+  },
+  "packsComposeBoards": {
+    "message": "Доски"
+  },
+  "packsComposePieces": {
+    "message": "Фигуры"
+  },
+  "packsComposeSounds": {
+    "message": "Звуки"
+  },
+  "packsMine": {
+    "message": "Ваши"
+  },
+  "packsComposeExport": {
+    "message": "Экспорт (.zip)"
+  },
+  "packsShareTitle": {
+    "message": "Поделиться на GitHub"
+  },
+  "packsShareHint": {
+    "message": "Распакуйте его в репозиторий с таким названием и этой темой: другие найдут его среди наборов и импортируют по ссылке."
+  },
+  "packsShareRepo": {
+    "message": "Репозиторий"
+  },
+  "packsShareTopic": {
+    "message": "Тема"
+  },
+  "packsShareHelp": {
+    "message": "Как поделиться набором"
+  },
+  "packsDialogPieces": {
+    "message": "Импорт фигур"
+  },
+  "packsDialogBoard": {
+    "message": "Импорт доски"
+  },
+  "packsDialogSounds": {
+    "message": "Импорт звуков"
+  },
+  "packsDialogEditPieces": {
+    "message": "Изменить ваши фигуры"
+  },
+  "packsDialogEditBoard": {
+    "message": "Изменить вашу доску"
+  },
+  "packsDialogEditSounds": {
+    "message": "Изменить ваши звуки"
+  },
+  "packsDialogPiecesHint": {
+    "message": "Файлы с названиями wK, bQ… автоматически попадают в свои ячейки. Нажмите на ячейку, чтобы выбрать изображение, или перетащите файл на неё."
+  },
+  "packsDialogBoardHint": {
+    "message": "Одно изображение из 64 полей, a8 вверху слева. Нажмите на него, чтобы выбрать другое."
+  },
+  "packsDialogSoundsHint": {
+    "message": "Файлы с названиями move-self, capture… автоматически встают на свои места. Выберите только те, что нравятся: остальные проиграет Lichess."
+  },
+  "packsDialogName": {
+    "message": "Название"
+  },
+  "packsDialogNamePieces": {
+    "message": "Название этих фигур"
+  },
+  "packsDialogNameBoard": {
+    "message": "Название этой доски"
+  },
+  "packsDialogNameSounds": {
+    "message": "Название этих звуков"
+  },
+  "packsDialogReplaces": {
+    "message": "Заменит «$1»."
+  },
+  "packsDialogTaken": {
+    "message": "У вас уже есть «$1»: выберите другое название."
+  },
+  "packsDialogNoName": {
+    "message": "Дайте название."
+  },
+  "packsDialogMissing": {
+    "message": "Всё ещё не хватает: $1."
+  },
+  "packsDialogNoBoard": {
+    "message": "Выберите изображение."
+  },
+  "packsDialogNoSound": {
+    "message": "Добавьте хотя бы один звук."
+  },
+  "packsDialogLoose": {
+    "message": "Не распознано: перетащите каждый файл на своё место или нажмите на него, затем на место."
+  },
+  "packsDialogAdd": {
+    "message": "Добавить файлы"
+  },
+  "packsDialogPick": {
+    "message": "Выбрать файл"
+  },
+  "packsDialogChange": {
+    "message": "Выбрать другое"
+  },
+  "packsDialogPlay": {
+    "message": "Прослушать"
+  },
+  "packsDialogClear": {
+    "message": "Убрать"
+  },
+  "packsDialogCancel": {
+    "message": "Отмена"
+  },
+  "packsDialogImport": {
+    "message": "Импорт"
+  },
+  "packsDialogSave": {
+    "message": "Сохранить"
+  },
+  "packsDialogSaving": {
+    "message": "Сохранение…"
+  },
+  "packsDialogClose": {
+    "message": "Закрыть"
+  },
+  "packsRoleKing": {
+    "message": "Король"
+  },
+  "packsRoleQueen": {
+    "message": "Ферзь"
+  },
+  "packsRoleRook": {
+    "message": "Ладья"
+  },
+  "packsRoleBishop": {
+    "message": "Слон"
+  },
+  "packsRoleKnight": {
+    "message": "Конь"
+  },
+  "packsRolePawn": {
+    "message": "Пешка"
+  },
+  "packsSideWhite": {
+    "message": "Белые"
+  },
+  "packsSideBlack": {
+    "message": "Чёрные"
+  },
+  "packsNotImage": {
+    "message": "$1 не является изображением."
+  },
+  "packsNotSound": {
+    "message": "$1 не является звуком."
+  },
+  "packsSoundMoveSelf": {
+    "message": "Ваш ход или ход стороны, за которую вы играете"
+  },
+  "packsSoundMoveOpponent": {
+    "message": "Ход соперника"
+  },
+  "packsSoundMoveCheck": {
+    "message": "Ход с шахом"
+  },
+  "packsSoundMoveSlide": {
+    "message": "Длинный ход"
+  },
+  "packsSoundMoveSlideCheck": {
+    "message": "Длинный ход с шахом"
+  },
+  "packsSoundMoveKnight": {
+    "message": "Ход конём"
+  },
+  "packsSoundCapture": {
+    "message": "Взятие"
+  },
+  "packsSoundCaptureCheck": {
+    "message": "Взятие с шахом"
+  },
+  "packsSoundCaptureSlide": {
+    "message": "Взятие в конце длинного хода"
+  },
+  "packsSoundCaptureSlideCheck": {
+    "message": "Взятие с шахом в конце длинного хода"
+  },
+  "packsSoundCastle": {
+    "message": "Рокировка"
+  },
+  "packsSoundPromote": {
+    "message": "Превращение пешки"
+  },
+  "packsSoundCapturePromote": {
+    "message": "Превращение со взятием"
+  },
+  "packsSoundCheckmate": {
+    "message": "Мат"
+  },
+  "packsSoundPremove": {
+    "message": "Предварительный ход"
+  },
+  "packsSoundIllegal": {
+    "message": "Недопустимый ход"
+  },
+  "packsSoundNotify": {
+    "message": "Вызов, сообщение, подтверждение"
+  },
+  "packsSoundTenseconds": {
+    "message": "Мало времени"
+  },
+  "packsSoundGameStart": {
+    "message": "Начало партии"
+  },
+  "packsSoundGameEnd": {
+    "message": "Конец партии"
+  },
+  "packsDialogMoreSounds": {
+    "message": "Дополнительные звуки ($1), которые есть лишь в немногих наборах"
+  },
+  "packsExample": {
+    "message": "Пример"
+  },
+  "appearanceTitle": {
+    "message": "Цвета"
+  },
+  "appearanceBody": {
+    "message": "Светлая или тёмная тема, как в меню тем самого Lichess, и отдельная цветовая тема для каждой."
+  },
+  "colorSchemeTitle": {
+    "message": "Цветовая схема"
+  },
+  "schemeSystem": {
+    "message": "Системная"
+  },
+  "schemeLight": {
+    "message": "Светлая"
+  },
+  "schemeDark": {
+    "message": "Тёмная"
+  },
+  "themesTitle": {
+    "message": "Темы"
+  },
+  "themeForLight": {
+    "message": "$1, для светлой схемы"
+  },
+  "themeForDark": {
+    "message": "$1, для тёмной схемы"
+  },
+  "prefNeoDefault": {
+    "message": "Neo"
+  },
+  "themeNeo": {
+    "message": "Neo"
+  },
+  "themeLichess": {
+    "message": "Lichess"
+  },
+  "themeOcean": {
+    "message": "Океан"
+  },
+  "themeGrove": {
+    "message": "Роща"
+  },
+  "themeEmber": {
+    "message": "Угли"
+  },
+  "themeIris": {
+    "message": "Ирис"
+  },
+  "themeBlossom": {
+    "message": "Цветение"
+  },
+  "themeMidnight": {
+    "message": "Полночь"
+  },
+  "schemeToggleToDark": {
+    "message": "Включить тёмный режим"
+  },
+  "schemeToggleToLight": {
+    "message": "Включить светлый режим"
+  },
+  "preferencesButton": {
+    "message": "Настройки Lichess"
+  },
+  "themeRuby": {
+    "message": "Рубин"
+  },
+  "themeDune": {
+    "message": "Дюна"
+  },
+  "themeMatcha": {
+    "message": "Матча"
+  },
+  "themeAurora": {
+    "message": "Аврора"
+  },
+  "themeFjord": {
+    "message": "Фьорд"
+  },
+  "themeMocha": {
+    "message": "Мокко"
+  },
+  "themePlum": {
+    "message": "Слива"
+  },
+  "themeTwilight": {
+    "message": "Сумерки"
+  },
+  "themeCreate": {
+    "message": "Создать тему"
+  },
+  "themeAdd": {
+    "message": "Добавить тему"
+  },
+  "themeCopy": {
+    "message": "Копировать $1, чтобы создать свою"
+  },
+  "themeEdit": {
+    "message": "Изменить $1"
+  },
+  "themeCopyName": {
+    "message": "Копия: $1"
+  },
+  "editorNew": {
+    "message": "Новая тема"
+  },
+  "editorEdit": {
+    "message": "Изменить тему"
+  },
+  "editorName": {
+    "message": "Название темы"
+  },
+  "editorUntitled": {
+    "message": "Моя тема"
+  },
+  "editorTint": {
+    "message": "Оттенок фона"
+  },
+  "editorStrength": {
+    "message": "Сила оттенка"
+  },
+  "editorAccent": {
+    "message": "Акцент"
+  },
+  "editorLowContrast": {
+    "message": "Белый текст плохо читается на этом акценте: попробуйте более тёмный."
+  },
+  "editorDelete": {
+    "message": "Удалить"
+  },
+  "editorDeleteConfirm": {
+    "message": "Нажмите ещё раз для удаления"
+  },
+  "editorShare": {
+    "message": "Копировать код"
+  },
+  "editorCopied": {
+    "message": "Скопировано"
+  },
+  "editorCancel": {
+    "message": "Отмена"
+  },
+  "editorSave": {
+    "message": "Сохранить"
+  },
+  "themeCodePlaceholder": {
+    "message": "Вставьте код темы"
+  },
+  "themeCodeAdd": {
+    "message": "Добавить"
+  },
+  "themeCodeInvalid": {
+    "message": "Это не является кодом темы."
+  },
+  "settingRoundness": {
+    "message": "Скругление"
+  },
+  "settingRoundnessBody": {
+    "message": "Насколько скруглены углы карточек, кнопок и меню сайта. Это настройка самого Lichess, также находящаяся в его меню тем."
+  },
+  "settingNavigation": {
+    "message": "Навигация"
+  },
+  "settingNavigationBody": {
+    "message": "Где находится меню сайта в широком окне: узкая панель иконок, боковая панель слева (со списком страниц раздела под ней или без него) или верхняя панель."
+  },
+  "navigationSidebar": {
+    "message": "Боковая панель"
+  },
+  "navigationUnfolded": {
+    "message": "Развёрнутая"
+  },
+  "navigationRail": {
+    "message": "Узкая панель"
+  },
+  "navigationHeader": {
+    "message": "Верхняя панель"
+  },
+  "settingSidebarRating": {
+    "message": "Рейтинг в боковой панели"
+  },
+  "settingSidebarRatingBody": {
+    "message": "Рейтинг рядом с вашим именем (или без него). По умолчанию — самый частый контроль."
+  },
+  "settingChesscomRating": {
+    "message": "Рейтинги Chess.com"
+  },
+  "settingChesscomRatingBody": {
+    "message": "Все рейтинги в пересчёте на Chess.com: в партиях, в профилях, в списках и таблицах лидеров. Наведите курсор, чтобы увидеть рейтинг Lichess. Bullet, Blitz, рапид и классика; остальные остаются как на Lichess."
+  },
+  "settingChesscomStudy": {
+    "message": "Как конвертируются рейтинги"
+  },
+  "settingChesscomStudyBody": {
+    "message": "Исследование в основе расчёта: 35 515 игроков с устоявшимся рейтингом на обоих сайтах и способ отличить совпадение ников от одного и того же игрока."
+  },
+  "settingChesscomStudyOpen": {
+    "message": "Открыть в новой вкладке"
+  },
+  "lichessRatingTip": {
+    "message": "$1 на Lichess"
+  },
+  "settingGameIntro": {
+    "message": "Анимации партии"
+  },
+  "settingGameIntroBody": {
+    "message": "Что проигрывается в начале каждой партии, когда игроки уже на месте, и в её конце."
+  },
+  "animationsStart": {
+    "message": "Начало"
+  },
+  "animationsEnd": {
+    "message": "Конец"
+  },
+  "endResultsTitle": {
+    "message": "Когда"
+  },
+  "endResultsWin": {
+    "message": "При победе"
+  },
+  "endResultsNotLoss": {
+    "message": "При победе или ничьей"
+  },
+  "endResultsAll": {
+    "message": "В любой партии"
+  },
+  "winColorTitle": {
+    "message": "Цвета победы"
+  },
+  "winColorGreen": {
+    "message": "Зелёный"
+  },
+  "winColorRainbow": {
+    "message": "Радуга"
+  },
+  "winColorOcean": {
+    "message": "Океан"
+  },
+  "winColorSunset": {
+    "message": "Закат"
+  },
+  "winColorAccent": {
+    "message": "Тема"
+  },
+  "endAnimationConfetti": {
+    "message": "Конфетти"
+  },
+  "endAnimationWave": {
+    "message": "Волна"
+  },
+  "endAnimationNone": {
+    "message": "Нет анимации"
+  },
+  "introNew": {
+    "message": "Новое"
+  },
+  "introOff": {
+    "message": "Нет анимации"
+  },
+  "introSalute": {
+    "message": "Приветствие"
+  },
+  "introSetup": {
+    "message": "Расстановка"
+  },
+  "introMarch": {
+    "message": "Марш"
+  },
+  "introWeave": {
+    "message": "Плетение"
+  },
+  "introWave": {
+    "message": "Волна"
+  },
+  "introRipple": {
+    "message": "Рябь"
+  },
+  "introTicket": {
+    "message": "Билет"
+  },
+  "introCamps": {
+    "message": "Два лагеря"
+  },
+  "introCredits": {
+    "message": "Титры"
+  },
+  "introFaceOff": {
+    "message": "Противостояние"
+  },
+  "introPreviewPlay": {
+    "message": "Играть"
+  },
+  "introPreviewOpponent": {
+    "message": "Соперник"
+  },
+  "ratingMostPlayed": {
+    "message": "Самый частый"
+  },
+  "ratingHidden": {
+    "message": "Скрыт"
+  },
+  "speedUltraBullet": {
+    "message": "UltraBullet"
+  },
+  "speedBullet": {
+    "message": "Bullet"
+  },
+  "speedBlitz": {
+    "message": "Blitz"
+  },
+  "speedRapid": {
+    "message": "Рапид"
+  },
+  "speedClassical": {
+    "message": "Классика"
+  },
+  "speedCorrespondence": {
+    "message": "По переписке"
+  },
+  "streamersLive": {
+    "message": "Сейчас в эфире"
+  },
+  "streamersOffline": {
+    "message": "Не в сети"
+  },
+  "racerTagline": {
+    "message": "Побеждает самый быстрый."
+  },
+  "racerPitch": {
+    "message": "Решите как можно больше задач за 90 секунд, соревнуясь с игроками со всего мира или с друзьями."
+  },
+  "racerStepSame": {
+    "message": "Одинаковые задачи"
+  },
+  "racerStepSameBody": {
+    "message": "Все участники гонки получают одинаковые задачи, и каждый верный ход двигает вашу машину вперёд."
+  },
+  "racerStepTime": {
+    "message": "90 секунд"
+  },
+  "racerStepTimeBody": {
+    "message": "Каждый верный ход даёт очко. Побеждает тот, у кого больше очков в конце."
+  },
+  "racerStepCombo": {
+    "message": "Комбо приносят бонусы"
+  },
+  "racerStepComboBody": {
+    "message": "Верные ходы подряд заполняют шкалу комбо, давая бонусные очки. Ошибка обнуляет её."
+  },
+  "openingTraining": {
+    "message": "Тренировка дебютов"
+  },
+  "openingPractice": {
+    "message": "Потренировать этот дебют"
+  },
+  "racerMore": {
+    "message": "Больше задач"
+  },
+  "racerStorm": {
+    "message": "Puzzle Storm"
+  },
+  "racerStormBody": {
+    "message": "Один на один с таймером"
+  },
+  "racerStreak": {
+    "message": "Puzzle Streak"
+  },
+  "racerStreakBody": {
+    "message": "Одна ошибка — и всё кончено"
+  },
+  "racerThemes": {
+    "message": "Темы задач"
+  },
+  "racerThemesBody": {
+    "message": "Отработайте один приём"
+  },
+  "videosCount": {
+    "message": "$1 видео · все бесплатные"
+  },
+  "recentGamesTitle": {
+    "message": "Недавние партии"
+  },
+  "recentGamesAll": {
+    "message": "Показать все"
+  },
+  "recentGamesWin": {
+    "message": "Победа"
+  },
+  "recentGamesLoss": {
+    "message": "Поражение"
+  },
+  "recentGamesDraw": {
+    "message": "Ничья"
+  },
+  "recentGamesStockfish": {
+    "message": "Stockfish уровня $1"
+  },
+  "recentGamesAnonymous": {
+    "message": "Аноним"
+  },
+  "recentGamesAnalyse": {
+    "message": "Анализ"
+  },
+  "recentGamesEvery": {
+    "message": "Все"
+  },
+  "medalsTitle": {
+    "message": "Медали"
+  },
+  "medalGames": {
+    "message": "Партии"
+  },
+  "medalWins": {
+    "message": "Победы"
+  },
+  "medalPeak": {
+    "message": "Пиковый рейтинг"
+  },
+  "medalPuzzles": {
+    "message": "Задачи"
+  },
+  "medalStorm": {
+    "message": "Puzzle Storm"
+  },
+  "medalStreak": {
+    "message": "Puzzle Streak"
+  },
+  "medalVariants": {
+    "message": "Варианты"
+  },
+  "medalVeteran": {
+    "message": "Стаж"
+  },
+  "medalMarathon": {
+    "message": "Игровое время"
+  },
+  "medalBronze": {
+    "message": "Бронза"
+  },
+  "medalSilver": {
+    "message": "Серебро"
+  },
+  "medalGold": {
+    "message": "Золото"
+  },
+  "medalCrystal": {
+    "message": "Хрусталь"
+  },
+  "medalLocked": {
+    "message": "Ещё не получена"
+  },
+  "medalNext": {
+    "message": "следующий уровень: $1"
+  },
+  "medalTop": {
+    "message": "все уровни пройдены"
+  },
+  "medalNew": {
+    "message": "Новая"
+  },
+  "pdashSolved": {
+    "message": "Решено с первой попытки"
+  },
+  "pdashPerformance": {
+    "message": "Результативность"
+  },
+  "pdashAgainst": {
+    "message": "против задач рейтингом $1"
+  },
+  "pdashReplay": {
+    "message": "Повторить"
+  },
+  "pdashWork": {
+    "message": "Над чем работать"
+  },
+  "pdashWorkSub": {
+    "message": "Самые низкие относительно уровня задач"
+  },
+  "pdashStrengths": {
+    "message": "Ваши сильные стороны"
+  },
+  "pdashStrengthsSub": {
+    "message": "Самые высокие относительно уровня задач"
+  },
+  "pdashTrain": {
+    "message": "Тренировать"
+  },
+  "pdashKeep": {
+    "message": "Так держать"
+  },
+  "pdashByTheme": {
+    "message": "По темам"
+  },
+  "pdashByThemeSub": {
+    "message": "Ваша результативность относительно уровня задач, темы от 3 задач"
+  },
+  "pdashPuzzles": {
+    "message": "Задачи"
+  },
+  "pdashBelow": {
+    "message": "Ниже уровня задач"
+  },
+  "pdashAbove": {
+    "message": "Выше уровня задач"
+  },
+  "pdashFewer": {
+    "message": "+ ещё темы ($1), где меньше 3 задач"
+  },
+  "pdashCoachMixed": {
+    "message": "Сильная тема — $1, слабая — $2."
+  },
+  "pdashCoachMixedBody": {
+    "message": "В теме «$1» вы играете выше уровня задач (+$2), а в теме «$3» — ниже (−$4): несколько задач по теме «$3» в день дадут самый быстрый рост."
+  },
+  "pdashCoachStrong": {
+    "message": "Всё складывается отлично."
+  },
+  "pdashCoachStrongBody": {
+    "message": "Лучшая тема — «$1» (+$2 к уровню задач). Более сложные задачи помогут расти дальше."
+  },
+  "pdashCoachWeak": {
+    "message": "Тяжёлый период."
+  },
+  "pdashCoachWeakBody": {
+    "message": "Труднее всего даётся «$1» (−$2 к уровню задач): несколько таких задач в день дадут самый быстрый эффект."
+  },
+  "pdashCoachEarly": {
+    "message": "Слишком рано, чтобы судить."
+  },
+  "pdashCoachEarlyBody": {
+    "message": "Решите ещё пару задач — и я покажу, в чём вы сильны."
+  },
+  "pdashCoachNext": {
+    "message": "Следующий совет"
+  },
+  "pdashCoachBest": {
+    "message": "«$1» — ваше оружие."
+  },
+  "pdashCoachBestBody": {
+    "message": "С первой попытки решено $1 из $2: ищите этот приём в своих партиях — там ваша сильная сторона."
+  },
+  "pdashCoachWorst": {
+    "message": "«$1» даётся вам труднее всего."
+  },
+  "pdashCoachWorstBody": {
+    "message": "С первой попытки решено лишь $1 из $2. Задачи этой темы — в списке ниже, в одном клике."
+  },
+  "pdashCoachEasy": {
+    "message": "Слишком просто для вас?"
+  },
+  "pdashCoachEasyBody": {
+    "message": "С первой попытки решено $1%: более сложные задачи помогут вам расти."
+  },
+  "pdashCoachHard": {
+    "message": "Не спешите."
+  },
+  "pdashCoachHardBody": {
+    "message": "$1% с первой попытки: перед ходом проверяйте каждый ответ соперника."
+  },
+  "pdashCoachReplay": {
+    "message": "Задач на повтор: $1."
+  },
+  "pdashCoachReplayBody": {
+    "message": "Разбор промаха — самый быстрый способ больше не промахиваться."
+  },
+  "pdashCoachBack": {
+    "message": "Предыдущий совет"
+  },
+  "pdashSolvedOf": {
+    "message": "$1 из $2"
+  },
+  "pdashSolvedOver": {
+    "message": "задач за $1"
+  },
+  "pdashBest": {
+    "message": "Лучшая тема"
+  },
+  "pdashBestAgainst": {
+    "message": "к её уровню"
+  },
+  "pdashFailedOne": {
+    "message": "задача не решена после ошибки"
+  },
+  "pdashFailed": {
+    "message": "— не решены после ошибки"
+  },
+  "pdashAllClear": {
+    "message": "Нечего повторять: все ошибки уже исправлены."
+  },
+  "pdashStartHere": {
+    "message": "Начните здесь"
+  },
+  "pdashBestWeapon": {
+    "message": "Ваша сильная сторона"
+  },
+  "pdashTrainNow": {
+    "message": "Потренируйтесь сейчас"
+  },
+  "pdashKeepSharp": {
+    "message": "Держите в форме"
+  },
+  "pdashThenThese": {
+    "message": "Затем эти"
+  },
+  "pdashAlsoStrong": {
+    "message": "Ещё сильные стороны"
+  },
+  "pdashFactPerformance": {
+    "message": "результативность"
+  },
+  "pdashFactLevel": {
+    "message": "уровень задач"
+  },
+  "pdashFactPlayed": {
+    "message": "сыграно"
+  },
+  "pdashReplayCount": {
+    "message": "Повторить $1"
+  },
+  "phistKicker": {
+    "message": "Последние 7 дней"
+  },
+  "phistSolved": {
+    "message": "из $1 решено с первой попытки"
+  },
+  "phistRunDay": {
+    "message": "Подряд $1: $2."
+  },
+  "phistRunOn": {
+    "message": "Подряд $1: $2."
+  },
+  "phistSharp": {
+    "message": "Отличная неделя."
+  },
+  "phistSteady": {
+    "message": "Ровная неделя."
+  },
+  "phistTough": {
+    "message": "Сложные задачи на этой неделе."
+  },
+  "phistMissedOne": {
+    "message": "Одна задача всё ещё не поддаётся: вернёмся к ней?"
+  },
+  "phistMissedMany": {
+    "message": "Неподдающихся задач: $1. Вернёмся к ним?"
+  },
+  "practiceAutoNextHint": {
+    "message": "Сразу к следующей, как только решите."
+  },
+  "practiceMissed": {
+    "message": "Не совсем! Попробуйте ещё раз."
+  },
+  "phistAllClear": {
+    "message": "Нечего повторять: переходим к новым."
+  },
+  "phistNone": {
+    "message": "Нет задач за последние 7 дней."
+  },
+  "phistNoneBody": {
+    "message": "Пара задач в день держит вас в форме."
+  },
+  "phistRetryOne": {
+    "message": "Повторить ошибочную"
+  },
+  "phistRetryMany": {
+    "message": "Повторить: $1"
+  },
+  "phistKeepGoing": {
+    "message": "Продолжить"
+  },
+  "phistStart": {
+    "message": "Решать задачи"
+  },
+  "phistToRetry": {
+    "message": "На повтор"
+  },
+  "phistToRetrySub": {
+    "message": "Ошибочные, с тех пор не решены"
+  },
+  "phistRetry": {
+    "message": "Повторить"
+  },
+  "variationFolded": {
+    "message": "Ходов: $1"
+  },
+  "noticeBackOnline": {
+    "message": "Снова на связи"
+  },
+  "noticeClose": {
+    "message": "Закрыть"
+  },
+  "teamJoined": {
+    "message": "Вы присоединились к команде"
+  },
+  "teamLeft": {
+    "message": "Вы покинули команду"
+  },
+  "underboardClose": {
+    "message": "Закрыть"
+  },
+  "coachPickerTitle": {
+    "message": "Выберите тренера"
+  },
+  "coachPickerBody": {
+    "message": "Каждый тренер даёт разбор по-своему. Ваш выбор действует и на задачи, и на упражнения."
+  },
+  "coachPickerClose": {
+    "message": "Закрыть"
+  },
+  "settingsPagePlay": {
+    "message": "Игра"
+  },
+  "pairingCardsTitle": {
+    "message": "Ваши карточки на главной"
+  },
+  "pairingCardsBody": {
+    "message": "Быстрая игра на главной показывает их в этом порядке. Один клик по контролю времени на карточке запускает поиск партии."
+  },
+  "pairingReset": {
+    "message": "Восстановить по умолчанию"
+  },
+  "pairingMoveUp": {
+    "message": "Выше"
+  },
+  "pairingMoveDown": {
+    "message": "Ниже"
+  },
+  "pairingRemove": {
+    "message": "Удалить"
+  },
+  "pairingSuggestionsTitle": {
+    "message": "Рекомендации"
+  },
+  "pairingSuggestionsBody": {
+    "message": "Форматы, в которые вы чаще всего играете в последнее время, но для которых ещё нет карточки."
+  },
+  "pairingSuggestionsLoading": {
+    "message": "Загрузка ваших последних партий…"
+  },
+  "pairingSuggestionsNone": {
+    "message": "Для всех форматов, в которые вы часто играете, уже есть карточки."
+  },
+  "pairingGames": {
+    "message": "Недавних партий: $1"
+  },
+  "pairingDefaultCard": {
+    "message": "Карточка по умолчанию"
+  },
+  "pairingAdd": {
+    "message": "Добавить"
+  },
+  "pairingCreateTitle": {
+    "message": "Создайте свою карточку"
+  },
+  "pairingCreateBody": {
+    "message": "Вариант и до четырёх контролей времени на ваш выбор, рейтинговые или нет."
+  },
+  "pairingVariant": {
+    "message": "Вариант"
+  },
+  "pairingMinutes": {
+    "message": "Минут на сторону"
+  },
+  "pairingIncrement": {
+    "message": "Добавление в секундах"
+  },
+  "pairingMode": {
+    "message": "Режим"
+  },
+  "pairingRated": {
+    "message": "Рейтинговая"
+  },
+  "pairingCasual": {
+    "message": "Товарищеская"
+  },
+  "pairingFull": {
+    "message": "Не более $1 карточек: удалите одну, чтобы добавить другую."
+  },
+  "pairingThere": {
+    "message": "Для этого формата уже есть карточка."
+  },
+  "variantStandard": {
+    "message": "Стандарт"
+  },
+  "variantChess960": {
+    "message": "Chess960"
+  },
+  "variantCrazyhouse": {
+    "message": "Крейзихаус"
+  },
+  "variantKingOfTheHill": {
+    "message": "Король горы"
+  },
+  "variantThreeCheck": {
+    "message": "Три шаха"
+  },
+  "variantAntichess": {
+    "message": "Антишахматы"
+  },
+  "variantAtomic": {
+    "message": "Атомные"
+  },
+  "variantHorde": {
+    "message": "Орда"
+  },
+  "variantRacingKings": {
+    "message": "Гонка королей"
+  },
+  "pairingAddClock": {
+    "message": "Добавить контроль времени"
+  },
+  "pairingRemoveClock": {
+    "message": "Удалить этот контроль времени"
+  },
+  "pairingEdit": {
+    "message": "Изменить"
+  },
+  "pairingEditTitle": {
+    "message": "Изменить карточку"
+  },
+  "pairingEditBody": {
+    "message": "Вариант, режим и до четырёх контролей времени на ваш вкус."
+  },
+  "pairingSave": {
+    "message": "Сохранить"
+  },
+  "pairingCancel": {
+    "message": "Отмена"
+  },
+  "settingsPageBackup": {
+    "message": "Резервное копирование"
+  },
+  "settingsPageSupport": {
+    "message": "Поддержка"
+  },
+  "supportLead": {
+    "message": "Бесплатно, без рекламы, код открыт на GitHub. Два простых действия помогут проекту привлечь больше игроков."
+  },
+  "supportTitle": {
+    "message": "Понравился Lichess Neo?"
+  },
+  "supportStarStep": {
+    "message": "01 · 10 сек"
+  },
+  "supportReviewStep": {
+    "message": "02 · 1 мин"
+  },
+  "supportStarTitle": {
+    "message": "Поставьте звезду на GitHub"
+  },
+  "supportStarBody": {
+    "message": "Проект увидят больше игроков и разработчиков."
+  },
+  "supportStar": {
+    "message": "Поставить звезду"
+  },
+  "supportReviewTitle": {
+    "message": "Оставьте отзыв на $1"
+  },
+  "supportReviewBody": {
+    "message": "Несколько звёзд и пару слов: именно это читают перед установкой."
+  },
+  "supportReviewOther": {
+    "message": "Или на $1"
+  },
+  "supportReview": {
+    "message": "Написать отзыв"
+  },
+  "backupExportTitle": {
+    "message": "Экспортировать мои настройки"
+  },
+  "backupExportBody": {
+    "message": "Файл со всеми настройками Lichess Neo: внешний вид, тренер, ваши доски, аватар и импортированные наборы. Сохраните его, чтобы восстановить настройки после очистки данных браузера, или поделитесь им."
+  },
+  "backupExport": {
+    "message": "Экспорт"
+  },
+  "backupExportFailed": {
+    "message": "Не удалось прочитать настройки: перезагрузите страницу и попробуйте снова."
+  },
+  "backupImportTitle": {
+    "message": "Импорт настроек"
+  },
+  "backupImportBody": {
+    "message": "Выберите файл, экспортированный из Lichess Neo, ваш или другого игрока. Он заменит ваши настройки; имеющиеся наборы сохранятся."
+  },
+  "backupImport": {
+    "message": "Выбрать файл"
+  },
+  "backupSummary": {
+    "message": "Резервная копия от $1."
+  },
+  "backupSummaryPacks": {
+    "message": "Наборы: $1."
+  },
+  "backupRestore": {
+    "message": "Заменить мои настройки"
+  },
+  "backupCancel": {
+    "message": "Отмена"
+  },
+  "backupInvalid": {
+    "message": "Этот файл не является резервной копией Lichess Neo."
+  },
+  "backupRestoreFailed": {
+    "message": "Не удалось сохранить настройки: попробуйте снова."
+  },
+  "relayPanelGames": {
+    "message": "Партии"
+  },
+  "relayPanelLive": {
+    "message": "Прямой эфир"
+  },
+  "roundPanelMoves": {
+    "message": "Ходы"
+  },
+  "roundPanelChat": {
+    "message": "Чат"
+  },
+  "roundPanelGame": {
+    "message": "Партия"
+  },
+  "cardLive": {
+    "message": "В эфире"
+  },
+  "cardFide": {
+    "message": "FIDE $1"
+  },
+  "cardTop": {
+    "message": "топ $1 %"
+  },
+  "cardHighest": {
+    "message": "лучший $1"
+  },
+  "cardOpponents": {
+    "message": "ср. соп. $1"
+  },
+  "cardWinShare": {
+    "message": "$1 % побед"
+  },
+  "cardDrawShare": {
+    "message": "$1 % ничьих"
+  },
+  "cardLossShare": {
+    "message": "$1 % поражений"
+  },
+  "cardStreak": {
+    "message": "Побед подряд: $1"
+  },
+  "cardBeat": {
+    "message": "Победа над $1 ($2)"
+  },
+  "zenExit": {
+    "message": "Выйти из режима Дзен"
+  },
+  "simulFormDetails": {
+    "message": "Подробности"
+  },
+  "simulFormExtraTime": {
+    "message": "Ваше дополнительное время"
+  },
+  "simulFormClockWith": {
+    "message": "на ваших часах (игроков: $1)"
+  },
+  "simulFormClockAlone": {
+    "message": "на ваших часах"
+  },
+  "simulFormClockOthers": {
+    "message": "Ваши соперники получают по $1."
+  },
+  "simulFormPreview": {
+    "message": "Предпросмотр в списке"
+  },
+  "simulFormYouPlay": {
+    "message": "Вы играете"
+  },
+  "simulFormYourClock": {
+    "message": "Ваши часы"
+  },
+  "simulFormPerPlayer": {
+    "message": "$1 + $2 на игрока"
+  },
+  "simulFormConditions": {
+    "message": "Условий: $1"
+  },
+  "simulFormStarts": {
+    "message": "Начало"
+  },
+  "paletteSearch": {
+    "message": "Поиск"
+  },
+  "palettePlaceholder": {
+    "message": "Поиск игрока, страницы, действия…"
+  },
+  "paletteGroupPages": {
+    "message": "Страницы"
+  },
+  "paletteGroupActions": {
+    "message": "Действия"
+  },
+  "paletteGroupPlayers": {
+    "message": "Игроки"
+  },
+  "paletteMyProfile": {
+    "message": "Мой профиль"
+  },
+  "paletteNothing": {
+    "message": "Ничего не найдено"
+  },
+  "paletteMove": {
+    "message": "для навигации"
+  },
+  "paletteOpen": {
+    "message": "для открытия"
+  },
+  "studyChapterOf": {
+    "message": "Глава $1 из $2"
+  },
+  "studyPreviousChapter": {
+    "message": "Предыдущая глава"
+  },
+  "studyNextChapter": {
+    "message": "Следующая глава"
+  },
+  "studyAddChapter": {
+    "message": "Добавить главу"
+  },
+  "studyPanelInfo": {
+    "message": "Инфо"
+  },
+  "stakesWin": {
+    "message": "Победа"
+  },
+  "stakesDraw": {
+    "message": "Ничья"
+  },
+  "stakesLoss": {
+    "message": "Поражение"
+  },
+  "settingRatingStakes": {
+    "message": "Очки на кону"
+  },
+  "settingRatingStakesBody": {
+    "message": "В рейтинговой партии плашка у ваших часов показывает, сколько очков принесёт или отнимет победа, ничья или поражение. При просмотре партии — для каждого игрока."
+  },
+  "repliesTitle": {
+    "message": "Быстрые ответы"
+  },
+  "repliesBody": {
+    "message": "Сообщения, которые чат партии предлагает в один клик: не более $1 в начале и в конце, одной строкой, а длинные обрезаются."
+  },
+  "repliesReset": {
+    "message": "Вернуть сообщения Lichess"
+  },
+  "repliesStart": {
+    "message": "В начале партии"
+  },
+  "repliesEnd": {
+    "message": "В конце партии"
+  },
+  "repliesMessage": {
+    "message": "Сообщение"
+  },
+  "repliesPlaceholder": {
+    "message": "Ваше сообщение"
+  },
+  "repliesAdd": {
+    "message": "Добавить"
+  },
+  "repliesLichess": {
+    "message": "От Lichess:"
+  },
+  "repliesEmpty": {
+    "message": "Нет: чат здесь ничего не предлагает."
+  },
+  "repliesMoveUp": {
+    "message": "Выше"
+  },
+  "repliesMoveDown": {
+    "message": "Ниже"
+  },
+  "repliesRemove": {
+    "message": "Удалить"
+  },
+  "packsPlaySet": {
+    "message": "Слушать набор"
+  },
+  "packsStopSet": {
+    "message": "Стоп"
+  },
+  "packsSoundCount": {
+    "message": "Звуков: $1"
+  },
+  "packsSoundCountOne": {
+    "message": "1 звук"
+  },
+  "packsSoundNameMoveSelf": {
+    "message": "Ваш ход"
+  },
+  "packsSoundNameMoveOpponent": {
+    "message": "Ход соперника"
+  },
+  "packsSoundNameMoveCheck": {
+    "message": "Шах"
+  },
+  "packsSoundNameMoveSlide": {
+    "message": "Дальний ход"
+  },
+  "packsSoundNameMoveSlideCheck": {
+    "message": "Дальний ход, шах"
+  },
+  "packsSoundNameMoveKnight": {
+    "message": "Ход конём"
+  },
+  "packsSoundNameCapture": {
+    "message": "Взятие"
+  },
+  "packsSoundNameCaptureCheck": {
+    "message": "Взятие, шах"
+  },
+  "packsSoundNameCaptureSlide": {
+    "message": "Дальнее взятие"
+  },
+  "packsSoundNameCaptureSlideCheck": {
+    "message": "Дальнее взятие, шах"
+  },
+  "packsSoundNameCastle": {
+    "message": "Рокировка"
+  },
+  "packsSoundNamePromote": {
+    "message": "Превращение"
+  },
+  "packsSoundNameCapturePromote": {
+    "message": "Превращение со взятием"
+  },
+  "packsSoundNameCheckmate": {
+    "message": "Мат"
+  },
+  "packsSoundNamePremove": {
+    "message": "Предварительный ход"
+  },
+  "packsSoundNameIllegal": {
+    "message": "Недопустимый ход"
+  },
+  "packsSoundNameNotify": {
+    "message": "Уведомление"
+  },
+  "packsSoundNameTenseconds": {
+    "message": "Мало времени"
+  },
+  "packsSoundNameGameStart": {
+    "message": "Начало партии"
+  },
+  "packsSoundNameGameEnd": {
+    "message": "Конец партии"
+  }
+}

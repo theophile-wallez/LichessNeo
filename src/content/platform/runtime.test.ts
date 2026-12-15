@@ -24,5 +24,9 @@ describe('message', () => {
   it('reads the bundled messages on a page in another language', () => {
     document.documentElement.lang = 'fr-FR';
     expect(message('pdashAgainst', '1500')).toBe('face à des problèmes classés 1500');
+    document.documentElement.lang = 'hi-IN';
+    expect(message('messagesLanguage')).toBe('hi');
+    document.documentElement.lang = 'ru-RU';
+    expect(message('messagesLanguage')).toBe('ru');
   });
 });

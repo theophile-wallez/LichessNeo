@@ -126,6 +126,12 @@ html {
 html[lang^='fr'] {
   --ln-ext-t-review: 'Débrief';
 }
+html[lang^='hi'] {
+  --ln-ext-t-review: 'समीक्षा';
+}
+html[lang^='ru'] {
+  --ln-ext-t-review: 'Разбор';
+}
 
 main.round
   .rcontrols

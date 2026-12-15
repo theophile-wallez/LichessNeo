@@ -1,5 +1,5 @@
 import { closestTo, createElement } from '#shared/dom.ts';
-import { isFrench } from '#shared/lang.ts';
+import { supportedLang } from '#shared/lang.ts';
 import { EnginePanel } from '#shared/review-engine/panel.ts';
 import { engineWords } from '#shared/review-engine/words.ts';
 import { isOpen, togglePopup } from '#shared/ui-motion.ts';
@@ -56,7 +56,7 @@ function close(session: Session): void {
 function build(session: Session, analysis: Analysis): Popover {
   const panel = new EnginePanel({
     page: false,
-    words: engineWords(isFrench()),
+    words: engineWords(supportedLang()),
     positions: session.work.nodes.length,
     onChange: pickReviewEngine,
     onReanalyse: () => void reanalyse(session, analysis),

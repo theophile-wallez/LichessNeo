@@ -1,4 +1,5 @@
 import { afterEach, describe, expect, it } from 'vitest';
+import { supportedLang } from '#shared/lang.ts';
 import { syncNewGame } from './new-game.ts';
 import { newGameLabel } from '#shared/time-control.ts';
 // The original's labels, and what it did to each follow-up.
@@ -11,7 +12,12 @@ afterEach(() => {
 
 describe('newGameLabel', () => {
   it.each(legacy.labels)('reads as the original for $clock in $lang', ({ lang, clock, label }) => {
-    expect(newGameLabel(clock, lang.startsWith('fr'))).toBe(label);
+    expect(newGameLabel(clock, supportedLang(lang))).toBe(label);
+  });
+
+  it('writes Hindi and Russian labels', () => {
+    expect(newGameLabel({ initial: 600, increment: 5 }, 'hi')).toBe('नया 10+5');
+    expect(newGameLabel({ initial: 600, increment: 5 }, 'ru')).toBe('Новая 10+5');
   });
 });
 
