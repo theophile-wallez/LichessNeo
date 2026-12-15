@@ -26,6 +26,8 @@ const TV =
 interface Layout {
   /** The grid's tracks, in pixels, left to right. */
   readonly tracks: readonly number[];
+  /** The grid's template areas, normalized to single spaces. */
+  readonly areas: string;
   /** What the window leaves beside the sidebar. */
   readonly room: number;
 }
@@ -43,8 +45,10 @@ function layoutAt(viewport: Viewport, flags = 'round tv-channels', bodyClass = '
   document.body.innerHTML = TV;
   const main = queryOne(document, 'main.round', HTMLElement);
   if (!main) throw new Error('no main');
+  const styleOfMain = getComputedStyle(main);
   return {
-    tracks: cssTracks(getComputedStyle(main).gridTemplateColumns, viewport),
+    tracks: cssTracks(styleOfMain.gridTemplateColumns, viewport),
+    areas: styleOfMain.gridTemplateAreas.replace(/\s+/g, ' ').trim(),
     room: cssPixels(getComputedStyle(document.body).getPropertyValue('--ln-ext-main-w'), viewport),
   };
 }
@@ -87,14 +91,42 @@ describe('TV’s columns', () => {
     expect(channels + board + panel + 2 * GAP).toBeLessThanOrEqual(room - RESERVE);
   });
 
-  // Zen sizes its own board from the window, so there is nothing to hand out there.
-  it('hands nothing out in zen mode', () => {
-    const viewport = { width: 1440, height: 780 };
+  // Zen hides the channels and owns the grid, matching a regular game in Zen (issue #64).
+  it('yields the whole grid to zen mode', () => {
+    const viewport = { width: 1680, height: 1050 };
     const zen = layoutAt(viewport, 'round tv-channels', 'zenable zen');
-    const [channels = 0, , panel = 0] = zen.tracks;
+    const gameZen = layoutAt(viewport, 'round', 'zenable zen');
 
-    expect(channels).toBe(0);
-    expect(panel).toBe(cssPixels('clamp(260px, 20vw, 360px)', viewport));
+    expect(zen.tracks).toEqual(gameZen.tracks);
+    expect(zen.areas).toBe(gameZen.areas);
+    expect(zen.areas).toContain('controls');
+    expect(zen.areas).not.toContain('tv');
+  });
+
+  // Crazyhouse in Zen keeps its pockets strip between the board and the panel, on TV and in
+  // regular games alike.
+  it('yields a crazyhouse channel to zen mode with pockets intact', () => {
+    const viewport = { width: 1680, height: 1050 };
+    const zen = layoutAt(viewport, 'round tv-channels pocket', 'zenable zen');
+    const gameZen = layoutAt(viewport, 'round pocket', 'zenable zen');
+
+    expect(zen.tracks).toEqual(gameZen.tracks);
+    expect(zen.tracks).toHaveLength(3);
+    expect(zen.areas).toBe(gameZen.areas);
+    expect(zen.areas).toContain('pocket');
+    expect(zen.areas).toContain('controls');
+    expect(zen.areas).not.toContain('tv');
+  });
+
+  // Being on a zenable page (like /tv) without zen active must keep the channels column.
+  it('keeps the channels column when zenable without zen', () => {
+    const viewport = { width: 1680, height: 1050 };
+    const plain = layoutAt(viewport, 'round tv-channels', '');
+    const zenable = layoutAt(viewport, 'round tv-channels', 'zenable');
+
+    expect(zenable.tracks).toEqual(plain.tracks);
+    expect(zenable.areas).toBe(plain.areas);
+    expect(zenable.areas).toContain('tv');
   });
 
   // Crazyhouse: the pockets sit between the board and the panel, and the grid carries its

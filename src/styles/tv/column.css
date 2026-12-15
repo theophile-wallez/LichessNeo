@@ -3,7 +3,8 @@
  * drawn by channels.css. Below 1020px they're a row of pills (row.css). */
 
 @media (min-width: 1020px) {
-  html[data-ln-ext-has~='tv-channels'] main.round.tv-single {
+  /* Zen mode hides the side, channels included (game/zen.css), and owns the grid. */
+  html[data-ln-ext-has~='tv-channels'] body:not(.zenable.zen) main.round.tv-single {
     /* The channels' column before it takes its share of the leftover width, and how wide
      * it may grow. */
     --ln-ext-tv-base: 62px;
@@ -48,7 +49,9 @@
 
   /* Crazyhouse: pockets after the board and no column gap, as in game/; the channels'
    * column carries its own gap. */
-  html[data-ln-ext-has~='tv-channels'][data-ln-ext-has~='pocket'] main.round.tv-single {
+  html[data-ln-ext-has~='tv-channels'][data-ln-ext-has~='pocket']
+    body:not(.zenable.zen)
+    main.round.tv-single {
     --ln-ext-pocket-room: calc(var(--ln-ext-pocket-gap) + var(--ln-ext-pocket-sq));
 
     grid-template-columns:
@@ -63,15 +66,6 @@
       'tv user-bot .      moves' !important;
   }
 
-  /* Zen mode hides the side, channels included (game/). Zen sizes its own board, so there
-   * is no leftover width to hand out: the column goes and the panel stays as it is. */
-  body.zenable.zen main.round.tv-single {
-    --ln-ext-tv-w: 0px !important;
-    --ln-ext-tv-track: 0px !important;
-    --ln-ext-lead-w: 0px !important;
-    --ln-ext-panel-w: var(--ln-ext-panel-min) !important;
-  }
-
   main.round.tv-single > .round__side > .subnav {
     grid-area: tv !important;
   }
@@ -83,7 +77,7 @@
 
 /* Wide enough for the names: full rows. */
 @media (min-width: 1260px) {
-  html[data-ln-ext-has~='tv-channels'] main.round.tv-single {
+  html[data-ln-ext-has~='tv-channels'] body:not(.zenable.zen) main.round.tv-single {
     --ln-ext-tv-base: clamp(200px, 14vw, 250px);
     --ln-ext-tv-max: 250px;
   }

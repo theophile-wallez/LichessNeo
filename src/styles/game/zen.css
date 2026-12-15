@@ -95,6 +95,65 @@ body.zenable.zen main.round :is(r7lV, i5d) :is(UkxZ, qZM, aux8, Z7yx) {
       'board .' !important;
   }
 
+  /* Crazyhouse in Zen: pockets keep their strip between the board and the panel. */
+  html[data-ln-ext-has~='pocket'] body.zenable.zen main.round {
+    --ln-ext-board: max(
+      320px,
+      calc(
+        min(
+            calc(
+              (var(--ln-ext-main-h, 100dvh) - 32px - var(--ln-ext-coords-off)) /
+                (var(--ln-ext-board-ratio, 1) + var(--ln-ext-board-rise, 0))
+            ),
+            calc(
+              (
+                  var(--ln-ext-main-w, 100vw) - var(--ln-ext-panel-min) - var(--ln-ext-gap) -
+                    var(--ln-ext-pocket-gap) - 48px - var(--ln-ext-zen-margin)
+                ) /
+                1.09375
+            )
+          ) *
+          var(--ln-ext-board-scale, 1)
+      )
+    );
+    --ln-ext-panel-w: clamp(
+      var(--ln-ext-panel-min),
+      calc(
+        var(--ln-ext-main-w, 100vw) - var(--ln-ext-board) - var(--ln-ext-pocket-gap) -
+          var(--ln-ext-pocket-sq) - var(--ln-ext-gap) - 48px - 2 * var(--ln-ext-zen-margin)
+      ),
+      500px
+    );
+
+    padding-inline: var(--ln-ext-zen-margin)
+      clamp(
+        0px,
+        calc(
+          var(--ln-ext-main-w, 100vw) - var(--ln-ext-board) - var(--ln-ext-pocket-gap) -
+            var(--ln-ext-pocket-sq) - var(--ln-ext-gap) - var(--ln-ext-panel-w) - 48px -
+            var(--ln-ext-zen-margin)
+        ),
+        var(--ln-ext-zen-margin)
+      ) !important;
+
+    grid-template-columns:
+      var(--ln-ext-board)
+      calc(var(--ln-ext-pocket-gap) + var(--ln-ext-pocket-sq) + var(--ln-ext-gap))
+      var(--ln-ext-panel-w) !important;
+    grid-template-areas:
+      'board pocket user-top'
+      'board pocket moves'
+      'board pocket controls'
+      'board pocket user-bot'
+      'board .      .' !important;
+  }
+
+  /* Pockets span the board's rows, so they sit level with its squares rather than its
+   * 3D headroom above or coordinates below. */
+  html[data-ln-ext-has~='pocket'] body.zenable.zen main.round .pocket-top {
+    margin-top: calc(var(--ln-ext-board-headroom) + var(--ln-ext-inset-t, 0px)) !important;
+  }
+
   /* With no clock, the controls end level with the board's squares. */
   html[data-ln-ext-has~='round-clockless'] body.zenable.zen main.round {
     --ln-ext-zen-clock: 0px;
