@@ -4,10 +4,12 @@ import { html } from '#shared/html.ts';
 import { pageLocale } from '#shared/lang.ts';
 import type { Analysis } from '#page/lichess/analysis.ts';
 import { translate } from '#page/lichess/globals.ts';
+import type { TreeNode } from '#page/lichess/tree.ts';
 import { advantageMarkup, advantageTip, advantageY } from './advantage.ts';
 import { moveTimesMarkup, moveTimeTip, SIDE_COLORS, type TimeFormats } from './move-times.ts';
 import type { PhaseNames } from './parts.ts';
 import type { PlyChartSpec } from './plot.ts';
+import type { PlyRange } from './scale.ts';
 import { advantagePoints, moveName, moveTimes, phasesOf } from './series.ts';
 
 // The two charts, from the analysis controller's data. Their words are
@@ -20,11 +22,16 @@ const phaseNames = (): PhaseNames => ({
   endgame: translate('endgame', 'Endgame'),
 });
 
+// Use the whole game even when the first or last position has no score or clock.
+const gameRange = (gameLine: readonly TreeNode[]): PlyRange => ({
+  firstPly: gameLine[0]?.ply ?? 0,
+  lastPly: gameLine.at(-1)?.ply ?? 0,
+});
+
 /** The move that led to each position, as Lichess numbers it. */
-function moveNames(analysis: Analysis): Map<number, string> {
+function moveNames(gameLine: readonly TreeNode[]): Map<number, string> {
   const names = new Map<number, string>();
-  for (const node of analysis.gameLine)
-    if (node.san) names.set(node.ply, moveName(node.ply, node.san));
+  for (const node of gameLine) if (node.san) names.set(node.ply, moveName(node.ply, node.san));
   return names;
 }
 
@@ -34,18 +41,14 @@ export function advantageSpec(analysis: Analysis): PlyChartSpec | null {
   const points = advantagePoints(gameLine);
   const course = analysis.course;
   if (points.length === 0 || !course) return null;
-  const chart = {
-    points,
-    lastPly: gameLine.at(-1)?.ply ?? 0,
-    phases: phasesOf(course),
-    names: phaseNames(),
-  };
+  const range = gameRange(gameLine);
+  const chart = { ...range, points, phases: phasesOf(course), names: phaseNames() };
   const byPly = new Map(points.map(point => [point.ply, point]));
-  const names = moveNames(analysis);
+  const names = moveNames(gameLine);
   const label = translate('advantage', 'Advantage');
   return {
     plies: points.map(point => point.ply),
-    lastPly: chart.lastPly,
+    ...range,
     legend: null,
     draw: size => advantageMarkup(chart, size),
     tip: ply => {
@@ -74,14 +77,12 @@ function timeFormats(): TimeFormats {
 /** The move times' chart; none for a game without them (an imported one). */
 export function moveTimesSpec(analysis: Analysis): PlyChartSpec | null {
   const course = analysis.course;
-  const times = course ? moveTimes(analysis.gameLine, course) : [];
-  if (!course || times.length === 0) return null;
-  const chart = {
-    times,
-    lastPly: analysis.gameLine.at(-1)?.ply ?? 0,
-    phases: phasesOf(course),
-    names: phaseNames(),
-  };
+  if (!course) return null;
+  const { gameLine } = analysis;
+  const times = moveTimes(gameLine, course);
+  if (times.length === 0) return null;
+  const range = gameRange(gameLine);
+  const chart = { ...range, times, phases: phasesOf(course), names: phaseNames() };
   const byPly = new Map(times.map(time => [time.ply, time]));
   const formats = timeFormats();
   const chips = SIDES.map(
@@ -90,7 +91,7 @@ export function moveTimesSpec(analysis: Analysis): PlyChartSpec | null {
   );
   return {
     plies: times.map(time => time.ply),
-    lastPly: chart.lastPly,
+    ...range,
     legend: html`${chips}`,
     draw: size => moveTimesMarkup(chart, size),
     tip: ply => {

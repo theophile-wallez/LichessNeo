@@ -1,3 +1,4 @@
+import { DEFAULT_DEPTH } from '#shared/review-engine/options.ts';
 import { CloudEvalSchema, fromCloud } from '#page/review/engine/cloud.ts';
 import { toRecord } from '#page/review/engine/record.ts';
 import { type RecordsRun, takeDeep } from './records.ts';
@@ -25,13 +26,20 @@ async function lookUp(run: RecordsRun, index: number): Promise<Answer> {
   // A refusal (too many requests) ends it.
   if (!response.ok) return 'stop';
   const cloud = CloudEvalSchema.safeParse(await response.json());
-  if (!cloud.success) return 'stop';
+  if (!cloud.success || run.superseded?.()) return 'stop';
   const result = fromCloud(fen, cloud.data);
   if (!result) return 'miss';
-  if (!run.work.deep[index]) run.work.cloud.add(index);
-  takeDeep(run, index, toRecord(fen, result));
+  // Older answers without a depth still do for the standard review, never a deeper one.
+  const depth = result.depth ?? DEFAULT_DEPTH;
+  const record = toRecord(fen, result);
+  const deep = depth >= run.options.depth;
+  if (!deep) run.work.rough[index] ??= record;
+  else {
+    if (!run.work.deep[index]) run.work.cloud.add(index);
+    takeDeep(run, index, record, depth);
+  }
   run.onChange?.();
-  return 'found';
+  return deep ? 'found' : 'miss';
 }
 
 export async function lookUpCloud(run: RecordsRun): Promise<void> {
@@ -46,6 +54,7 @@ export async function lookUpCloud(run: RecordsRun): Promise<void> {
     } catch {
       answer = 'stop';
     }
+    if (run.superseded?.()) return;
     if (answer === 'stop') break;
     misses = answer === 'miss' ? misses + 1 : 0;
   }

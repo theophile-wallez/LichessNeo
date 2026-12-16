@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { queryOne } from '#shared/dom.ts';
 
 const SECTION =
@@ -9,6 +9,7 @@ const SECTION =
   '</div></div>';
 
 afterEach(() => {
+  vi.restoreAllMocks();
   document.head.innerHTML = '';
   document.body.innerHTML = '';
 });
@@ -20,6 +21,24 @@ function visibility(selector: string): string {
 }
 
 describe('the extension’s settings', () => {
+  it('keep a saved board’s delete button visible and tappable without hover on touch screens', () => {
+    // happy-dom uses maxTouchPoints for both hover and pointer queries.
+    vi.spyOn(navigator, 'maxTouchPoints', 'get').mockReturnValue(1);
+    const style = document.createElement('style');
+    style.textContent = readFileSync(join(import.meta.dirname, 'settings-board-tiles.css'), 'utf8');
+    document.head.append(style);
+    document.body.innerHTML =
+      '<div class="ln-ext-src-saved"><button class="ln-ext-src-item"></button>' +
+      '<button class="ln-ext-src-delete"></button></div>';
+    const button = queryOne(document, '.ln-ext-src-delete', HTMLButtonElement);
+    if (!button) throw new Error('no delete button');
+    const buttonStyle = getComputedStyle(button);
+    expect(buttonStyle.display).toBe('grid');
+    expect(buttonStyle.visibility).not.toBe('hidden');
+    expect(buttonStyle.opacity).not.toBe('0');
+    expect(buttonStyle.pointerEvents).not.toBe('none');
+  });
+
   it('hide every control, not just the switches, until the stored settings are read', () => {
     const style = document.createElement('style');
     style.textContent = readFileSync(join(import.meta.dirname, 'extension-settings.css'), 'utf8');

@@ -60,7 +60,7 @@ export async function analyseGame(session: Session, analysis: Analysis): Promise
   seedBooks(session);
   if (superseded()) return;
   const options = reviewEngine();
-  work.aim = { depth: options.depth, engine: options.engine };
+  work.aim = { depth: options.depth, engine: options.engine, cap: options.cap };
   const engine = await analyseRecords({
     gameId: analysis.gameId,
     chess960: analysis.chess960,

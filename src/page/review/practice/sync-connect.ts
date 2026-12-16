@@ -10,7 +10,7 @@ import {
   revokeToken,
   type StudyMeta,
 } from './study-api.ts';
-import { keepSyncState, syncNow } from './sync.ts';
+import { keepSyncState, syncNow, syncState } from './sync.ts';
 
 // Turning the studies' copy on: the user's two studies are found by their
 // names, so another browser finds those the first made. Missing ones are made
@@ -69,6 +69,8 @@ async function begin(white: string, black: string): Promise<void> {
  * there, else through Lichess's consent page, which leaves the page.
  */
 export async function connect(user: string): Promise<void> {
+  // Retry must keep the same studies and the lines still to remove from them.
+  if (syncState()) return syncNow();
   const found = foundStudies(await listStudies(user));
   if (found.white && found.black) {
     await begin(found.white, found.black);

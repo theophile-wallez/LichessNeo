@@ -5,7 +5,7 @@ import {
   keptReviewEngine,
   type ReviewEngine,
 } from '#shared/review-engine/options.ts';
-import { onSettings, saveSetting } from '#content/settings/settings.ts';
+import { currentSettings, onSettings, saveSetting } from '#content/settings/settings.ts';
 
 // The Debrief's engine settings, between the extension's settings and the page
 // world: kept where the page reads them as it starts, told to it as they
@@ -41,7 +41,10 @@ export function saveReviewEngine(options: ReviewEngine, page = true): void {
   const pick = ++picks;
   timer = window.setTimeout(() => {
     void saveSetting('reviewEngine', options).finally(() => {
-      if (pick === picks) saving = false;
+      if (pick !== picks) return;
+      saving = false;
+      // A rejected write rolled the settings back while their echoes were muted.
+      tell(currentSettings().reviewEngine);
     });
   }, SAVE_DELAY_MS);
 }

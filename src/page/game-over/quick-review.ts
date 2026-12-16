@@ -49,14 +49,13 @@ export interface SummaryInput {
   readonly chess960: boolean;
 }
 
-type PlacedMove = Pick<MoveVerdict, 'ply' | 'color' | 'moveClass'>;
-
 function firstPlies(
-  moves: readonly (PlacedMove | undefined)[],
+  moves: readonly (MoveVerdict | undefined)[],
   color: Color,
 ): Partial<Record<MoveClass, number>> {
   const plies: Partial<Record<MoveClass, number>> = {};
-  for (const move of moves) if (move?.color === color) plies[move.moveClass] ??= move.ply;
+  // The review's first move is always 1. Lichess's URL uses the position's absolute ply.
+  for (const move of moves) if (move?.color === color) plies[move.moveClass] ??= move.position.ply;
   return plies;
 }
 

@@ -16,12 +16,13 @@ import { CardPicksSchema } from '#content/pages/speed-cards/picks.ts';
 import { ChatRepliesSchema, DEFAULT_REPLIES } from '#content/game/chat-replies.ts';
 import { DEFAULT_REVIEW_ENGINE, ReviewEngineSchema } from '#shared/review-engine/options.ts';
 import { FavoritesSchema, type FavoriteKey } from '#content/favorites/keys.ts';
+import { syncValue, unpackSettings } from './synced.ts';
 
 // The extension's settings (the account page's Lichess Neo section),
 // kept in chrome.storage.sync so they follow the user to their other
 // browsers. Read once, then kept up to date as they change in any tab.
 
-/** chrome.storage.sync keeps 8 KB per item: room for these and the rest. */
+/** The editor's limit. The byte limit also depends on the other settings (synced.ts). */
 export const MAX_CUSTOM_THEMES = 24;
 
 /**
@@ -108,10 +109,12 @@ const DEFAULTS: Settings = SettingsSchema.parse({});
 
 /** The stored settings; the defaults for any that's missing or unreadable. */
 export function parseSettings(value: unknown): Settings {
-  return SettingsSchema.safeParse(value).data ?? DEFAULTS;
+  return SettingsSchema.safeParse(unpackSettings(value)).data ?? DEFAULTS;
 }
 
 let current: Settings = DEFAULTS;
+let saved: Settings = DEFAULTS;
+let saveFailed: () => void = () => {};
 let loaded = false;
 let read = false;
 // Whether the stored settings were read: a write is made of them, never of the defaults.
@@ -129,7 +132,8 @@ function update(next: Settings): void {
 // copy of them (the nav's, the coach's) keeps the one it has.
 async function readSettings(): Promise<boolean> {
   try {
-    update(parseSettings(await readSynced(StorageKey.settings)));
+    saved = parseSettings(await readSynced(StorageKey.settings));
+    update(saved);
     readOk = true;
     return true;
   } catch (error) {
@@ -146,7 +150,17 @@ function load(): void {
   if (loaded || !isConnected()) return;
   loaded = true;
   reading = readSettings();
-  onSyncedChange(StorageKey.settings, value => update(parseSettings(value)));
+  onSyncedChange(StorageKey.settings, value => {
+    try {
+      saved = parseSettings(value);
+    } catch (error) {
+      console.warn('[LichessNeo] settings unread', error);
+      readOk = false;
+      reading = Promise.resolve(false);
+      return;
+    }
+    update(saved);
+  });
 }
 
 /** The settings as last read: the defaults until the storage answers. */
@@ -170,6 +184,11 @@ export function onSettings(listener: (settings: Settings) => void): void {
   listeners.add(listener);
 }
 
+/** Lets the page's toaster report a failed change, including from the favorites menu. */
+export function onSettingsError(listener: () => void): void {
+  saveFailed = listener;
+}
+
 /** Calls `listener` once the storage has answered, or failed to. */
 export function onSettingsRead(listener: () => void): void {
   load();
@@ -189,10 +208,22 @@ async function readBeforeWrite(): Promise<boolean> {
 /** Saves the settings `change` makes of the current ones, once those are read. */
 export async function updateSettings(change: (settings: Settings) => Settings): Promise<void> {
   // Once read, at once: the controls show the change in the same frame.
-  if (!readOk && !(await readBeforeWrite())) return;
-  const next = SettingsSchema.parse(change(current));
+  if (!readOk && !(await readBeforeWrite())) return saveFailed();
+  const changed = change(current);
+  if (changed === current) return;
+  const next = SettingsSchema.parse(changed);
   update(next);
-  await writeSynced(StorageKey.settings, next);
+  try {
+    await writeSynced(StorageKey.settings, syncValue(next));
+    saved = next;
+  } catch (error) {
+    console.warn('[LichessNeo] settings not saved', error);
+    // A later change may already be on its way, including this one.
+    if (current === next) {
+      update(saved);
+      saveFailed();
+    }
+  }
 }
 
 export const saveSetting = <K extends keyof Settings>(key: K, value: Settings[K]): Promise<void> =>

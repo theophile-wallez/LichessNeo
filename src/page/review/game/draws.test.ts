@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { toRecord } from '#page/review/engine/record.ts';
 import type { PositionRecord } from '#page/review/evaluation/score.ts';
 import type { GamePosition } from '#page/review/judge/types.ts';
 import { buildReview } from './build.ts';
@@ -42,6 +43,29 @@ describe('a draw by rule', () => {
   it('is fifty moves each without a capture or a pawn move', () => {
     expect(drawnByRule([{ ply: 0, fen: '7k/8/8/8/8/8/8/Q6K w - - 99 80' }])).toBe(false);
     expect(drawnByRule([{ ply: 0, fen: '7k/8/8/8/8/8/8/Q6K w - - 100 80' }])).toBe(true);
+  });
+
+  it('never turns Qg7# on the hundredth halfmove into a draw', () => {
+    const start = { ply: 158, fen: '7k/8/5KQ1/8/8/8/8/8 w - - 99 80' };
+    const end = { ply: 159, fen: '7k/6Q1/5K2/8/8/8/8/8 b - - 100 80', uci: 'g6g7' };
+    const nodes = [start, { ...end, san: 'Qg7#' }];
+    const before = toRecord(start.fen, { lines: [{ mate: 1, pv: [end.uci] }] });
+    const after = toRecord(end.fen, { lines: [{ mate: 0, pv: [] }] });
+    expect(drawnByRule(nodes)).toBe(false);
+    const review = buildReview({
+      nodes,
+      deep: [before, after],
+      rough: [],
+      moves: [],
+      bookPly: 0,
+      chess960: false,
+      previous: null,
+      rate: () => ({ white: null, black: null }),
+    });
+    expect(review.moves[0]).toMatchObject({ san: 'Qg7#', loss: 0 });
+    expect(review.positions[1]).toMatchObject({ mate: 0, whiteWinChance: 100 });
+    // Without the SAN, the engine’s mate score alone still settles the game.
+    expect(settleDraw([start, end], [before, after])[1]).toEqual(after);
   });
 
   it('ends the game level, as the engine doesn’t see', () => {

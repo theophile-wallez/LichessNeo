@@ -35,9 +35,24 @@ describe('UCI output', () => {
       const collector = new SearchCollector();
       const results = lines.map(line => collector.read(line));
       expect(results.slice(0, -1).every(partial => partial === null)).toBe(true);
-      // The original kept the final best move too, which nothing read.
-      expect(results.at(-1)).toEqual({ lines: result.lines });
+      // The original kept the final best move but not the achieved depth.
+      expect(results.at(-1)?.lines).toEqual(result.lines);
     }
+  });
+
+  it('reports the depth both lines reached when time runs out between them', () => {
+    const collector = new SearchCollector();
+    collector.read('info depth 14 multipv 1 score cp 24 pv e2e4');
+    collector.read('info depth 14 multipv 2 score cp 19 pv d2d4');
+    collector.read('info depth 15 multipv 1 score cp 26 pv e2e4 e7e5');
+    collector.read('info depth 15 multipv 2 score cp 20 upperbound pv d2d4');
+    expect(collector.read('bestmove e2e4 ponder e7e5')).toEqual({
+      depth: 14,
+      lines: [
+        { cp: 26, pv: ['e2e4', 'e7e5'] },
+        { cp: 19, pv: ['d2d4'] },
+      ],
+    });
   });
 
   it('ignores what isn’t a scored line', () => {
@@ -154,7 +169,7 @@ describe('Stockfish', () => {
         searchMoves: ['g1f3', 'e1h1'],
       }),
     ]);
-    expect(first?.lines).toEqual([{ cp: 42, pv: ['e2e4', 'for', 'one'] }]);
+    expect(first).toEqual({ depth: 9, lines: [{ cp: 42, pv: ['e2e4', 'for', 'one'] }] });
     expect(second?.lines[0]?.pv.at(-1)).toBe('two');
     // Each search starts on an empty table: what the last one left would change its verdict.
     expect(sent.slice(-9)).toEqual([

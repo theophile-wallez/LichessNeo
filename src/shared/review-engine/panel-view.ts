@@ -67,14 +67,14 @@ const aimOf = (status: PanelStatus | null): Analysed | null =>
 /** The re-analysis the settings call for, or why there's none, against what the game has. */
 function verdict(options: ReviewEngine, status: PanelStatus | null): Record<string, boolean> {
   const aim = aimOf(status);
+  if (!aim) return { raise: false, shift: false, lower: false, running: false, same: false };
   const running = Boolean(status?.running);
-  const raise = !running && aim !== null && !covers(aim, options);
-  const other = aim ? aim.depth !== options.depth || aim.engine !== options.engine : false;
-  // A run going on stays in sight, other settings picked meanwhile under it: it may go on,
-  // or switch to them.
-  const shift = running && other;
-  const lower = !running && !raise && other;
-  return { raise, shift, lower, running, same: Boolean(aim) && !running && !raise && !other };
+  const raise = !running && !covers(aim, options);
+  const other = aim.engine !== options.engine;
+  // A time limit affects a run in progress, but not a depth already reached.
+  const shift = running && (other || aim.depth !== options.depth || (aim.cap ?? 0) !== options.cap);
+  const lower = !running && !raise && (other || aim.depth > options.depth);
+  return { raise, shift, lower, running, same: !running && !raise && !lower };
 }
 
 const levelName = (words: EngineWords, depth: number): string => {
@@ -93,7 +93,8 @@ export function runTexts({
   const { done, total, analysed } = running;
   // Records as fine as the settings picked are kept: a switch searches the rest only.
   const rest = Math.max(total - done, 0);
-  const left = durationRange(gameSeconds({ ...options, ...analysed }, rest), words.locale);
+  const current = { ...options, ...analysed, cap: analysed.cap ?? 0 };
+  const left = durationRange(gameSeconds(current, rest), words.locale);
   return {
     running: words.running(analysed.depth),
     percent: String(Math.floor((done / Math.max(total, 1)) * 100)),
@@ -107,12 +108,16 @@ function statusTexts(input: PanelInput): Record<string, string> {
   const analysed = status?.analysed;
   const aim = aimOf(status);
   const named = options.depth === aim?.depth && options.engine !== aim.engine;
+  let shift = words.shiftTo(options.depth);
+  if (named) shift = words.reanalyseWith(words.kinds[options.engine]);
+  else if (options.depth === aim?.depth && (aim.cap ?? 0) !== options.cap)
+    shift = `${words.cap}: ${options.cap ? `${options.cap} s` : words.capNone}`;
   return {
     analysed: analysed ? words.analysedAs(analysed.depth, words.kinds[analysed.engine]) : '',
     reanalyse: named
       ? words.reanalyseWith(words.kinds[options.engine])
       : words.reanalyse(options.depth),
-    shift: named ? words.reanalyseWith(words.kinds[options.engine]) : words.shiftTo(options.depth),
+    shift,
     ...runTexts(input),
   };
 }

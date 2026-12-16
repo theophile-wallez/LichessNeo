@@ -2,7 +2,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { z } from 'zod/mini';
 import { trackListeners } from '#shared/testing/listeners.ts';
 import { flush } from '#shared/testing/timers.ts';
-import { fakePack } from '#shared/testing/packs.ts';
+import { fakePack, IMAGE } from '#shared/testing/packs.ts';
 import { startPacks } from './index.ts';
 import type { Library } from './library.ts';
 import { FAMILY_ROWS, OPTION_ROWS } from './options.ts';
@@ -107,6 +107,31 @@ describe('packs', () => {
     root.style.removeProperty('--ln-ext-board-custom-dark');
   });
 
+  it.each(['picked', 'all'])(
+    'shows a board replaced under the same id in another tab (%s packs loaded)',
+    async loaded => {
+      localStorage.setItem('ln-ext-board', WOOD.id);
+      vi.mocked(readPack).mockResolvedValueOnce(WOOD);
+      const library = startPacks();
+      await library.ready;
+      const replacement = {
+        ...WOOD,
+        board: { image: `data:image/svg+xml;base64,${btoa('<svg/>')}` },
+      };
+      if (loaded === 'all') {
+        vi.mocked(readPacks).mockResolvedValueOnce([WOOD]);
+        await library.loadAll();
+        vi.mocked(readPacks).mockResolvedValueOnce([replacement]);
+      } else vi.mocked(readPack).mockResolvedValueOnce(replacement);
+      const sheet = document.getElementById('ln-ext-packs');
+      expect(sheet?.textContent).toContain(IMAGE);
+      window.dispatchEvent(new StorageEvent('storage', { key: 'ln-ext-packs-changed' }));
+      await flush();
+      expect(sheet?.textContent).toContain(replacement.board.image);
+      expect(sheet?.textContent).not.toContain(IMAGE);
+    },
+  );
+
   it('hides nothing and shows our board at once while no pack is picked', () => {
     vi.mocked(readPack).mockResolvedValue(WOOD);
     startPacks();
@@ -169,6 +194,7 @@ describe('packs', () => {
     );
     const [sent] = posted();
     expect(Object.keys(SentSoundsSchema.parse(sent).sounds)).toEqual(['capture', 'notify']);
+    expect(localStorage.getItem('ln-ext-packs-changed')).not.toBeNull();
   });
 
   it('reads only the picked packs as the page starts, each once', async () => {

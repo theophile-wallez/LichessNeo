@@ -39,14 +39,24 @@ export type ReviewEngine = z.infer<typeof ReviewEngineSchema>;
 
 export const DEFAULT_REVIEW_ENGINE: ReviewEngine = ReviewEngineSchema.parse({});
 
-/** What a game's records were found with. */
-export const AnalysedSchema = z.object({ depth: z.int(), engine: EngineKindSchema });
+/** The depth reached. When a search fell short, keep the limit it tried separately. */
+export const AnalysedSchema = z.object({
+  depth: z.int().check(z.minimum(0)),
+  engine: EngineKindSchema,
+  target: z.optional(z.int().check(z.minimum(MIN_DEPTH), z.maximum(MAX_DEPTH))),
+  cap: z.optional(z.int().check(z.minimum(0))),
+});
 export type Analysed = z.infer<typeof AnalysedSchema>;
 
-/** Records found with `analysed` do for `wanted`: as deep, and the same engine or the full one. */
-export const covers = (analysed: Analysed, wanted: Analysed): boolean =>
-  analysed.depth >= wanted.depth &&
-  (analysed.engine === wanted.engine || analysed.engine === 'full');
+/** A repeat at the same limits won't help, even when the engine hit its own safety timeout. */
+export function covers(analysed: Analysed, wanted: Analysed): boolean {
+  if (analysed.engine !== wanted.engine && analysed.engine !== 'full') return false;
+  if (analysed.depth >= wanted.depth) return true;
+  if (analysed.target === undefined || analysed.target < wanted.depth) return false;
+  return (
+    !analysed.cap || (wanted.cap !== undefined && wanted.cap > 0 && wanted.cap <= analysed.cap)
+  );
+}
 
 /** The levels offered, by their depth; any other depth is the user's own. */
 export const TIERS = [

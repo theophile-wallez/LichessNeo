@@ -4,7 +4,7 @@ import type { Point } from '#shared/geometry.ts';
 import { html, type SafeHtml } from '#shared/html.ts';
 import { formatEval } from '#page/review/evaluation/format.ts';
 import { overlayMarkup, PLOT_TOP, phasesMarkup, type PhaseNames } from './parts.ts';
-import { type PlotSize, plyScale } from './scale.ts';
+import { type PlotSize, type PlyRange, plyScale } from './scale.ts';
 import type { AdvantagePoint, Phases } from './series.ts';
 
 // The server analysis' chart, as the review's graph reads: White's winning
@@ -12,9 +12,8 @@ import type { AdvantagePoint, Phases } from './series.ts';
 
 const WHITE = 'var(--ln-ext-side-white)';
 
-export interface AdvantageChart {
+export interface AdvantageChart extends PlyRange {
   readonly points: readonly AdvantagePoint[];
-  readonly lastPly: number;
   readonly phases: Phases;
   readonly names: PhaseNames;
 }
@@ -26,8 +25,8 @@ export const advantageY =
     PLOT_TOP + (1 - whiteWin / 100) * (height - PLOT_TOP);
 
 export function advantageMarkup(chart: AdvantageChart, size: PlotSize): SafeHtml {
-  const { points, lastPly, phases, names } = chart;
-  const scale = plyScale(lastPly, size.width);
+  const { points, phases, names } = chart;
+  const scale = plyScale(chart.lastPly, size.width, chart.firstPly);
   const y = advantageY(size);
   const curve = points.map((point): Point => [scale.x(point.ply), y(point.whiteWin)]);
   const line = monotoneCurve(curve);

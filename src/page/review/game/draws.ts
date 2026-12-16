@@ -15,7 +15,8 @@ export const placement = (fen: string): string => fen.split(' ').slice(0, 4).joi
 /** Whether the game's last position is a draw by threefold repetition or the fifty-move rule. */
 export function drawnByRule(nodes: readonly GamePosition[]): boolean {
   const last = nodes.at(-1);
-  if (!last) return false;
+  // Mate ends the game even on the hundredth halfmove.
+  if (!last || last.san?.endsWith('#')) return false;
   if (Number(last.fen.split(' ')[4]) >= FIFTY_MOVES) return true;
   const position = placement(last.fen);
   return nodes.filter(node => placement(node.fen) === position).length >= REPETITIONS;
@@ -35,6 +36,7 @@ export function settleDraw(
   records: readonly (PositionRecord | undefined)[],
 ): readonly (PositionRecord | undefined)[] {
   const last = nodes.length - 1;
-  if (records[last] === undefined || !drawnByRule(nodes)) return records;
+  const final = records[last];
+  if (!final || ('mate' in final && final.mate === 0) || !drawnByRule(nodes)) return records;
   return records.map((record, i) => (i === last ? DRAWN : record));
 }

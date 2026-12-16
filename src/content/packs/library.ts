@@ -41,6 +41,10 @@ export function storedPick(kind: PartKind): string {
 
 const pick = (kind: PartKind, id: string): void => writeStored(PICK_KEYS[kind], id);
 
+/** The files changed, even if another tab already has the same ids selected. */
+export const notifyPackChange = (): void =>
+  writeStored(StorageKey.packsChanged, crypto.randomUUID());
+
 /** What a part shows: a pack, one of the extension's themes (its id), or Lichess's (null). */
 export type Look = Pack | string | null;
 
@@ -68,8 +72,8 @@ export interface Library {
   /** Removes every pack a pack.json gave, by the id of its folder. */
   readonly remove: (source: string) => Promise<void>;
   readonly onChange: (listener: () => void) => void;
-  /** Shows the picks again, once any pack they name is read: another tab changed them. */
-  readonly refresh: () => Promise<void>;
+  /** Another tab changed the picks or replaced the files themselves. */
+  readonly refresh: (filesChanged?: boolean) => Promise<void>;
 }
 
 export interface LibraryOptions {
@@ -151,59 +155,69 @@ async function replaceSource(
   await Promise.all(dated.map(pack => save(pack)));
   await Promise.all(dropped.map(id => erase(id)));
   pickImported(dated, dropped);
+  notifyPackChange();
   return [...list.filter(entry => sourceIdOf(entry.id) !== source), ...dated];
 }
 
-async function readOrNone(read: () => Promise<readonly Pack[]>): Promise<readonly Pack[]> {
-  try {
-    return await read();
-  } catch (error) {
-    console.error(UNREADABLE, error);
-    return [];
-  }
+type ReadScope = 'picked' | 'all' | 'reload';
+
+async function readList(
+  scope: ReadScope,
+  options: LibraryOptions,
+  known: readonly Pack[],
+): Promise<Pack[]> {
+  if (scope === 'picked') return [...(await options.readPicked())];
+  const all = await options.readAll();
+  // Opening the list shouldn't resend the initial picks' sounds. A reimport should.
+  if (scope === 'reload') return [...all];
+  return all.map(pack => known.find(entry => entry.id === pack.id) ?? pack);
 }
 
 /** Shows the parts at once, those whose pack is unread again once it's read. */
 export function createLibrary(options: LibraryOptions): Library {
-  const { readAll, show } = options;
   let list: Pack[] = [];
   let loading: Promise<void> | null = null;
   let failed = false;
   const listeners = new Set<() => void>();
   let preview: Preview | null = null;
   const update = (): void => {
-    show(shownFrom(list, preview));
+    options.show(shownFrom(list, preview));
     for (const listener of listeners) listener();
   };
-  // The packs already shown keep their objects: a new one would send its sounds again.
-  const load = async (): Promise<void> => {
+  let latest = 0;
+  const load = async (scope: ReadScope): Promise<void> => {
+    const read = ++latest;
     try {
-      const all = await readAll();
-      list = all.map(pack => list.find(entry => entry.id === pack.id) ?? pack);
+      const packs = await readList(scope, options, list);
+      if (read !== latest) return;
+      list = packs;
       failed = false;
     } catch (error) {
+      if (read !== latest) return;
       console.error(UNREADABLE, error);
       loading = null;
       failed = true;
     }
     update();
   };
-  const loadPicked = async (): Promise<void> => {
-    const read = await readOrNone(options.readPicked);
-    list = [...list, ...read.filter(pack => !list.some(entry => entry.id === pack.id))];
-    update();
+  const loadAll = (): Promise<void> => (loading ??= load('all'));
+  const refresh = (filesChanged = true): Promise<void> => {
+    if (!loading) return load('picked');
+    if (!filesChanged) return loading.then(update);
+    loading = loading.then(() => load('reload'));
+    return loading;
   };
   const replace = async (packs: readonly Pack[], source: string): Promise<void> => {
-    // All of them, to find those of the pack.json that it no longer gives.
-    await (loading ??= load());
+    await loadAll();
+    if (failed) throw new Error(UNREADABLE);
     list = await replaceSource(list, { packs, source }, options);
     update();
   };
   update();
   return {
     packs: () => list,
-    ready: loadPicked(),
-    loadAll: () => (loading ??= load()),
+    ready: load('picked'),
+    loadAll,
     unreadable: () => failed,
     current: kind => idOf(lookOf(kind, list)),
     choose: (kind, id) => {
@@ -212,11 +226,11 @@ export function createLibrary(options: LibraryOptions): Library {
     },
     preview: (kind, id) => {
       preview = id === null ? null : { kind, id };
-      show(shownFrom(list, preview));
+      options.show(shownFrom(list, preview));
     },
     add: replace,
     remove: source => replace([], source),
     onChange: listener => listeners.add(listener),
-    refresh: loadPicked,
+    refresh,
   };
 }

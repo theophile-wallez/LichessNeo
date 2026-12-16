@@ -76,9 +76,11 @@ function showThemes(card: HTMLElement, settings: Settings): void {
     setPressed(orb, colorThemes[scheme] === theme.id);
   }
   const full = !canAddTheme(settings);
+  const form = queryOne(card, '.ln-ext-theme-code', HTMLFormElement);
+  if (form && full) form.hidden = true;
   for (const button of queryAll(
     card,
-    '[data-ln-ext-themes-action], .ln-ext-theme__action',
+    '[data-ln-ext-themes-action], .ln-ext-theme__action, .ln-ext-theme-code button',
     HTMLButtonElement,
   ))
     button.disabled = full && button.dataset.lnExtThemeAction !== 'edit';

@@ -13,6 +13,7 @@ beforeEach(() => {
       sync: {
         get: (key: string) =>
           new Promise(resolve => (answer = settings => resolve({ [key]: settings }))),
+        set: () => Promise.resolve(),
       },
       onChanged: { addListener: () => {} },
     },
@@ -54,11 +55,11 @@ describe('onCoachMotion', () => {
     await flush();
     expect(told).not.toHaveBeenCalled();
     const { saveSetting } = await import('#content/settings/settings.ts');
-    await saveSetting('coachMotion', false).catch(() => undefined);
+    await saveSetting('coachMotion', false);
     expect(told).toHaveBeenCalledExactlyOnceWith(false);
-    await saveSetting('uiSounds', false).catch(() => undefined);
+    await saveSetting('uiSounds', false);
     stop();
-    await saveSetting('coachMotion', true).catch(() => undefined);
+    await saveSetting('coachMotion', true);
     expect(told).toHaveBeenCalledOnce();
   });
 });

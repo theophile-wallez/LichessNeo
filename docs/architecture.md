@@ -218,9 +218,12 @@ so the logic can be unit-tested without a page.
   GitHub and a review on the store the extension came from, the other store a
   quieter link). A control waits for the stored settings, and a change is
   saved over them, never over the defaults. The links of pages since merged
-  open where their cards went. Kept in `chrome.storage.sync`, but the
-  coach's (the home's own too), the avatar's and the name's picks in
-  localStorage, where the page world reads them.
+  open where their cards went. The settings share one `chrome.storage.sync`
+  item, compressed only past its 8 KiB limit (`synced.ts`). A failed save
+  restores the last saved picks and shows a toast. The coach's (the home's
+  own too), the avatar's and the name's picks live in localStorage, where
+  the page world reads them. A restore checks the pack images before writing
+  and rolls back completed writes if another store fails (`backup.ts`).
 - `favorites`: the settings pinned with the star on their settings card, in
   the user menu over its sub-menus (five rows and a half, then they scroll),
   each in a view of its own (`views.ts`): a switch, or a menu of its choices.

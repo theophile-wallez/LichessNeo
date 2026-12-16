@@ -27,14 +27,13 @@ async function undrawable({ pieces, board }: Pack): Promise<string | null> {
 }
 
 /** What of the packs the browser can't draw, naming its pack when there are several, or null. */
-async function firstUndrawable(packs: readonly Pack[]): Promise<string | null> {
-  const broken = await Promise.all(
-    packs.map(async pack => {
-      const what = await undrawable(pack);
-      return what !== null && packs.length > 1 ? `${what} of “${pack.name}”` : what;
-    }),
-  );
-  return broken.find(what => what !== null) ?? null;
+export async function firstUndrawable(packs: readonly Pack[]): Promise<string | null> {
+  // A backup can hold many sets. Decode only one set's images at a time.
+  for (const pack of packs) {
+    const what = await undrawable(pack);
+    if (what !== null) return packs.length > 1 ? `${what} of “${pack.name}”` : what;
+  }
+  return null;
 }
 
 /** The import, or why one of its images can't be drawn. */

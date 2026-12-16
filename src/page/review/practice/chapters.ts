@@ -17,6 +17,65 @@ export function chapterOf(name: string): string {
   return family === '' ? OTHER_CHAPTER : family;
 }
 
+export const chapterKey = (side: Color, name: string): string => `${side}|${chapterOf(name)}`;
+
+/** A study chapter as last read or written, including the user's own words. */
+export interface Chapter {
+  readonly side: Color;
+  readonly id: string;
+  readonly name: string;
+  tree: PgnTree;
+}
+
+export interface ChapterWrite {
+  readonly side: Color;
+  readonly name: string;
+  readonly chapter: Chapter | undefined;
+  readonly keys: Set<string>;
+}
+
+const MAX_CHAPTERS = 64;
+
+/** Older copies could make several overflow chapters. Keep each family where it was. */
+function byFamily(chapters: readonly Chapter[]): Map<string, Chapter> {
+  const existing = new Map(chapters.map(chapter => [chapter.name, chapter]));
+  for (const chapter of chapters) {
+    if (chapter.name !== OTHER_CHAPTER) continue;
+    for (const entry of treeEntries(chapter.tree, chapter.side, chapter.name)) {
+      const family = chapterOf(entry.name);
+      if (!existing.has(family)) existing.set(family, chapter);
+    }
+  }
+  return existing;
+}
+
+/** Reserve each new chapter once for the whole push, the last one for all remaining families. */
+export function chapterWrites(
+  side: Color,
+  chapters: readonly Chapter[],
+  dirty: readonly string[],
+): ChapterWrite[] {
+  const own = chapters.filter(chapter => chapter.side === side);
+  const existing = byFamily(own);
+  let room = MAX_CHAPTERS - own.length;
+  const writes = new Map<Chapter | string, ChapterWrite>();
+  for (const key of dirty) {
+    if (!key.startsWith(`${side}|`)) continue;
+    const family = key.slice(side.length + 1);
+    const name = existing.has(family) || room > 1 ? family : OTHER_CHAPTER;
+    const chapter = existing.get(name);
+    let write = writes.get(chapter ?? name);
+    if (!write) {
+      if (!chapter && room <= 0) continue;
+      if (!chapter) room--;
+      write = { side, chapter, name: chapter?.name ?? name, keys: new Set() };
+      writes.set(chapter ?? name, write);
+    }
+    write.keys.add(key);
+  }
+  return [...writes.values()];
+}
+
 const MARK = 'Lichess Neo ·';
 
 const MINUTE_MS = 60_000;

@@ -45,6 +45,17 @@ describe('Zen', () => {
     expect(styled('.rclock-turn').display).toBe('none');
   });
 
+  it('hides both intro layers before the next sync tick can remove them', () => {
+    load('zenable');
+    document.body.innerHTML =
+      '<main class="round"><div class="ln-ext-intro"></div></main><div class="ln-ext-intro-fx"></div>';
+    expect(styled('.ln-ext-intro').display).not.toBe('none');
+    expect(styled('.ln-ext-intro-fx').display).not.toBe('none');
+    document.body.classList.add('zen');
+    expect(styled('.ln-ext-intro').display).toBe('none');
+    expect(styled('.ln-ext-intro-fx').display).toBe('none');
+  });
+
   it('hides the result in the moves while the game over’s card says it', () => {
     load('zenable zen');
     expect(styled('.result-wrap').display).not.toBe('none');

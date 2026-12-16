@@ -11,6 +11,8 @@ export const canAddTheme = (settings: Settings): boolean =>
 /** The settings with this theme kept, in place of the one of its id; picked for both schemes if asked. */
 export function withTheme(settings: Settings, theme: CustomTheme, pick: boolean): Settings {
   const exists = settings.customThemes.some(kept => kept.id === theme.id);
+  // The editor or import form may have opened before the last slot was filled.
+  if (!exists && !canAddTheme(settings)) return settings;
   const customThemes = exists
     ? settings.customThemes.map(kept => (kept.id === theme.id ? theme : kept))
     : [...settings.customThemes, theme];

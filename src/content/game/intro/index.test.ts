@@ -64,6 +64,7 @@ afterEach(() => {
   Object.assign(settings, { gameIntro: 'faceoff', read: true });
   vi.useRealTimers();
   vi.unstubAllGlobals();
+  document.body.className = '';
   document.body.innerHTML = '';
 });
 
@@ -145,6 +146,50 @@ describe('the game intro', () => {
     await flush();
     syncIntro();
     expect(intro()).toBeNull();
+  });
+
+  it('skips a game opened in Zen, even on reloading it out of Zen', async () => {
+    document.body.className = 'zenable zen';
+    prepareIntro(initData(false));
+    const through = waiting();
+    await flush();
+    expect(through()).toBe(true);
+    document.body.classList.remove('zen');
+    prepareIntro(initData(false));
+    decoded();
+    await flush();
+    syncIntro();
+    expect(intro()).toBeNull();
+  });
+
+  it('cancels a pending intro when Zen starts before the images load', async () => {
+    prepareIntro(initData(false));
+    const through = waiting();
+    document.body.className = 'zenable zen';
+    syncIntro();
+    await flush();
+    expect(through()).toBe(true);
+    expect(sessionStorage.getItem(SessionKey.gameIntro(GAME_ID))).toBe('1');
+    document.body.classList.remove('zen');
+    decoded();
+    await flush();
+    syncIntro();
+    expect(intro()).toBeNull();
+  });
+
+  it('ends a playing intro and releases its waiters on entering Zen', async () => {
+    prepareIntro(initData(false));
+    const through = waiting();
+    decoded();
+    await flush();
+    syncIntro();
+    expect(intro()).not.toBeNull();
+    document.body.className = 'zenable zen';
+    syncIntro();
+    await flush();
+    expect(intro()).toBeNull();
+    expect(main()?.dataset.lnExtIntro).toBeUndefined();
+    expect(through()).toBe(true);
   });
 
   it('leaves spectators alone', async () => {

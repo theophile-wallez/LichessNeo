@@ -1,13 +1,12 @@
 import { z } from 'zod/mini';
-import { readStored, removeStored, StorageKey, writeStored } from '#shared/storage.ts';
-import { extensionVersion, readSynced } from '#content/platform/runtime.ts';
-import { readPacks, writePack } from '#content/packs/store.ts';
+import { readStored, replaceStored, StorageKey } from '#shared/storage.ts';
+import { extensionVersion, readSynced, writeSynced } from '#content/platform/runtime.ts';
+import { firstUndrawable } from '#content/packs/drawable.ts';
+import { notifyPackChange } from '#content/packs/library.ts';
+import { deletePack, readPacks, writePack } from '#content/packs/store.ts';
 import { BACKED_UP_KEYS, type Backup, KEPT_UNLESS_BACKED_UP, makeBackup } from './backup-file.ts';
-import { parseSettings, updateSettings } from './settings.ts';
-
-// Makes a backup of what the extension keeps (backup-file.ts), and puts one
-// back. Every place a setting lives is read or written here: the synced
-// settings, the page's storage and the packs' database.
+import { parseSettings } from './settings.ts';
+import { syncValue } from './synced.ts';
 
 /** A backup of everything kept now. Throws if a storage can't be read. */
 export async function createBackup(): Promise<Backup> {
@@ -16,7 +15,7 @@ export async function createBackup(): Promise<Backup> {
     const value = readStored(StorageKey[key], z.string());
     if (value !== null) stored[key] = value;
   }
-  // Read again rather than taken from memory, which holds the defaults until the storage answers.
+  // Memory holds the defaults until the storage answers.
   const settings = parseSettings(await readSynced(StorageKey.settings));
   const packs = await readPacks();
   return makeBackup({
@@ -28,16 +27,56 @@ export async function createBackup(): Promise<Backup> {
   });
 }
 
-/**
- * Replaces the settings and the picks with the backup's, a pick it doesn't have going back to
- * its default, a record it doesn't have staying as it is. The packs are added to those kept, first, so a failure there changes nothing else.
- */
-export async function restoreBackup(backup: Backup): Promise<void> {
-  for (const pack of backup.packs) await writePack(pack);
-  for (const key of BACKED_UP_KEYS) {
-    const value = backup.stored[key];
-    if (value !== undefined) writeStored(StorageKey[key], value);
-    else if (!KEPT_UNLESS_BACKED_UP.has(key)) removeStored(StorageKey[key]);
+type Undo = () => void | Promise<void>;
+
+/** A missing pick goes back to its default, a missing practice record stays. */
+function restorePicks(stored: Backup['stored'], undo: Undo[]): void {
+  const changes = BACKED_UP_KEYS.flatMap(key => {
+    const value = stored[key] ?? null;
+    if (value === null && KEPT_UNLESS_BACKED_UP.has(key)) return [];
+    const name = StorageKey[key];
+    const before = readStored(name, z.string());
+    const growth = (value?.length ?? 0) - (before?.length ?? 0);
+    return before === value ? [] : [{ name, before, value, growth }];
+  });
+  // Free room before writing larger values, in either direction.
+  for (const { name, before, value } of changes.toSorted(
+    (one, other) => one.growth - other.growth,
+  )) {
+    replaceStored(name, value);
+    undo.push(() => replaceStored(name, before));
   }
-  await updateSettings(() => backup.settings);
+}
+
+async function restorePacks(packs: Backup['packs'], undo: Undo[]): Promise<void> {
+  if (!packs.length) return;
+  const broken = await firstUndrawable(packs);
+  if (broken) throw new Error(`${broken} can't be drawn`);
+  const previous = new Map((await readPacks()).map(pack => [pack.id, pack]));
+  for (const pack of packs) {
+    const before = previous.get(pack.id);
+    await writePack(pack);
+    undo.push(() => (before ? writePack(before) : deletePack(pack.id)));
+  }
+}
+
+/** The three stores can't share a transaction. Undo completed writes if a later one fails. */
+export async function restoreBackup(backup: Backup): Promise<void> {
+  const synced = syncValue(backup.settings);
+  const undo: Undo[] = [];
+  try {
+    await restorePacks(backup.packs, undo);
+    restorePicks(backup.stored, undo);
+    await writeSynced(StorageKey.settings, synced);
+  } catch (error) {
+    for (const revert of undo.toReversed()) {
+      try {
+        await revert();
+      } catch (failure) {
+        console.error('[LichessNeo] backup rollback failed', failure);
+      }
+    }
+    throw error;
+  }
+  if (backup.packs.length) notifyPackChange();
 }

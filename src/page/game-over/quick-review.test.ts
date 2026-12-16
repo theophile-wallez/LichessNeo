@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { EngineResult } from '#page/review/engine/uci.ts';
 import { uciPosition } from '#page/review/engine/position.ts';
-import { quickReview } from './quick-review.ts';
+import { quickReview, summarize } from './quick-review.ts';
 
 // The fool's mate: 1. f3 e5 2. g4 Qh4#.
 const POSITIONS = [
@@ -103,6 +103,23 @@ describe('quickReview', () => {
     // Where each class first comes, for the card's chips.
     expect(white.firstPlies).toEqual({ inaccuracy: 1, blunder: 3 });
     expect(black.firstPlies).toEqual({ best: 2 });
+  });
+
+  it('gives the chips absolute plies for a game starting at ply 200', () => {
+    const summary = summarize({
+      positions: [
+        { ply: 200, fen: '7k/8/5KQ1/8/8/8/8/8 w - - 0 101' },
+        { ply: 201, fen: '7k/6Q1/5K2/8/8/8/8/8 b - - 1 101', uci: 'g6g7', san: 'Qg7#' },
+      ],
+      records: [
+        { mate: 1, best: 'g6g7', whiteWinChance: 100, secondLineWinChance: null },
+        { mate: 0, best: null, whiteWinChance: 100, secondLineWinChance: null },
+      ],
+      color: 'white',
+      bookPly: 0,
+      chess960: false,
+    });
+    expect(summary.firstPlies).toEqual({ best: 201 });
   });
 
   it('counts theory as theory, not as the player’s errors', async () => {

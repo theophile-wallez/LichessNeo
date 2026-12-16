@@ -43,6 +43,18 @@ describe('the user’s themes', () => {
     expect(settings.customThemes).toEqual([]);
   });
 
+  it('rejects an extra import without clearing the themes or preventing an edit', () => {
+    const before = parseSettings({
+      customThemes: Array.from({ length: MAX_CUSTOM_THEMES }, (_, i) => theme(`custom-${i}`)),
+      colorThemes: { light: 'custom-2', dark: 'custom-3' },
+    });
+    const after = parseSettings(withTheme(before, theme('custom-extra'), true));
+    expect(after).toEqual(before);
+    const edited = withTheme(after, theme('custom-2', 'Changed'), false);
+    expect(edited.customThemes[2]?.name).toBe('Changed');
+    expect(edited.customThemes).toHaveLength(MAX_CUSTOM_THEMES);
+  });
+
   it('stops at the most themes the synced storage keeps', () => {
     const full = Array.from({ length: MAX_CUSTOM_THEMES }, (_, i) => theme(`custom-${i}`));
     expect(canAddTheme(parseSettings({ customThemes: full }))).toBe(false);

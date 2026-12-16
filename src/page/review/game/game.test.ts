@@ -215,6 +215,36 @@ describe('the cloud', () => {
     expect(session.work.cloudAt).toBe(Infinity);
   });
 
+  it('uses shallow or unmeasured answers only for the draft of a deeper review', async () => {
+    const work = newRecordsWork(fixtureGame('opera').nodes.slice(0, 3));
+    const answers = [
+      { depth: 19, pvs: [{ moves: 'e2e4', cp: 24 }] },
+      { pvs: [{ moves: 'e7e5', cp: 16 }] },
+      { depth: 22, pvs: [{ moves: 'g1f3', cp: 28 }] },
+    ];
+    vi.stubGlobal('fetch', async () => Response.json(answers.shift()));
+    await lookUpCloud({ ...cloudRun(work), options: { ...DEFAULT_REVIEW_ENGINE, depth: 20 } });
+    expect(work.rough).toMatchObject([{ best: 'e2e4' }, { best: 'e7e5' }]);
+    expect(work.cloud).toEqual(new Set([2]));
+    expect(work.deep[2]).toMatchObject({ best: 'g1f3' });
+    expect(work.depths[2]).toBe(22);
+    expect(nextJob({ work, urgent: [], draft: true })).toEqual({ index: 0, deep: true });
+  });
+
+  it('does not give a new run the previous run’s late reply', async () => {
+    const work = newRecordsWork(fixtureGame('opera').nodes.slice(0, 2));
+    vi.stubGlobal('fetch', async () =>
+      Response.json({ depth: 22, pvs: [{ moves: 'e2e4', cp: 30 }] }),
+    );
+    let superseded = false;
+    const reply = lookUpCloud({ ...cloudRun(work), superseded: () => superseded });
+    superseded = true;
+    work.cloudAt = 1;
+    await reply;
+    expect(work.deep).toEqual([]);
+    expect(work.cloudAt).toBe(1);
+  });
+
   it('ends at a refusal', async () => {
     const { facade } = fakeGame('opera');
     const session = newSession();

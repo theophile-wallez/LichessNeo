@@ -30,6 +30,33 @@ beforeEach(() => {
   localStorage.clear();
 });
 
+describe('the depth reached at each position', () => {
+  it('keeps an uncapped search that hit the safety timeout, and never repeats a terminal position', () => {
+    const mate = { mate: 0, whiteWinChance: 100, best: null, secondLineWinChance: null };
+    const analysed = { ...DEEP_FULL, depth: 17, target: 20, cap: 0 };
+    cacheRecords({
+      gameId: 'abcdefgh',
+      positions: 2,
+      records: [RECORD, mate],
+      depths: [17, null],
+      analysed,
+    });
+    expect(found({ ...DEEP_FULL, cap: 0 })?.records).toEqual([RECORD, mate]);
+    expect(found({ ...DEEP_FULL, cap: 5 })?.records).toEqual([RECORD, mate]);
+    expect(found({ ...DEEP_FULL, depth: 21, cap: 0 })?.records).toEqual([undefined, mate]);
+  });
+
+  it('doesn’t trust an old requested depth above standard without measured depths', () => {
+    localStorage.setItem(
+      KEY,
+      `{"analysed":{"depth":20,"engine":"full"},"records":[${WRITTEN},${WRITTEN}]}`,
+    );
+    expect(found({ ...STANDARD, cap: 0 })?.records).toEqual([RECORD, RECORD]);
+    expect(found({ ...DEEP_FULL, cap: 0 })).toBeNull();
+    expect(found({ ...DEEP_FULL, cap: 2 })).toBeNull();
+  });
+});
+
 describe('the cache’s records, by what they were found with', () => {
   it('keep the depth and engine of a game analysed past the defaults', () => {
     cacheRecords({

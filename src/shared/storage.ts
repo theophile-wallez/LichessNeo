@@ -9,6 +9,8 @@ export const StorageKey = {
   board: prefixed('board'),
   pieces: prefixed('pieces'),
   sounds: prefixed('sounds'),
+  // A reimport can change a pack without changing any of the selected ids.
+  packsChanged: prefixed('packs-changed'),
   // Where the extension's own sound set puts a move's sound, and the backlit board's
   // settings (content/packs/options.ts).
   soundPlace: prefixed('sound-place'),
@@ -130,10 +132,16 @@ export function readStoredJson<T>(
   return parseJson(area(from).getItem(key), schema);
 }
 
+/** Restoring a backup must hear about a failed write, unlike a cache. */
+export function replaceStored(key: string, value: string | null, to: Area = 'local'): void {
+  if (value === null) area(to).removeItem(key);
+  else area(to).setItem(key, value);
+}
+
 /** Stores a value. A full or blocked storage loses the value without throwing. */
 export function writeStored(key: string, value: string | number, to: Area = 'local'): void {
   try {
-    area(to).setItem(key, String(value));
+    replaceStored(key, String(value), to);
   } catch {
     // Quota exceeded, or storage disabled.
   }
@@ -146,7 +154,7 @@ export function writeStoredJson(key: string, value: unknown, to: Area = 'local')
 /** Removes a value. As with a write, a blocked storage doesn't throw. */
 export function removeStored(key: string, from: Area = 'local'): void {
   try {
-    area(from).removeItem(key);
+    replaceStored(key, null, from);
   } catch {
     // Storage disabled.
   }

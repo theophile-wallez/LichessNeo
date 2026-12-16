@@ -131,3 +131,27 @@ it('ends at the game’s last move, past the moves played on from it', () => {
   const marker = queryOne(document, '#acpl-chart-container .ln-ext-gchart__ply', Element);
   expect(marker?.classList.contains('ln-ext-gchart__ply--on')).toBe(false);
 });
+
+it('aligns both charts and jumps from their midpoint in a game starting at ply 200', () => {
+  const positions = game.nodes
+    .slice(0, 21)
+    .map(({ fen, san, uci }, i) => ({ fen, san, uci, ply: 200 + i }));
+  ctrl = fakeController({ id: game.id, positions });
+  ctrl.data = {
+    ...ctrl.data,
+    game: {
+      id: game.id,
+      speed: 'blitz',
+      variant: { key: 'fromPosition' },
+      moveCentis: positions.slice(1).map(() => 100),
+    },
+  };
+  analyse(positions.length);
+  withFakeSite(ctrl);
+  document.body.innerHTML = UNDERBOARD;
+  vi.advanceTimersByTime(300);
+  expect(columnX(210)).toBeCloseTo(200, 1);
+  const svg = queryOne(document, '#acpl-chart-container svg', SVGSVGElement);
+  svg?.dispatchEvent(new MouseEvent('click', { clientX: 200, bubbles: true }));
+  expect(ctrl.node.ply).toBe(210);
+});

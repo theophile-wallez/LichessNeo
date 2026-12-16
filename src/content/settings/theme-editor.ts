@@ -4,9 +4,15 @@ import { message } from '#content/platform/runtime.ts';
 import { setPalette, showPalettes } from '#content/colors/apply.ts';
 import { contrastWithWhite, MIN_CONTRAST_WITH_WHITE } from '#content/colors/contrast.ts';
 import { themeCode } from '#content/colors/share.ts';
-import { palettesOf, SCHEMES, type Palette, type Scheme } from '#content/colors/themes.ts';
-import { currentSettings, updateSettings } from './settings.ts';
-import { newThemeId, withoutTheme, withTheme } from './custom-themes.ts';
+import {
+  MAX_NAME,
+  palettesOf,
+  SCHEMES,
+  type Palette,
+  type Scheme,
+} from '#content/colors/themes.ts';
+import { currentSettings, onSettings, updateSettings } from './settings.ts';
+import { canAddTheme, newThemeId, withoutTheme, withTheme } from './custom-themes.ts';
 import { CHROMA_STEPS, editorMarkup } from './theme-editor-markup.ts';
 
 // The theme editor, under the Appearance card's themes: a new theme, a copy of
@@ -37,7 +43,8 @@ const fieldset = (editor: HTMLElement, scheme: Scheme): HTMLElement | null =>
 
 function writeFields(editor: HTMLElement, draft: Draft): void {
   const name = queryOne(editor, '.ln-ext-editor__name', HTMLInputElement);
-  if (name) name.value = draft.name;
+  // A translated “Copy of …” can exceed maxlength, which only applies to typing.
+  if (name) name.value = draft.name.slice(0, MAX_NAME);
   for (const scheme of SCHEMES) {
     const scope = fieldset(editor, scheme);
     if (!scope) continue;
@@ -174,5 +181,17 @@ export function createEditor(): Editor {
     if (event.key === 'Escape') close(state);
   });
   element.addEventListener('click', event => onClick(state, event));
-  return { element, open: opened => open(state, opened) };
+  const saveButton = queryOne(element, '[data-ln-ext-editor-action="save"]', HTMLButtonElement);
+  const checkRoom = (): void => {
+    if (saveButton)
+      saveButton.disabled = state.base?.id === null && !canAddTheme(currentSettings());
+  };
+  onSettings(checkRoom);
+  return {
+    element,
+    open: opened => {
+      open(state, opened);
+      checkRoom();
+    },
+  };
 }

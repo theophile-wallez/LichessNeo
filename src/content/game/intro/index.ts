@@ -31,12 +31,21 @@ interface Pending {
 }
 
 let pending: Pending | null = null;
+let stopPlaying: (() => void) | null = null;
+
+const inZen = (): boolean => document.body.classList.contains('zen');
+
+function markShown(gameId: string): void {
+  writeStored(SessionKey.gameIntro(gameId), '1', 'session');
+}
 
 /** Readies the intro of the game `initData` opens, unless it has been shown already. */
 export function prepareIntro(initData: string | null): void {
   const gameId = freshGameId(initData);
   if (gameId === null) return;
   if (readStored(SessionKey.gameIntro(gameId), ShownSchema, 'session') !== null) return;
+  // Zen hides the players. Leaving it, even after a reload, mustn't replay their intro.
+  if (inZen()) return markShown(gameId);
   const next: Pending = { gameId, board: faceoffBoard(), loaded: false };
   pending = next;
   introComing();
@@ -73,6 +82,16 @@ function readScene(): Scene | null {
 }
 
 export function syncIntro(): void {
+  if (!pending && !stopPlaying) return;
+  if (inZen()) {
+    stopPlaying?.();
+    if (pending) {
+      markShown(pending.gameId);
+      pending = null;
+      introOver();
+    }
+    return;
+  }
   if (!pending?.loaded || document.visibilityState !== 'visible' || !settingsRead()) return;
   const kind = currentSettings().gameIntro;
   if (kind === 'off') {
@@ -82,9 +101,15 @@ export function syncIntro(): void {
   }
   const scene = readScene();
   if (!scene) return;
-  writeStored(SessionKey.gameIntro(pending.gameId), '1', 'session');
+  markShown(pending.gameId);
   introStarted();
-  playIntro(scene, kind, { board: pending.board, onEnd: introOver });
+  stopPlaying = playIntro(scene, kind, {
+    board: pending.board,
+    onEnd: () => {
+      stopPlaying = null;
+      introOver();
+    },
+  });
   pending = null;
 }
 

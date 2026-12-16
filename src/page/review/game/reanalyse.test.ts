@@ -6,8 +6,9 @@ import { pickReviewEngine } from '#page/review/engine/review-engine.ts';
 import { fixtureGame, setUp, useFakeEngine } from '#page/review/fixtures/review-script.ts';
 import { newSession } from '#page/review/fixtures/unit-review.ts';
 import type { Session } from '#page/review/session.ts';
+import { statusOf } from '#page/review/view/engine-status.ts';
 import { analyseGame } from './analyse-game.ts';
-import { cacheProgress, cacheRecords } from './cache.ts';
+import { cacheProgress, cacheRecords, readCachedRecords } from './cache.ts';
 import { reanalyse } from './reanalyse.ts';
 
 // The passant game's 25 positions, as the cache keeps them.
@@ -55,6 +56,43 @@ const deepFens = (searches: readonly Search[], depth: number): Set<string> =>
 afterEach(() => {
   vi.useRealTimers();
   pickReviewEngine(DEFAULT_REVIEW_ENGINE);
+});
+
+it('searches only the position that ran out of time when the limit is lifted', async () => {
+  const { facade, session, advance, searches } = page(0, 20);
+  const { records, id } = fixtureGame('passant');
+  const options = { ...DEFAULT_REVIEW_ENGINE, depth: 20, cap: 2 };
+  pickReviewEngine(options);
+  // The opening position is in the cloud. Only Black’s first turn still needs a search.
+  cacheProgress({
+    gameId: id,
+    positions: records.length,
+    records: records.map((record, i) => (i === 1 ? undefined : record)),
+    depths: records.map((_, i) => (i === 1 ? null : 20)),
+    analysed: { depth: 20, engine: 'light' },
+  });
+  vi.spyOn(EnginePool.prototype, 'analyse').mockResolvedValueOnce({
+    depth: 15,
+    lines: [{ cp: -20, pv: ['e7e5'] }],
+  });
+  const first = analyseGame(session, facade);
+  await advance(1000);
+  await first;
+  const analysed = { depth: 15, engine: 'light', target: 20, cap: 2 };
+  expect(statusOf(session)).toEqual({ analysed, running: null });
+  const cached = (cap: number) => readCachedRecords(id, records.length, { ...options, cap });
+  expect(cached(2)?.analysed).toEqual(analysed);
+  expect(cached(2)?.records).toEqual(session.work.deep);
+  const reusable = session.work.deep.map((record, i) => (i === 1 ? undefined : record));
+  expect(cached(5)?.records).toEqual(reusable);
+  expect(cached(0)?.records).toEqual(reusable);
+
+  pickReviewEngine({ ...options, cap: 0 });
+  const second = reanalyse(session, facade);
+  await advance(1000);
+  await second;
+  expect(searches).toEqual([{ depth: 20, fen: facade.mainline[1]?.fen }]);
+  expect(session.work.analysed).toEqual({ depth: 20, engine: 'light' });
 });
 
 describe('a re-analysis', () => {
@@ -124,6 +162,8 @@ describe('a re-analysis', () => {
     await advance(1000);
     await done;
     expect(session.work.analysed).toEqual(analysed);
+    // The older cache saved what was requested, not how deep the engine got.
+    expect(statusOf(session).analysed).toEqual({ depth: 16, engine: 'full' });
     expect(booted()).toBe(0);
   });
 });

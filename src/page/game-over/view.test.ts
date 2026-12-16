@@ -36,6 +36,9 @@ function placeRook(square: string | null): void {
 const shownCounts = (): string[] =>
   queryAll(document, '.ln-ext-end__count b', HTMLElement).map(number => number.textContent);
 
+const chipHashes = (): string[] =>
+  queryAll(document, '.ln-ext-end__count', HTMLAnchorElement).map(chip => chip.hash);
+
 function mount(outcome: Outcome, mate: FinalMate | null = null): ReturnType<typeof mountGameOver> {
   const main = queryOne(document, 'main', HTMLElement);
   if (!main) throw new Error('no game page');
@@ -146,6 +149,30 @@ describe('the game over', () => {
     await vi.advanceTimersByTimeAsync(0);
     expect(shownCounts()).toEqual(['11', '3', '2']);
     expect(bubble?.textContent).toBe('Well played! You played with 89.6% accuracy.');
+  });
+
+  it.each([
+    { change: 'only the first plies', counts: { best: 12, excellent: 3, mistake: 1, good: 1 } },
+    { change: 'a hidden count too', counts: { mistake: 1, excellent: 3, best: 12, inaccuracy: 1 } },
+  ])('relinks the rolling chips when the review changes $change', async ({ counts }) => {
+    const view = mount(WIN);
+    view.analysing();
+    view.verdict({
+      accuracy: 91.2,
+      counts: { best: 12, excellent: 3, mistake: 1, good: 1 },
+      firstPlies: { best: 1, excellent: 3, mistake: 9 },
+    });
+    await vi.advanceTimersByTimeAsync(SETTLE_MS + MIN_SPIN_MS + 200);
+    expect(chipHashes()).toEqual(['#1', '#3', '#9']);
+    const rolling = shownCounts();
+    expect(Number(rolling[0])).toBeGreaterThan(0);
+    expect(Number(rolling[0])).toBeLessThan(12);
+    view.refine({ accuracy: 91.2, counts, firstPlies: { best: 3, excellent: 9, mistake: 1 } });
+    await vi.advanceTimersByTimeAsync(0);
+    expect(chipHashes()).toEqual(['#3', '#9', '#1']);
+    expect(shownCounts()).toEqual(rolling);
+    await vi.advanceTimersByTimeAsync(1500);
+    expect(shownCounts()).toEqual(['12', '3', '1']);
   });
 
   it('drops the counts when it couldn’t look', async () => {

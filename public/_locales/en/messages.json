@@ -2178,6 +2178,14 @@
     "message": "The settings could not be read: reload the page and try again.",
     "description": "Shown when the export fails."
   },
+  "settingsSaveFailed": {
+    "message": "Couldn’t save your settings. Please try again.",
+    "description": "Toast when the browser could not save a settings change."
+  },
+  "backupTooLarge": {
+    "message": "This backup is too large to restore. Remove unused packs and try again.",
+    "description": "Shown before downloading a file that would exceed the import limit."
+  },
   "backupImportTitle": {
     "message": "Import settings",
     "description": "The card that puts a file's settings back."

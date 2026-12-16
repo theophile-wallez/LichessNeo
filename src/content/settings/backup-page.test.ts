@@ -92,6 +92,18 @@ describe('the settings’ Backup page', () => {
     expect(JSON.parse(text)).toMatchObject({ stored: { name: 'Ann' } });
   });
 
+  it('refuses a download over the import limit and clears the warning on retry', async () => {
+    const size = vi.spyOn(Blob.prototype, 'size', 'get').mockReturnValue(200_000_001);
+    const page = buildBackupPage();
+    document.body.append(page);
+    button(page, 'export')?.click();
+    await vi.waitFor(() => expect(part(page, 'status')?.textContent).toBe('backupTooLarge'));
+    expect(downloads).toHaveLength(0);
+    size.mockReturnValue(200_000_000);
+    await exportFile(page);
+    expect(part(page, 'status')?.hidden).toBe(true);
+  });
+
   it('shows what a file holds, and replaces nothing until asked', async () => {
     synced.set('ln-ext-settings', { gameIntro: 'off' });
     localStorage.setItem('ln-ext-name', 'Ann');

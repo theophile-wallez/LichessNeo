@@ -5,7 +5,7 @@ import { setData } from '#shared/dom.ts';
 import type { Feature } from '#shared/features.ts';
 import { onPageReady, postSounds, type SoundFiles, type SynthPick } from '#shared/protocol.ts';
 import { RECORDED_SET } from '#shared/recorded-sounds.ts';
-import { onStoredElsewhere } from '#shared/storage.ts';
+import { onStoredElsewhere, StorageKey } from '#shared/storage.ts';
 import { SYNTH_SET } from '#shared/sounds.ts';
 import { setLoading, showLooks, soundFiles } from './apply.ts';
 import { watchDasher } from './dasher.ts';
@@ -120,7 +120,8 @@ export function startPacks(): Library {
     window.clearTimeout(timer);
     setLoading([]);
   });
-  onStoredElsewhere(Object.values(PICK_KEYS), () => void library.refresh());
+  onStoredElsewhere(Object.values(PICK_KEYS), () => void library.refresh(false));
+  onStoredElsewhere([StorageKey.packsChanged], () => void library.refresh());
   return library;
 }
 

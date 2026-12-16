@@ -3,6 +3,7 @@ import { flush } from '#shared/testing/timers.ts';
 
 // chrome.storage.sync, as the settings read and write it.
 const synced = new Map<string, unknown>();
+let changeNavigation: (navigation: string) => void;
 
 beforeEach(() => {
   vi.resetModules();
@@ -16,7 +17,14 @@ beforeEach(() => {
           return Promise.resolve();
         },
       },
-      onChanged: { addListener: () => {} },
+      onChanged: {
+        addListener: (listener: (changes: unknown, area: string) => void) => {
+          changeNavigation = navigation => {
+            const newValue = { navigation, navigationPicked: true };
+            listener({ 'ln-ext-settings': { newValue } }, 'sync');
+          };
+        },
+      },
     },
   });
 });
@@ -109,6 +117,19 @@ describe('the nav’s place', () => {
     expect(shape()).toBeUndefined();
     expect(localStorage.getItem('ln-ext-navigation')).toBe('sidebar');
     document.removeEventListener('scroll', scrolls);
+  });
+
+  it('updates the document even if another tab already wrote the new navigation', async () => {
+    await start();
+    await flush();
+    const scrolls = vi.fn<() => void>();
+    document.addEventListener('scroll', scrolls);
+    localStorage.setItem('ln-ext-navigation', 'header');
+    changeNavigation('header');
+    changeNavigation('header');
+    document.removeEventListener('scroll', scrolls);
+    expect(shape()).toBe('header');
+    expect(scrolls).toHaveBeenCalledOnce();
   });
 
   it('keeps the default in the page’s copy too, without moving the board', async () => {

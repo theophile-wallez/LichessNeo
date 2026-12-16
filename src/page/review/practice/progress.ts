@@ -7,7 +7,7 @@ import { readStoredJson, StorageKey, writeStoredJson } from '#shared/storage.ts'
 // lines have grown, and the lines starred.
 
 const ProgressSchema = z.object({
-  /** Moves practiced by local day ("2026-10-23"), the last few months'. */
+  /** Moves by local day ("2026-10-23"), the last few months and any longer streak. */
   days: z.record(z.string(), z.number()),
   best: z.object({ blitz: z.number(), quiz: z.number() }),
   /** How many of the user's moves an opening's lines go to, by its family, as they grow. */
@@ -67,10 +67,15 @@ export const dayCount = (now: number): number => storedProgress().days[dayKey(no
 export function noteDay(now: number): number {
   const today = dayKey(now);
   const progress = keep(({ days, ...rest }) => {
-    const recent = Object.entries(days).toSorted(([first], [second]) =>
-      second.localeCompare(first),
-    );
-    const counts = Object.fromEntries(recent.slice(0, DAYS_KEPT));
+    const counts = { ...days };
+    if (!counts[today]) {
+      // A lower goal can extend the streak all the way back to the last day off.
+      let gap = dayBefore(today);
+      while (counts[gap]) gap = dayBefore(gap);
+      for (const day of Object.keys(counts).toSorted().slice(0, -DAYS_KEPT)) {
+        if (day < gap) delete counts[day];
+      }
+    }
     counts[today] = (counts[today] ?? 0) + 1;
     return { ...rest, days: counts };
   });

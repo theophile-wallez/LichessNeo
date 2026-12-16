@@ -8,11 +8,18 @@ export type EngineLine =
 
 export interface EngineResult {
   readonly lines: readonly EngineLine[];
+  /** Depth reached by the lines used for the verdict, not the search limit. */
+  readonly depth?: number;
 }
 
-export type UciOutput =
-  | { readonly kind: 'bestmove' }
-  | { readonly kind: 'line'; readonly slot: number; readonly line: EngineLine };
+interface ScoredLine {
+  readonly kind: 'line';
+  readonly slot: number;
+  readonly line: EngineLine;
+  readonly depth: number;
+}
+
+export type UciOutput = { readonly kind: 'bestmove' } | ScoredLine;
 
 const SCORED = / score /;
 // A bound comes from a search still in progress, so its score isn't the line's.
@@ -32,20 +39,24 @@ export function parseUciOutput(text: string): UciOutput | null {
   const slot = Number(/ multipv (\d+)/.exec(text)?.[1] ?? 1) - 1;
   const pv = (/ pv (.+)$/.exec(text)?.[1] ?? '').trim().split(/\s+/).filter(Boolean);
   const line = parseScore(text, pv);
-  return line && slot >= 0 ? { kind: 'line', slot, line } : null;
+  const depth = Number(/ depth (\d+)/.exec(text)?.[1] ?? 0);
+  return line && slot >= 0 ? { kind: 'line', slot, line, depth } : null;
 }
 
 /** Collects one search's lines, best first, until its `bestmove`. */
 export class SearchCollector {
-  readonly #lines: (EngineLine | undefined)[] = [];
+  readonly #lines: (ScoredLine | undefined)[] = [];
 
   /** Takes a line of output; returns the result once the search is over. */
   read(text: string): EngineResult | null {
     const output = parseUciOutput(text);
     if (output?.kind === 'bestmove') {
-      return { lines: this.#lines.filter(line => line !== undefined) };
+      // Movetime can expire between the two lines the verdict uses.
+      const scores = this.#lines.filter(line => line !== undefined);
+      const depth = Math.min(scores[0]?.depth ?? 0, scores[1]?.depth ?? Infinity);
+      return { lines: scores.map(score => score.line), depth };
     }
-    if (output) this.#lines[output.slot] = output.line;
+    if (output) this.#lines[output.slot] = output;
     return null;
   }
 }

@@ -77,6 +77,36 @@ describe('the verdict', () => {
   });
 });
 
+describe('the time limit per position', () => {
+  it('shows the depth reached and offers another try only with more time', () => {
+    const status: PanelStatus = {
+      analysed: { depth: 15, target: 20, cap: 5, engine: 'light' },
+      running: null,
+    };
+    const same = viewOf({ depth: 20, cap: 5 }, status);
+    expect(same.text.analysed).toBe('Analysed at depth 15 · light');
+    expect(verdictOf(same)).toEqual(['same']);
+    expect(verdictOf(viewOf({ depth: 20, cap: 2 }, status))).toEqual(['same']);
+    expect(verdictOf(viewOf({ depth: 20, cap: 10 }, status))).toEqual(['raise']);
+    expect(verdictOf(viewOf({ depth: 20, cap: 0 }, status))).toEqual(['raise']);
+  });
+
+  it('offers to switch limits without changing the estimate for the run in progress', () => {
+    const status: PanelStatus = {
+      analysed: null,
+      running: { done: 10, total: 40, analysed: { depth: 24, engine: 'light', cap: 2 } },
+    };
+    const current = viewOf({ depth: 24, cap: 2 }, status);
+    const unlimited = viewOf({ depth: 24, cap: 0 }, status);
+    expect(verdictOf(current)).toEqual(['running']);
+    expect(verdictOf(unlimited)).toEqual(['shift', 'running']);
+    expect(unlimited.text.shift).toBe('Time limit per position: None');
+    expect(unlimited.text.left).toBe(current.text.left);
+    expect(unlimited.text.shiftEstimate).not.toBe(current.text.shiftEstimate);
+    expect(viewOf({ depth: 24, cap: 5 }, status).text.shift).toBe('Time limit per position: 5 s');
+  });
+});
+
 describe('the texts', () => {
   it("say a run's depth and how far it went", () => {
     const view = viewOf({ depth: 21 }, running(12, 10, 40));

@@ -25,8 +25,7 @@ const keptNavigation = (): Navigation | null => readStored(StorageKey.navigation
 const storedNavigation = (): Navigation => keptNavigation() ?? DEFAULT_NAVIGATION;
 
 // Words of `data-ln-ext-sidebar`: the rail takes the folded sidebar's rules (collapsed.css).
-function shape(): string | null {
-  const navigation = storedNavigation();
+function shape(navigation: Navigation): string | null {
   if (navigation === 'header') return 'header';
   if (navigation === 'rail') return 'collapsed rail';
   if (isCollapsed()) return 'collapsed';
@@ -35,16 +34,17 @@ function shape(): string | null {
 
 /** Marks <html> with the shape to show, in `data-ln-ext-sidebar`. */
 export function showNavigation(): void {
-  setData(document.documentElement, 'lnExtSidebar', shape());
+  setData(document.documentElement, 'lnExtSidebar', shape(storedNavigation()));
 }
 
 // The copy is kept even when it's the default, so a later default can't show first.
 function followSettings(settings: Settings): void {
-  if (settings.navigation === keptNavigation()) return;
-  const moved = settings.navigation !== storedNavigation();
-  writeStored(StorageKey.navigation, settings.navigation);
-  if (!moved) return;
-  showNavigation();
+  const { navigation } = settings;
+  if (navigation !== keptNavigation()) writeStored(StorageKey.navigation, navigation);
+  // Another tab can update the shared copy before this document hears the change.
+  const next = shape(navigation);
+  if ((document.documentElement.dataset.lnExtSidebar ?? null) === next) return;
+  setData(document.documentElement, 'lnExtSidebar', next);
   // The board moved: chessground keeps its old bounds until a scroll clears them.
   document.dispatchEvent(new Event('scroll'));
 }

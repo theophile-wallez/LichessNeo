@@ -3,7 +3,7 @@ import type { Color } from '#shared/chess/types.ts';
 import { clockTime } from '#shared/clock-time.ts';
 import { html, type SafeHtml } from '#shared/html.ts';
 import { overlayMarkup, PLOT_TOP, phasesMarkup, type PhaseNames } from './parts.ts';
-import { type PlotSize, plyScale } from './scale.ts';
+import { type PlotSize, type PlyRange, plyScale } from './scale.ts';
 import type { MoveTime, Phases } from './series.ts';
 
 // Each move's time as a rounded column, White's above the middle line and
@@ -14,9 +14,8 @@ export const SIDE_COLORS: Readonly<Record<Color, string>> = {
   black: 'var(--ln-ext-side-black)',
 };
 
-export interface MoveTimesChart {
+export interface MoveTimesChart extends PlyRange {
   readonly times: readonly MoveTime[];
-  readonly lastPly: number;
   readonly phases: Phases;
   readonly names: PhaseNames;
 }
@@ -34,8 +33,8 @@ const logScaled = (seconds: number): number =>
   Math.log(0.5 * Math.min(seconds, 1200) + 3) ** 2 - Math.log(3) ** 2;
 
 export function moveTimesMarkup(chart: MoveTimesChart, size: PlotSize): SafeHtml {
-  const { times, lastPly, phases, names } = chart;
-  const scale = plyScale(lastPly, size.width);
+  const { times, phases, names } = chart;
+  const scale = plyScale(chart.lastPly, size.width, chart.firstPly);
   const middle = PLOT_TOP + (size.height - PLOT_TOP) / 2;
   const half = middle - PLOT_TOP - 1;
   const longest = Math.max(0, ...times.map(time => time.seconds));

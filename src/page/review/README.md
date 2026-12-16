@@ -207,15 +207,19 @@ come in (`ln-ext-review-progress:*`), then under the finished game's key
 (`ln-ext-review:*`); an index (`ln-ext-review-index`) keeps the 200 games analysed
 last, on either page, and drops the others (`game/cache.ts`), and those of an
 older `CACHE_VERSION`, which are analysed again (3: the records' lines run
-12 moves). They're kept with the depth and engine they were found with
-(records kept before the settings were depth 16's, on the light engine):
-those shallower than the settings ask for are found again. The threats searched around a game's positions are kept beside it
+12 moves). A review keeps its engine and the depth reached at each position,
+not just the depth requested. A search that ran out of time also keeps the
+limit it tried: raising that budget searches again only where it fell short.
+A shallow cloud answer can stand in for the draft but not the verdict. Older
+records without measured depths serve at most the standard depth of 16.
+The threats searched around a game's positions are kept beside it
 (`ln-ext-review-threats:*`, only those the coach can say something of), and
 dropped with it, or once a page when of an older version: no index lists them.
 
 The engine never scores the position it searches as a draw by repetition, nor
 counts the fifty moves: a game that ends drawn by rule has its last position
 set level (`game/draws.ts`), or the move that draws would cost a won game.
+Mate takes precedence, even on the hundredth halfmove.
 
 The summary's "Learn from your mistakes" hands over to Lichess's own
 exercise (`view/learn.ts`): it asks for the server analysis the exercise needs
@@ -295,6 +299,8 @@ When the user turns it on, the repertoire keeps a copy in two private studies
 of theirs, one per side, so it follows their account (`practice/sync.ts`): read
 once a visit and merged, each position as it was last played, and written back
 chapter by chapter, its records in our comments (`practice/chapters.ts`).
+The last of 64 chapters is reserved for overflow. A retry keeps pending
+removals, and an edit made during a write waits for the next write.
 Creating the studies takes Lichess's consent page once
 (`practice/sync-connect.ts`). See [AGENTS.md](AGENTS.md) for the routes'
 quirks.

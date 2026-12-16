@@ -9,9 +9,11 @@ const SHEETS = [
   'game/layout.css',
   'game/move-list.css',
   'game/chat.css',
+  'game/board-menu.css',
   'game/zen.css',
   'analysis/layout.css',
   'analysis/controls.css',
+  'analysis/board-tools.css',
   'panel-tabs.css',
 ];
 
@@ -98,6 +100,22 @@ describe('the game panel’s parts', () => {
     expect(displayOf('r7lV')).toBe('none');
   });
 
+  it.each([
+    ['chat', '.mchat'],
+    ['meta', '.game__meta'],
+  ])('opens the board menu over the %s tab without bringing back the moves', (part, selected) => {
+    render({ part });
+    const menu = document.createElement('div');
+    menu.className = 'board-menu';
+    queryOne(document, 'r7lV', HTMLElement)?.append(menu);
+    expect(displayOf('r7lV')).toBe('contents');
+    expect(displayOf('.board-menu')).toBe('flex');
+    expect(displayOf('DV2X')).toBe('none');
+    expect(displayOf(selected)).not.toBe('none');
+    menu.remove();
+    expect(displayOf('r7lV')).toBe('none');
+  });
+
   it('keeps the moves until a part is picked, so the panel is never seen empty', () => {
     render({ tabbed: false });
     expect(displayOf('r7lV')).toBe('flex');
@@ -126,6 +144,17 @@ describe('the analysis panel’s parts', () => {
     expect(displayOf('.mchat')).toBe('none');
     expect(displayOf('.analyse__tools')).not.toBe('none');
     expect(page().getPropertyValue('--ln-ext-tabs-h')).toBe('44px');
+  });
+
+  it('opens the board menu over the chat without bringing back the engine', () => {
+    render({ page: ANALYSE, part: 'chat' });
+    const tools = queryOne(document, '.analyse__tools', HTMLElement);
+    if (!tools) throw new Error('no analysis tools');
+    tools.innerHTML = '<div class="ceval"></div><div class="action-menu"></div>';
+    expect(displayOf('.analyse__tools')).toBe('contents');
+    expect(displayOf('.action-menu')).toBe('flex');
+    expect(displayOf('.ceval')).toBe('none');
+    expect(displayOf('.mchat')).toBe('flex');
   });
 
   it('shows the chat in their place, the controls left under it', () => {

@@ -14,6 +14,12 @@ body.zenable.zen main.round :is(r7lV, i5d) :is(UkxZ, qZM, aux8, Z7yx) {
   display: none !important;
 }
 
+/* Hide the players immediately, before the next sync tick ends the intro. */
+body.zenable.zen main.round > .ln-ext-intro,
+body.zenable.zen > .ln-ext-intro-fx {
+  display: none !important;
+}
+
 @media (min-width: 1020px) {
   body.zenable.zen {
     --ln-ext-sidebar-w: 0px;

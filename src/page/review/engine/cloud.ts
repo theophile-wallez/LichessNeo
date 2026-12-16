@@ -12,7 +12,10 @@ const CloudLineSchema = z.union([
   z.object({ moves: z.string(), cp: z.number() }),
 ]);
 
-export const CloudEvalSchema = z.object({ pvs: z.optional(z.array(CloudLineSchema)) });
+export const CloudEvalSchema = z.object({
+  depth: z.optional(z.int().check(z.minimum(0))),
+  pvs: z.optional(z.array(CloudLineSchema)),
+});
 export type CloudEval = z.infer<typeof CloudEvalSchema>;
 
 /** A cloud line's moves in the engine's notation, played out to tell castling from a rook's move. */
@@ -37,5 +40,5 @@ export function fromCloud(fen: string, cloud: CloudEval): EngineResult | null {
     const pv = engineMoves(fen, line.moves.split(' '));
     return 'mate' in line ? { mate: line.mate * sign, pv } : { cp: line.cp * sign, pv };
   });
-  return { lines };
+  return cloud.depth === undefined ? { lines } : { lines, depth: cloud.depth };
 }

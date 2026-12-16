@@ -1,6 +1,6 @@
 import { engineCount } from '#shared/review-engine/device.ts';
 import { recordSearch } from '#shared/review-engine/estimate.ts';
-import type { Analysed } from '#shared/review-engine/options.ts';
+import { covers, DEFAULT_DEPTH } from '#shared/review-engine/options.ts';
 import type { EnginePool } from '#page/review/engine/pool.ts';
 import { uciPosition } from '#page/review/engine/position.ts';
 import { toRecord } from '#page/review/engine/record.ts';
@@ -8,7 +8,7 @@ import { deepSearch, QUICK_SEARCH } from '#page/review/engine/settings.ts';
 import type { PositionRecord } from '#page/review/evaluation/score.ts';
 import { cacheProgress, cacheRecords, readCachedRecords } from './cache.ts';
 import { lookUpCloud } from './cloud-lookup.ts';
-import { isComplete, type RecordsRun, type RecordsWork, takeDeep } from './records.ts';
+import { analysedAt, isComplete, type RecordsRun, type RecordsWork, takeDeep } from './records.ts';
 import { pause } from './wait.ts';
 
 // The game's records: the cache or the cloud where they can, the engines for
@@ -53,7 +53,11 @@ export function nextJob({ work, urgent, draft }: JobInput): Job | null {
   return null;
 }
 
-async function search(run: RecordsRun, pool: EnginePool, job: Job): Promise<PositionRecord> {
+async function search(
+  run: RecordsRun,
+  pool: EnginePool,
+  job: Job,
+): Promise<{ record: PositionRecord; depth: number | null }> {
   const { work, options } = run;
   work.pending.add(job.index);
   try {
@@ -65,25 +69,24 @@ async function search(run: RecordsRun, pool: EnginePool, job: Job): Promise<Posi
       limits,
     });
     const seconds = (performance.now() - started) / 1000;
+    const record = toRecord(fen, result);
+    // Checkmate and stalemate come back at depth zero, without a move to search.
+    const depth = !result.depth && record.best === null ? null : (result.depth ?? 0);
     // The device's pace, for the times the settings show; a search cut short says nothing of it.
-    if (job.deep && seconds * 1000 < limits.movetime * 0.95)
-      recordSearch(options, limits.depth, seconds);
-    return toRecord(fen, result);
+    if (job.deep && depth === limits.depth && seconds * 1000 < limits.movetime * 0.95)
+      recordSearch(options, depth, seconds);
+    return { record, depth };
   } finally {
-    work.pending.delete(job.index);
+    if (!run.superseded?.()) work.pending.delete(job.index);
   }
 }
 
-const analysedBy = ({ options }: RecordsRun): Analysed => ({
-  depth: options.depth,
-  engine: options.engine,
-});
-
-const cached = (run: RecordsRun) => ({
-  gameId: run.gameId,
-  positions: run.work.nodes.length,
-  records: run.work.deep,
-  analysed: analysedBy(run),
+const cached = ({ gameId, work, options }: RecordsRun) => ({
+  gameId,
+  positions: work.nodes.length,
+  records: work.deep,
+  depths: work.depths,
+  analysed: analysedAt(work, options),
 });
 
 /** One of the engines' loops: as many run as the pool has engines. */
@@ -99,11 +102,11 @@ async function runWorker(run: RecordsRun, pool: EnginePool): Promise<void> {
       await pause(100);
       continue;
     }
-    const record = await search(run, pool, job);
+    const { record, depth } = await search(run, pool, job);
     // Started over: what this run found goes.
     if (run.superseded?.()) return;
     if (job.deep) {
-      takeDeep(run, job.index, record);
+      takeDeep(run, job.index, record, depth);
       if (++work.searched % PROGRESS_EVERY === 0) cacheProgress(cached(run));
     } else work.rough[job.index] = record;
     run.onChange?.();
@@ -118,11 +121,20 @@ function runEngines(run: RecordsRun, pool: EnginePool): Promise<void[]> {
 
 /** Takes the records cached for the game: whether they were all there. */
 function takeCached(run: RecordsRun): boolean {
-  const { gameId, work } = run;
-  const found = readCachedRecords(gameId, work.nodes.length, analysedBy(run));
-  for (const [i, record] of (found?.records ?? []).entries()) if (record) takeDeep(run, i, record);
-  if (isComplete(work)) work.analysed = found?.analysed ?? analysedBy(run);
-  return isComplete(work);
+  const { gameId, work, options } = run;
+  const found = readCachedRecords(gameId, work.nodes.length, options);
+  if (found) {
+    const legacy = Math.min(DEFAULT_DEPTH, found.analysed.depth);
+    for (const [i, record] of found.records.entries()) {
+      if (!record) continue;
+      const depth = found.depths?.[i];
+      takeDeep(run, i, record, depth === undefined ? legacy : depth);
+    }
+  }
+  if (!isComplete(work)) return false;
+  work.analysed =
+    found && covers(found.analysed, options) ? found.analysed : analysedAt(work, options);
+  return true;
 }
 
 /** Boots the engines and searches on them: the pool, or null when they failed. */
@@ -161,7 +173,8 @@ export async function analyseRecords(run: RecordsRun): Promise<EnginePool | null
     cacheProgress(cached(run));
     return null;
   }
-  work.analysed = analysedBy(run);
-  cacheRecords(cached(run));
+  const game = cached(run);
+  work.analysed = game.analysed;
+  cacheRecords(game);
   return pool;
 }

@@ -80,13 +80,17 @@ class RatingChart {
       end: this.#span.end,
     };
     this.#layout = layout;
-    const plot = scalePlot(layout, this.#hidden);
+    // A shorter range can leave only hidden ratings. Show one without
+    // changing the user's picks when they widen the range again.
+    const hidden = new Set(this.#hidden);
+    const [first] = layout.rows;
+    if (first && layout.rows.every(row => hidden.has(row.index))) hidden.delete(first.index);
+    const plot = scalePlot(layout, hidden);
     const axis = { start, end: layout.end, width: layout.width - PADDING.left - PADDING.right };
     sizeSvg(svg, layout.width, HEIGHT);
     setHtml(svg, plotMarkup(plot, timeTicks(axis, this.#formats)));
     svg.classList.toggle('ln-ext-rchart__svg--intro', animate);
-    this.#update();
-    this.#renderLegend();
+    this.#update(plot, hidden);
     for (const button of queryAll(root, '[data-ln-ext-range]', HTMLElement))
       button.classList.toggle('active', button.dataset.lnExtRange === this.#range);
     this.#placeThumb();
@@ -94,15 +98,15 @@ class RatingChart {
 
   // Showing or hiding a rating keeps the range's samples and only rescales
   // them, so the curves glide to their new place instead of being redrawn.
-  #update(): void {
-    if (!this.#layout) return;
-    const { svg } = this.#parts;
-    const plot = scalePlot(this.#layout, this.#hidden);
+  #update(plot: Plot, hidden: ReadonlySet<number>): void {
     this.#plot = plot;
+    const { svg, legend } = this.#parts;
+    const single = this.#series.length === 1;
+    setHtml(legend, legendMarkup({ rows: plot.rows, hidden, single }));
     for (const group of queryAll(svg, '.ln-ext-rchart__series', SVGElement)) {
       const row = plot.rows.find(({ index }) => index === Number(group.dataset.lnExtSeries));
       if (!row) continue;
-      group.classList.toggle('ln-ext-rchart__series--hidden', this.#hidden.has(row.index));
+      group.classList.toggle('ln-ext-rchart__series--hidden', hidden.has(row.index));
       const { line, area, top, low } = seriesPaths(plot, row);
       setPath(queryOne(group, '.ln-ext-rchart__line', SVGElement), line);
       setPath(queryOne(group, '.ln-ext-rchart__area', SVGElement), area);
@@ -125,15 +129,6 @@ class RatingChart {
     this.draw(false);
   }
 
-  #renderLegend(): void {
-    if (!this.#plot) return;
-    const single = this.#series.length === 1;
-    setHtml(
-      this.#parts.legend,
-      legendMarkup({ rows: this.#plot.rows, hidden: this.#hidden, single }),
-    );
-  }
-
   click(event: MouseEvent): void {
     const range = RangeKeySchema.safeParse(
       closestTo(event.target, '[data-ln-ext-range]', HTMLElement)?.dataset.lnExtRange,
@@ -150,14 +145,15 @@ class RatingChart {
   }
 
   #toggleSeries(index: number): void {
-    const shown = this.#plot?.rows.filter(row => !this.#hidden.has(row.index)).length ?? 0;
-    if (this.#hidden.has(index)) this.#hidden.delete(index);
-    // Never hide the last rating shown: with none, the chart has no scale.
-    else if (shown > 1) this.#hidden.add(index);
-    else return;
+    if (!this.#layout || !this.#plot) return;
+    const { shown } = this.#plot;
+    if (shown.some(row => row.index === index)) {
+      // Never hide the last rating shown: with none, the chart has no scale.
+      if (shown.length === 1) return;
+      this.#hidden.add(index);
+    } else this.#hidden.delete(index);
     this.leave();
-    this.#update();
-    this.#renderLegend();
+    this.#update(scalePlot(this.#layout, this.#hidden), this.#hidden);
   }
 
   hover(event: MouseEvent): void {

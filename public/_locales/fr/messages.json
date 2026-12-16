@@ -1684,6 +1684,12 @@
   "backupExportFailed": {
     "message": "Les réglages n’ont pas pu être lus : rechargez la page et réessayez."
   },
+  "settingsSaveFailed": {
+    "message": "Impossible d’enregistrer vos réglages. Veuillez réessayer."
+  },
+  "backupTooLarge": {
+    "message": "Cette sauvegarde est trop volumineuse pour être restaurée. Supprimez les packs inutilisés et réessayez."
+  },
   "backupImportTitle": {
     "message": "Importer des réglages"
   },

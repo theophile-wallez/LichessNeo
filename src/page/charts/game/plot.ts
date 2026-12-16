@@ -3,15 +3,14 @@ import { createElement, queryOne } from '#shared/dom.ts';
 import { html, type SafeHtml, setHtml } from '#shared/html.ts';
 import { pointerX, setAttributes, sizeSvg } from '#shared/svg.ts';
 import { PLOT_TOP } from './parts.ts';
-import { type PlotSize, plyNear, plyScale, type PlyScale } from './scale.ts';
+import { type PlotSize, plyNear, type PlyRange, plyScale, type PlyScale } from './scale.ts';
 
 // A chart of the game, ply by ply, in Lichess's chart container: the move on
 // the board marked, a tooltip under the pointer, a click to go to a move.
 
-export interface PlyChartSpec {
+export interface PlyChartSpec extends PlyRange {
   /** The plies the pointer can pick, in order. */
   readonly plies: readonly number[];
-  readonly lastPly: number;
   readonly legend: SafeHtml | null;
   readonly draw: (size: PlotSize) => SafeHtml;
   readonly tip: (ply: number) => SafeHtml | null;
@@ -69,7 +68,7 @@ export class PlyChart {
     const ply = this.#followed;
     const marker = queryOne(this.root, '.ln-ext-gchart__ply', Element);
     if (!marker) return;
-    marker.classList.toggle('ln-ext-gchart__ply--on', ply !== null && ply > 0);
+    marker.classList.toggle('ln-ext-gchart__ply--on', ply !== null && ply > this.#scale.firstPly);
     if (ply !== null) setAttributes(marker, { x1: this.#scale.x(ply), x2: this.#scale.x(ply) });
   }
 
@@ -86,7 +85,7 @@ export class PlyChart {
     const width = Math.round(plot?.clientWidth ?? 0);
     if (!svg || !spec || width === 0 || width === this.#size.width) return;
     this.#size = { width, height: this.#height };
-    this.#scale = plyScale(spec.lastPly, width);
+    this.#scale = plyScale(spec.lastPly, width, spec.firstPly);
     sizeSvg(svg, width, this.#height);
     setHtml(svg, spec.draw(this.#size));
     svg.classList.toggle('ln-ext-rchart__svg--intro', !this.#drawn);

@@ -83,7 +83,7 @@
   box-shadow: none;
 }
 
-/* A saved board's tile, its delete button in its corner on hover. */
+/* A saved board's tile, its delete button always in view on touch screens. */
 .ln-ext-src-saved {
   position: relative;
   display: grid;
@@ -104,8 +104,6 @@
   box-shadow: 0 1px 4px var(--ln-ext-shade-40);
   color: var(--ln-ext-white);
   cursor: pointer;
-  opacity: 0;
-  transform: scale(0.7);
   transition:
     opacity 0.15s,
     transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
@@ -116,9 +114,15 @@
   height: 13px;
 }
 
-.ln-ext-src-saved:is(:hover, :focus-within) .ln-ext-src-delete {
-  opacity: 1;
-  transform: none;
+@media (hover: hover) and (pointer: fine) {
+  /* A touch screen may have a mouse too. */
+  @media not (any-pointer: coarse) {
+    .ln-ext-src-saved:not(:hover, :focus-within) .ln-ext-src-delete {
+      opacity: 0;
+      transform: scale(0.7);
+      pointer-events: none;
+    }
+  }
 }
 
 /* The custom board's brush, over its ring (sidebar/dasher-pickers.css). */

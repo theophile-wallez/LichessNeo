@@ -36,6 +36,15 @@ describe('a settings backup', () => {
     expect(reread(file => ({ ...file, packs: [{ id: 'broken' }] }))).toBeNull();
   });
 
+  it('won’t export a stored value too long to read back', () => {
+    const parts = { ...backup, created: CREATED };
+    const make = (practiceProgress: string) =>
+      makeBackup({ ...parts, stored: { practiceProgress } });
+    const limit = 'x'.repeat(1_000_000);
+    expect(make(limit).stored.practiceProgress).toBe(limit);
+    expect(() => make(`${limit}x`)).toThrow('practiceProgress');
+  });
+
   it('takes the defaults for the settings an older extension didn’t have', () => {
     const read = reread(file => ({ ...file, settings: { uiSounds: false } }));
     expect(read).toMatchObject({ settings: { ...parseSettings({}), uiSounds: false } });

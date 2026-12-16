@@ -3,7 +3,7 @@ import { blockStorage } from '#shared/testing/storage.ts';
 
 const KEY = 'ln-ext-practice-progress';
 
-/** Local noon of a day of October 2026. */
+const dayOfYear = (day: number): number => new Date(2026, 0, day, 12).getTime();
 const october = (day: number): number => new Date(2026, 9, day, 12).getTime();
 
 /** The module as a new visit loads it, its record not read yet. */
@@ -32,20 +32,18 @@ describe('days', () => {
     expect((await fresh()).dayCount(october(23))).toBe(2);
   });
 
-  it('keeps the last 120 days', async () => {
-    const days = Object.fromEntries(
-      Array.from({ length: 130 }, (_, i) => [`2026-01-${String(i).padStart(3, '0')}`, 1]),
-    );
-    localStorage.setItem(
-      KEY,
-      JSON.stringify({ days, best: { blitz: 0, quiz: 0 }, depths: {}, favorites: [] }),
-    );
+  it('keeps a 150-day streak across visits and trims the history after a day off', async () => {
     const progress = await fresh();
-    progress.noteDay(october(23));
-    const kept = Object.keys(progress.storedProgress().days);
-    expect(kept).toHaveLength(121);
-    expect(kept).not.toContain('2026-01-000');
-    expect(kept).toContain('2026-01-129');
+    for (let i = 1; i <= 150; i++) progress.noteDay(dayOfYear(i));
+
+    vi.resetModules();
+    const next = await fresh();
+    expect(next.dayStreak(1, dayOfYear(150))).toBe(150);
+    next.noteDay(dayOfYear(152));
+    expect(next.dayStreak(1, dayOfYear(152))).toBe(1);
+    expect(next.dayCount(dayOfYear(30))).toBe(0);
+    expect(next.dayCount(dayOfYear(31))).toBe(1);
+    expect(Object.keys(next.storedProgress().days)).toHaveLength(121);
   });
 
   it('counts the days in a row the goal was met, today’s once it is', async () => {

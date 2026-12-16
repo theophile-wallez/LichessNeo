@@ -1,9 +1,9 @@
-import { covers } from '#shared/review-engine/options.ts';
 import type { Analysis } from '#page/lichess/analysis.ts';
 import { reviewEngine } from '#page/review/engine/review-engine.ts';
 import type { Session } from '#page/review/session.ts';
 import { analyseGame } from './analyse-game.ts';
-import { cacheProgress, dropCachedRecords } from './cache.ts';
+import { cacheProgress, dropCachedRecords, reusable } from './cache.ts';
+import { analysedAt, completedAnalysis } from './records.ts';
 
 // The game analysed again, at the settings picked since: the run going on
 // stops, its engines end (they may have another network or table), and the
@@ -11,23 +11,21 @@ import { cacheProgress, dropCachedRecords } from './cache.ts';
 // settings ask are kept, so a run switched to lower ones goes on from there;
 // the others go.
 
-/** Keeps the records found so far for the next run, or drops them: whether they're kept. */
-function keepOrDrop({ work }: Session, gameId: string): boolean {
-  const positions = work.nodes.length;
-  const { depth, engine } = reviewEngine();
-  const { aim } = work;
-  const kept = aim !== null && covers(aim, { depth, engine });
-  if (kept) cacheProgress({ gameId, positions, records: [...work.deep], analysed: aim });
-  else dropCachedRecords(gameId, positions);
-  return kept;
+/** Saves the positions the next run can use, including any found since the last save. */
+function keepOrDrop({ work }: Session, gameId: string): void {
+  const { aim, deep, depths, nodes } = work;
+  const analysed = completedAnalysis(work) ?? (aim && analysedAt(work, aim));
+  const kept = analysed && reusable({ analysed, records: deep, depths }, reviewEngine());
+  if (kept) cacheProgress({ gameId, positions: nodes.length, ...kept });
+  else dropCachedRecords(gameId, nodes.length);
+  for (const index of work.cloud) if (!kept?.records[index]) work.cloud.delete(index);
 }
 
-function forget(session: Session, kept: boolean): void {
+function forget(session: Session): void {
   const { work, view, live, lines } = session;
-  // The records kept come back from the cache, which doesn't say which were the cloud's.
-  if (!kept) work.cloud.clear();
   work.runs++;
   work.deep.length = 0;
+  work.depths.length = 0;
   work.rough.length = 0;
   work.moves.length = 0;
   work.pending.clear();
@@ -46,7 +44,8 @@ function forget(session: Session, kept: boolean): void {
 export async function reanalyse(session: Session, analysis: Analysis): Promise<void> {
   const engines = session.engine;
   session.engine = null;
-  forget(session, keepOrDrop(session, analysis.gameId));
+  keepOrDrop(session, analysis.gameId);
+  forget(session);
   session.redraw(true);
   try {
     (await engines)?.end();

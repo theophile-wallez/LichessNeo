@@ -170,6 +170,26 @@ main:is(.round, .analyse) > .ln-ext-panel-tabs {
     display: none !important;
   }
 
+  /* Lichess puts the floating board menu inside the moves. Keep just the menu when another
+   * tab is open. Zen keeps the moves regardless of the tab (game/zen.css). */
+  body:not(.zenable.zen)
+    main.round[data-ln-ext-panel]:not([data-ln-ext-panel='moves'])
+    :is(r7lV, i5d):has(> .board-menu),
+  main.analyse[data-ln-ext-panel]:not([data-ln-ext-panel='moves'])
+    > .analyse__tools:has(> .action-menu) {
+    display: contents !important;
+  }
+
+  body:not(.zenable.zen)
+    main.round[data-ln-ext-panel]:not([data-ln-ext-panel='moves'])
+    :is(r7lV, i5d)
+    > :not(.board-menu),
+  main.analyse[data-ln-ext-panel]:not([data-ln-ext-panel='moves'])
+    > .analyse__tools
+    > :not(.action-menu) {
+    display: none !important;
+  }
+
   main.analyse[data-ln-ext-tabbed] > :is(.analyse__tools, .mchat) {
     border-top: 0 !important;
     border-radius: 0 !important;

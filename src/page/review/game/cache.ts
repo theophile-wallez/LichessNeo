@@ -27,19 +27,24 @@ const MAX_GAMES = 200;
 // and its records were kept alone.
 const LEGACY: Analysed = { depth: 16, engine: 'light' };
 
+const DepthsSchema = z.optional(z.array(z.nullable(z.int().check(z.minimum(0)))));
 const withAnalysed = <T>(records: z.ZodMiniType<T>) =>
   z.union([
     z.pipe(
       records,
       z.transform(found => ({ analysed: LEGACY, records: found })),
     ),
-    z.object({ analysed: AnalysedSchema, records }),
+    z.object({ analysed: AnalysedSchema, records, depths: DepthsSchema }),
   ]);
 
 const CachedSchema = withAnalysed(z.array(StoredRecordCodec));
 // A position without a record is written as null.
 const BareSchema = z.array(z.optional(StoredRecordCodec));
-const WrittenSchema = z.object({ analysed: AnalysedSchema, records: BareSchema });
+const WrittenSchema = z.object({
+  analysed: AnalysedSchema,
+  records: BareSchema,
+  depths: DepthsSchema,
+});
 const ProgressSchema = withAnalysed(z.array(z.nullable(StoredRecordCodec)));
 const IndexSchema = z.array(z.string());
 
@@ -99,14 +104,29 @@ function remember(key: string, dropped?: string): void {
 }
 
 export interface CachedRecords {
-  readonly records: (PositionRecord | undefined)[];
+  readonly records: readonly (PositionRecord | undefined)[];
   readonly analysed: Analysed;
+  readonly depths?: readonly (number | null)[] | undefined;
 }
 
-/**
- * The game's records: all of them once its analysis is complete, else those
- * found so far; none when they were found shallower than `wanted`.
- */
+/** A longer search is needed only where the old one fell short. */
+export function reusable(game: CachedRecords, wanted: Analysed): CachedRecords | null {
+  const { analysed, depths } = game;
+  // Old reviews kept the requested depth, not whether the time limit cut it short.
+  // They still serve the standard review, but can't prove a deeper search's budget.
+  if (!depths && wanted.cap !== undefined && wanted.depth > LEGACY.depth) return null;
+  if (depths?.length && depths.length !== game.records.length) return null;
+  if (covers(analysed, wanted)) return game;
+  if (!depths) return null;
+  const records = game.records.map((record, i) => {
+    const depth = depths[i];
+    if (depth === null && record?.best === null) return record;
+    return depth != null && covers({ ...analysed, depth }, wanted) ? record : undefined;
+  });
+  return records.some(Boolean) ? { ...game, records } : null;
+}
+
+/** The finished review, else the positions that already meet the settings. */
 export function readCachedRecords(
   gameId: string,
   positions: number,
@@ -114,34 +134,40 @@ export function readCachedRecords(
 ): CachedRecords | null {
   const key = cacheKey(gameId, positions);
   const cached = readStoredJson(key, CachedSchema);
-  if (cached?.records.length === positions && covers(cached.analysed, wanted)) {
+  const finished = cached?.records.length === positions ? reusable(cached, wanted) : null;
+  if (finished?.records.every(Boolean)) {
     remember(key);
-    return cached;
+    return finished;
   }
-  const progress = readStoredJson(progressKey(gameId, positions), ProgressSchema);
-  if (progress?.records.length !== positions || !covers(progress.analysed, wanted)) return null;
-  remember(progressKey(gameId, positions));
-  return {
-    analysed: progress.analysed,
-    records: progress.records.map(record => record ?? undefined),
-  };
+  const saving = progressKey(gameId, positions);
+  const progress = readStoredJson(saving, ProgressSchema);
+  if (progress?.records.length === positions) {
+    const records = progress.records.map(record => record ?? undefined);
+    const usable = reusable({ ...progress, records }, wanted);
+    if (usable) {
+      remember(saving);
+      return usable;
+    }
+  }
+  if (finished) remember(key);
+  return finished;
 }
 
-export interface CachedGame {
+export interface CachedGame extends CachedRecords {
   readonly gameId: string;
   readonly positions: number;
-  readonly records: readonly (PositionRecord | undefined)[];
-  readonly analysed: Analysed;
 }
 
-const isLegacy = ({ depth, engine }: Analysed): boolean =>
-  depth === LEGACY.depth && engine === LEGACY.engine;
-
-// At the default settings, as the records were kept before them: older copies read them still.
-function written({ positions, records, analysed }: CachedGame): unknown {
+// The standard review keeps its old format when every position reached that depth.
+function written({ positions, records, analysed, depths }: CachedGame): unknown {
   const padded = Array.from({ length: positions }, (_, i) => records[i]);
-  if (isLegacy(analysed)) return z.encode(BareSchema, padded);
-  return z.encode(WrittenSchema, { analysed, records: padded });
+  const standard = analysed.depth === LEGACY.depth && analysed.engine === LEGACY.engine;
+  if (standard && !analysed.target && !depths?.some(depth => depth !== LEGACY.depth))
+    return z.encode(BareSchema, padded);
+  const reached = depths?.length
+    ? padded.map((record, i) => (record ? (depths[i] ?? null) : null))
+    : undefined;
+  return z.encode(WrittenSchema, { analysed, records: padded, depths: reached });
 }
 
 /** Keeps the records found so far of a game whose analysis isn't complete. */

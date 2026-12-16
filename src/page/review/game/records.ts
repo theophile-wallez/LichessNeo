@@ -10,13 +10,15 @@ import type { PositionRecord } from '#page/review/evaluation/score.ts';
 
 /**
  * The records as they come in, by position index. `deep` is what verdicts
- * are made from (the engine at full depth, or the cloud); `rough` stands in
- * on the graph until then (the quick pass, or the game's server analysis).
+ * are made from (the engine at the chosen limits, or the cloud); `rough`
+ * stands in on the graph until then.
  */
 export interface RecordsWork {
   /** The game's mainline: its start, then one position per move. */
   readonly nodes: readonly PathPosition[];
   readonly deep: (PositionRecord | undefined)[];
+  /** Depths of the verdicts' records. A terminal position needs no search. */
+  readonly depths: (number | null)[];
   readonly rough: (PositionRecord | undefined)[];
   /** The position the cloud is looking up, Infinity once it's done. */
   cloudAt: number;
@@ -33,6 +35,7 @@ export interface RecordsWork {
 export const newRecordsWork = (nodes: readonly PathPosition[]): RecordsWork => ({
   nodes,
   deep: [],
+  depths: [],
   rough: [],
   cloudAt: Infinity,
   pending: new Set(),
@@ -44,7 +47,7 @@ export const newRecordsWork = (nodes: readonly PathPosition[]): RecordsWork => (
 export interface RecordsRun {
   readonly gameId: string;
   readonly chess960: boolean;
-  /** The depth, engine and cores the settings pick, as the run started. */
+  /** The settings as the run started, including the time limit per position. */
   readonly options: ReviewEngine;
   readonly work: RecordsWork;
   /** The page's engines, booted on the first call. */
@@ -67,11 +70,39 @@ export interface RecordsRun {
 }
 
 /** Takes a full-depth record, unless the position has one: a judged move stays as it is. */
-export function takeDeep(run: RecordsRun, index: number, record: PositionRecord): void {
+export function takeDeep(
+  run: RecordsRun,
+  index: number,
+  record: PositionRecord,
+  depth: number | null,
+): void {
   const { work } = run;
   if (work.deep[index]) return;
   work.deep[index] = record;
+  work.depths[index] = depth;
   run.onDeep?.(index, record);
+}
+
+function reached({ depths }: RecordsWork, fallback: number): number {
+  let lowest = Infinity;
+  for (const depth of depths) if (depth != null) lowest = Math.min(lowest, depth);
+  return lowest === Infinity ? fallback : lowest;
+}
+
+/** An older review's saved depth may be more than its records can vouch for. */
+export function completedAnalysis(work: RecordsWork): Analysed | null {
+  const { analysed } = work;
+  if (!analysed) return null;
+  const depth = reached(work, analysed.depth);
+  return depth === analysed.depth ? analysed : { ...analysed, depth };
+}
+
+/** The depth reached throughout the game, even when movetime ran out first. */
+export function analysedAt(work: RecordsWork, aim: Analysed): Analysed {
+  const depth = reached(work, aim.depth);
+  const { engine } = aim;
+  if (depth >= aim.depth) return { depth, engine };
+  return { depth, engine, target: aim.depth, cap: aim.cap ?? 0 };
 }
 
 /** Every position has its full-depth record. */

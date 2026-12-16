@@ -1,5 +1,6 @@
 import type { PanelStatus } from '#shared/review-engine/panel-view.ts';
 import type { PositionState } from '#shared/review-engine/progress-grid.ts';
+import { completedAnalysis } from '#page/review/game/records.ts';
 import type { Session } from '#page/review/session.ts';
 
 // Where the game's analysis stands, as the engine's popover and the closed
@@ -10,7 +11,7 @@ export function statusOf({ work }: Session): PanelStatus {
   const done = work.deep.filter(Boolean).length;
   const running =
     work.aim && (done < total || !work.analysed) ? { done, total, analysed: work.aim } : null;
-  return { analysed: work.analysed, running };
+  return { analysed: completedAnalysis(work), running };
 }
 
 /** Each position's square in the run's grid. */

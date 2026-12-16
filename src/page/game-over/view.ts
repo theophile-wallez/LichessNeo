@@ -3,7 +3,7 @@ import { html, setHtml, type SafeHtml } from '#shared/html.ts';
 import { mateBadgeMarkup } from '#shared/mate-badge.ts';
 import { badgesMarkup, kingBadges } from './badges.ts';
 import { boardWrap, kingCells } from './board.ts';
-import { cardMarkup, endCardInput, RESULT_MOODS } from './card.ts';
+import { cardClasses, cardMarkup, endCardInput, RESULT_MOODS } from './card.ts';
 import { foldButtonMarkup, foldingCardMarkup, foldOnClick } from './card-fold.ts';
 import { CHIP_STAGGER_MS, createChips, type Chips } from './chips.ts';
 import { countUp } from './count-up.ts';
@@ -144,11 +144,11 @@ function followPage(layer: Layer, input: GameOverInput): void {
   }, SYNC_MS);
 }
 
-/** The figures a card shows: two summaries that read the same change nothing. */
-const shownAs = (summary: PlayerSummary): string =>
+/** Only the figures on the card, in the order it shows them. */
+const shownAs = ({ accuracy, counts }: PlayerSummary): string =>
   JSON.stringify([
-    summary.accuracy === null ? null : formatAccuracy(summary.accuracy),
-    summary.counts,
+    accuracy === null ? null : formatAccuracy(accuracy),
+    cardClasses(counts).map(moveClass => [moveClass, counts[moveClass] ?? 0]),
   ]);
 
 /** Counts the accuracy up to `summary`'s, from `from`; returns where it ends. */
@@ -215,7 +215,8 @@ function cardView(layer: Layer, input: GameOverInput, settled: Promise<void>): G
       }),
     refine: summary =>
       afterSpin(() => {
-        if (!shown || shownAs(shown) === shownAs(summary)) return;
+        if (!shown) return;
+        if (shownAs(shown) === shownAs(summary)) return chips?.relink(summary);
         shown = summary;
         chips?.update(summary, texts);
         counted = showAccuracy(accuracyNumber, summary, counted);

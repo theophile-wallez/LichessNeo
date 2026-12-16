@@ -13,7 +13,7 @@ import { createBackup, restoreBackup } from './backup.ts';
 // one that puts a file's back, the user's or another player's, once they've
 // seen what it holds.
 
-// A backup with a few packs weighs a few megabytes: past this, it isn't one.
+// Never offer a download larger than the import can read.
 const MAX_FILE_SIZE = 200_000_000;
 
 type Action = 'export' | 'choose' | 'restore' | 'cancel';
@@ -87,10 +87,10 @@ function showStatus({ status }: Parts, text: string | null): void {
 async function exportSettings(parts: Parts): Promise<void> {
   try {
     const backup = await createBackup();
-    saveFile(
-      new Blob([JSON.stringify(backup, null, 2)], { type: 'application/json' }),
-      backupFileName(new Date(backup.created)),
-    );
+    const file = new Blob([JSON.stringify(backup)], { type: 'application/json' });
+    if (file.size > MAX_FILE_SIZE) return showStatus(parts, message('backupTooLarge'));
+    showStatus(parts, null);
+    saveFile(file, backupFileName(new Date(backup.created)));
   } catch (error) {
     console.error('[LichessNeo] settings not exported', error);
     showStatus(parts, message('backupExportFailed'));
@@ -133,7 +133,9 @@ export function buildBackupPage(): HTMLElement {
     parts.confirm.hidden = backup === null;
     parts.summary.textContent = backup ? summary(backup) : '';
   };
+  let restoring = false;
   const restore = async (backup: Backup): Promise<void> => {
+    restoring = true;
     try {
       await restoreBackup(backup);
       // Every feature reads its picks again, as the page loads.
@@ -141,10 +143,13 @@ export function buildBackupPage(): HTMLElement {
     } catch (error) {
       console.error('[LichessNeo] settings not restored', error);
       showStatus(parts, message('backupRestoreFailed'));
+    } finally {
+      restoring = false;
     }
   };
   parts.file.addEventListener('change', () => void readFile(parts).then(pick));
   page.addEventListener('click', event => {
+    if (restoring) return;
     const action = closestTo(event.target, '[data-ln-ext-backup-action]', HTMLButtonElement)
       ?.dataset.lnExtBackupAction;
     if (action === 'export') void exportSettings(parts);

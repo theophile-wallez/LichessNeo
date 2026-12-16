@@ -177,7 +177,7 @@ export interface GameWork extends RecordsWork {
   bookPly: number;
   /** The analyses started, the last one running: one started over stops the one before. */
   runs: number;
-  /** What the last one started with, the settings' depth and engine. */
+  /** What the last one started with: the settings' depth, time limit and engine. */
   aim: Analysed | null;
 }
 

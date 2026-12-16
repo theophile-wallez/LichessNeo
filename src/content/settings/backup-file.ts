@@ -51,6 +51,11 @@ export const KEPT_UNLESS_BACKED_UP: ReadonlySet<string> = new Set([
 // Each value is checked where it's read, as anything in the storage is: here only its size.
 const MAX_STORED_LENGTH = 1_000_000;
 
+const StoredSchema = z.partialRecord(
+  z.enum(BACKED_UP_KEYS),
+  z.string().check(z.maxLength(MAX_STORED_LENGTH)),
+);
+
 const BackupSchema = z.object({
   format: z.literal(FORMAT),
   version: z.literal(1),
@@ -58,7 +63,7 @@ const BackupSchema = z.object({
   /** The version of the extension that made it. */
   extension: z.string(),
   settings: SettingsSchema,
-  stored: z.partialRecord(z.enum(BACKED_UP_KEYS), z.string().check(z.maxLength(MAX_STORED_LENGTH))),
+  stored: StoredSchema,
   packs: z.array(PackSchema),
 });
 
@@ -84,7 +89,7 @@ export const makeBackup = ({
   created: created.toISOString(),
   extension,
   settings,
-  stored,
+  stored: StoredSchema.parse(stored),
   packs: [...packs],
 });
 

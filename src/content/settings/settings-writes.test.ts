@@ -1,4 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { NEO } from '#content/colors/built-in.ts';
+import { StorageKey } from '#shared/storage.ts';
 import { flush } from '#shared/testing/timers.ts';
 
 // chrome.storage.sync, its reads answered or failed only when the test says so.
@@ -33,6 +35,8 @@ afterEach(() => {
 
 const settingsModule = () => import('./settings.ts');
 const stored = (): unknown => synced.get('ln-ext-settings');
+const size = (value: unknown): number =>
+  new TextEncoder().encode(StorageKey.settings + JSON.stringify(value)).length;
 
 /** Answers the oldest read waiting, or fails it. */
 async function answer(failed = false): Promise<void> {
@@ -43,6 +47,42 @@ async function answer(failed = false): Promise<void> {
 }
 
 describe('the settings’ writes', () => {
+  it('keeps a full set of themes and long Unicode replies across a reload within the item quota', async () => {
+    const { currentSettings, updateSettings, MAX_CUSTOM_THEMES } = await settingsModule();
+    currentSettings();
+    await answer();
+    const customThemes = Array.from({ length: MAX_CUSTOM_THEMES }, (_, i) => ({
+      id: `custom-${i}`,
+      name: `Theme ${i}`.padEnd(32, 'x'),
+      light: NEO.light,
+      dark: NEO.dark,
+    }));
+    const replies = Array.from({ length: 10 }, (_, i) => String(i).padStart(140, '界'));
+    const chatReplies = { start: replies.slice(0, 5), end: replies.slice(5) };
+    await updateSettings(settings => ({ ...settings, customThemes, chatReplies }));
+    expect(size(currentSettings())).toBeGreaterThan(8192);
+    expect(size(stored())).toBeLessThanOrEqual(8192);
+    vi.resetModules();
+    const reloaded = await settingsModule();
+    reloaded.currentSettings();
+    await answer();
+    expect(reloaded.currentSettings()).toMatchObject({ customThemes, chatReplies });
+  });
+
+  it('reverts a rejected save to the last successful one and reports it', async () => {
+    const { currentSettings, saveSetting, onSettingsError } = await settingsModule();
+    currentSettings();
+    await answer();
+    await saveSetting('uiSounds', false);
+    const report = vi.fn<() => void>();
+    onSettingsError(report);
+    vi.spyOn(chrome.storage.sync, 'set').mockRejectedValueOnce(new Error('quota'));
+    await saveSetting('uiSounds', true);
+    expect(currentSettings().uiSounds).toBe(false);
+    expect(stored()).toMatchObject({ uiSounds: false });
+    expect(report).toHaveBeenCalledOnce();
+  });
+
   it('wait for the stored settings, and change them rather than the defaults', async () => {
     synced.set('ln-ext-settings', { uiSounds: false, gameIntro: 'salute' });
     const { saveSetting, currentSettings } = await settingsModule();

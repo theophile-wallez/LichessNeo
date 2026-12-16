@@ -24,6 +24,8 @@ export interface Chips {
   readonly reveal: (summary: PlayerSummary, texts: GameOverTexts) => void;
   /** Shows other counts in place, without the roll: the review's, once its analysis is done. */
   readonly update: (summary: PlayerSummary, texts: GameOverTexts) => void;
+  /** The same counts may now lead to different moves. Leave any roll in progress alone. */
+  readonly relink: (summary: PlayerSummary) => void;
   readonly stop: () => void;
 }
 
@@ -35,10 +37,17 @@ export const rolled = (target: number, elapsed: number): number =>
 const ANALYSIS_LINK = `${ROUND_PARTS.followUp} > a.fbt:last-child:not(.text, [href^='/tournament/'], [href^='/swiss/'])`;
 
 /** Where a chip leads: the game's review, opened on the class's first move (`#<ply>`). */
-function linkChip(chip: HTMLElement, ply: number | undefined): void {
+function linkChips(chips: readonly HTMLElement[], summary: PlayerSummary): void {
   const analysis = queryOne(document, ANALYSIS_LINK, HTMLAnchorElement);
-  if (analysis && ply !== undefined) chip.setAttribute('href', `${analysis.pathname}#${ply}`);
-  else chip.removeAttribute('href');
+  for (const [i, moveClass] of cardClasses(summary.counts).entries()) {
+    const chip = chips[i];
+    if (!chip) continue;
+    const ply = summary.firstPlies[moveClass];
+    const href = analysis && ply !== undefined ? `${analysis.pathname}#${ply}` : null;
+    if (chip.getAttribute('href') === href) continue;
+    if (href === null) chip.removeAttribute('href');
+    else chip.setAttribute('href', href);
+  }
 }
 
 const part = (chip: HTMLElement, name: string): HTMLElement | null =>
@@ -63,9 +72,9 @@ function show(
     const label = part(chip, 'label');
     if (label) label.textContent = texts.countLabel(moveClass, count);
     chip.dataset.lnExtCount = String(count);
-    linkChip(chip, summary.firstPlies[moveClass]);
     numbers.push(chip.querySelector('b'));
   }
+  linkChips(chips, summary);
   return numbers;
 }
 
@@ -113,6 +122,7 @@ export function createChips(root: HTMLElement): Chips {
       for (const [i, number] of show(chips, summary, texts).entries())
         if (number) number.textContent = chips[i]?.dataset.lnExtCount ?? '0';
     },
+    relink: summary => linkChips(chips, summary),
     stop,
   };
 }

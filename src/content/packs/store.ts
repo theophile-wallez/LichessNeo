@@ -31,7 +31,15 @@ async function withStore<T>(
 ): Promise<T> {
   const database = await openDatabase();
   try {
-    return await promised(run(database.transaction(STORE, mode).objectStore(STORE)));
+    const transaction = database.transaction(STORE, mode);
+    const request = run(transaction.objectStore(STORE));
+    // A request can succeed and still be rolled back at commit, e.g. on quota failure.
+    return await new Promise<T>((resolve, reject) => {
+      transaction.addEventListener('complete', () => resolve(request.result));
+      transaction.addEventListener('abort', () =>
+        reject(transaction.error ?? new Error('IndexedDB transaction aborted')),
+      );
+    });
   } finally {
     database.close();
   }
