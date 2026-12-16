@@ -2,11 +2,11 @@
 
 /* Mode (casual / rated) and computer level: segments on the same track. */
 .game-setup group.radio {
-  gap: 4px;
-  padding: 4px;
+  gap: 4px !important;
+  padding: 4px !important;
   border: 1px solid var(--ln-ext-card-border);
   border-radius: 11px !important;
-  background: var(--ln-ext-setup-track);
+  background: var(--ln-ext-setup-track) !important;
   overflow: visible !important;
 }
 
@@ -185,10 +185,10 @@
 
 /* White / random / black: separate cards, off the segmented track. */
 .game-setup group.radio.color-cards {
-  gap: 8px;
-  padding: 0;
+  gap: 8px !important;
+  padding: 0 !important;
   border: none;
-  background: none;
+  background: none !important;
   box-shadow: none !important;
 }
 
@@ -248,13 +248,14 @@ dialog .game-setup .footer .lobby__start__button.button::before {
 /* ---- Radio groups --- */
 
 /* Lichess's metal segmented controls (coordinate trainer, preferences) as the lobby's tabs
- * (lobby.css): a track, the picked option raised on it. The game setup's are its own (above). */
+ * (lobby.css): a track, the picked option raised on it. The game setup's are its own (above).
+ * Lichess paints the group itself in metal since November, as raised as the picked option. */
 group.radio {
-  gap: 4px;
-  padding: 4px;
+  gap: 4px !important;
+  padding: 4px !important;
   border: 1px solid var(--ln-ext-card-border);
   border-radius: 11px !important;
-  background: var(--ln-ext-neutral-1);
+  background: var(--ln-ext-neutral-1) !important;
   box-shadow: none !important;
 }
 

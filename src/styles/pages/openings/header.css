@@ -142,7 +142,7 @@ main.opening .opening__config__form {
 main.opening .opening__config__form group.radio {
   display: flex !important;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: 6px !important;
   margin: 0 !important;
   padding: 0 !important;
   border: 0 !important;
