@@ -2,6 +2,7 @@ import { createElement, queryAll, queryOne, setData } from '#shared/dom.ts';
 import { html, setHtml } from '#shared/html.ts';
 import { message } from '#content/platform/runtime.ts';
 import { packLibrary } from '#content/packs/index.ts';
+import { addFavoriteStars } from '#content/favorites/stars.ts';
 import { PAGE_NAMES, SETTINGS_PAGES, type SettingsPage } from './address.ts';
 import { buildAnalysisPage } from './analysis-page.ts';
 import { buildAnimationsCard } from './animations-card.ts';
@@ -96,6 +97,7 @@ export function buildSection(): SettingsSection {
     queryOne(element, `.ln-ext-settings__page[data-ln-ext-page='${page}']`, HTMLElement)?.append(
       ...pages[page],
     );
+  addFavoriteStars(element);
   // The controls wait for the stored settings, rather than flip from the defaults to them.
   const showPending = (): void => setData(element, 'lnExtPending', settingsRead() ? null : '');
   showPending();

@@ -1,0 +1,76 @@
+/* ---- The settings' favorite stars (content/favorites/stars.ts) --- */
+
+/* A card's title and its star share a line. */
+.ln-ext-setting__head {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-bottom: 3px;
+}
+
+.ln-ext-setting__head > .ln-ext-setting__title {
+  min-width: 0;
+  margin: 0 !important;
+}
+
+/* Shown over its card, and for good once pinned, in yellow, filled. */
+.ln-ext-fav-star {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  margin: -4px 0;
+  padding: 0;
+  border: none;
+  border-radius: 999px;
+  background: none;
+  color: var(--ln-ext-text-dim);
+  cursor: pointer;
+  opacity: 0;
+  transition:
+    opacity 0.15s,
+    color 0.15s,
+    background-color 0.15s !important;
+}
+
+.ln-ext-fav-star .ln-ext-hi {
+  width: 17px;
+  height: 17px;
+  transition: scale 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
+}
+
+.ln-ext-setting:hover .ln-ext-fav-star,
+.ln-ext-fav-star:focus-visible,
+.ln-ext-fav-star[data-ln-ext-pinned] {
+  opacity: 1;
+}
+
+.ln-ext-fav-star:hover {
+  background: var(--ln-ext-lift-8);
+  color: var(--ln-ext-text-strong);
+}
+
+.ln-ext-fav-star:active .ln-ext-hi {
+  scale: 0.8;
+}
+
+.ln-ext-fav-star:focus-visible {
+  outline: 2px solid var(--ln-ext-accent);
+  outline-offset: 1px;
+}
+
+.ln-ext-fav-star[data-ln-ext-pinned] {
+  color: var(--ln-ext-yellow);
+}
+
+.ln-ext-fav-star[data-ln-ext-pinned] path {
+  fill: currentColor;
+}
+
+/* No hover on a touch screen: the star shows on every card. */
+@media (hover: none) {
+  .ln-ext-fav-star {
+    opacity: 1;
+  }
+}

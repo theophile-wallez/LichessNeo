@@ -58,6 +58,10 @@ const WIN_COLOR_NAMES: Readonly<Record<WinColor, string>> = {
   accent: 'winColorAccent',
 };
 
+/** The intros by their names, "No animation" first: the user menu's favorite lists them. */
+export const introChoices = (): { value: IntroKind; label: string }[] =>
+  INTRO_KINDS.map(kind => ({ value: kind, label: message(INTRO_NAMES[kind]) }));
+
 export const OPTION = '.ln-ext-intro-option';
 const RESULTS_TITLE = 'ln-ext-setting-endResults';
 const WIN_COLOR_TITLE = 'ln-ext-setting-endWinColor';

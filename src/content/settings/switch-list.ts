@@ -5,7 +5,9 @@ import { currentSettings, onSettings, saveSetting, type Settings } from './setti
 // A list of the settings' cards, one per setting with a switch. A new switch is
 // a boolean field of the schema (settings.ts) and a row in a list.
 
-type Toggle = { [K in keyof Settings]: Settings[K] extends boolean ? K : never }[keyof Settings];
+export type Toggle = {
+  [K in keyof Settings]: Settings[K] extends boolean ? K : never;
+}[keyof Settings];
 
 export interface SwitchRow {
   readonly key: Toggle;

@@ -8,7 +8,9 @@ import { buildCardList } from './switch-list.ts';
 // draws each option's icon, and the picked one's in its button
 // (`selectedcontent`); other browsers show the names alone.
 
-type Choice = { [K in keyof Settings]: Settings[K] extends string ? K : never }[keyof Settings];
+export type Choice = {
+  [K in keyof Settings]: Settings[K] extends string ? K : never;
+}[keyof Settings];
 
 export interface SelectOption<K extends Choice> {
   readonly value: Settings[K] & string;

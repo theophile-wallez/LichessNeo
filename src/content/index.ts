@@ -58,6 +58,7 @@ import { practiceSteps } from './practice/steps.ts';
 import { studyChapterBar } from './study/chapter-bar.ts';
 import { studyHead } from './study/head.ts';
 import { extensionSettings } from './settings/index.ts';
+import { favorites } from './favorites/index.ts';
 import { clockBar } from './clock-bar/index.ts';
 import { reviewRating } from './review-rating/index.ts';
 import { homeGames } from './pages/home-games/index.ts';
@@ -174,6 +175,7 @@ const FEATURES = [
   studyChapterBar,
   studyHead,
   extensionSettings,
+  favorites,
   homeHero,
   speedCards,
   homeGames,

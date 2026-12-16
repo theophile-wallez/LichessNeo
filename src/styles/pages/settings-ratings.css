@@ -1,6 +1,6 @@
 /* ---- The settings' Chess.com ratings (content/settings/chesscom-card.ts) --- */
 
-.ln-ext-setting[data-ln-ext-setting='chesscomRating'] {
+:is(.ln-ext-setting, .ln-ext-fav)[data-ln-ext-setting='chesscomRating'] {
   --ln-ext-setting-color: var(--ln-ext-orange);
   --ln-ext-setting-glyph: url('chrome-extension://__MSG_@@extension_id__/img/hugeicons/exchange-01.svg');
 }

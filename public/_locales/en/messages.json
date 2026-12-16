@@ -399,6 +399,26 @@
     "message": "Little sounds as you use the extension's controls, like the notches of Stockfish's level slider. Lichess's sounds and your pack's don't change.",
     "description": "What the interface sounds setting covers."
   },
+  "favoritesTitle": {
+    "message": "Favorites",
+    "description": "The heading of the user menu's section of the settings the user pinned there."
+  },
+  "favoritePin": {
+    "message": "Add to favorites",
+    "description": "The star on a settings card that pins the setting to the user menu."
+  },
+  "favoriteUnpin": {
+    "message": "Remove from favorites",
+    "description": "The star on a settings card already pinned to the user menu."
+  },
+  "favoriteGameIntro": {
+    "message": "Game intro",
+    "description": "A favorite in the user menu: the players' intro at a game's start."
+  },
+  "favoriteSidebarRating": {
+    "message": "Rating shown",
+    "description": "A favorite in the user menu: the rating the sidebar shows beside the player's name."
+  },
   "settingCoachMotion": {
     "message": "Animated coaches",
     "description": "The setting that plays the coaches as 3D mascots, or keeps them still pictures."

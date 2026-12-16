@@ -50,46 +50,47 @@ main.account[data-ln-ext-settings] > .page-menu__content:not(.ln-ext-settings) {
   box-shadow: inset 0 0 0 1px var(--ln-ext-card-border);
 }
 
-.ln-ext-setting[data-ln-ext-setting='uiSounds'] {
+/* Each card's tile, which its row among the user menu's favorites shares (dasher-favorites.css). */
+:is(.ln-ext-setting, .ln-ext-fav)[data-ln-ext-setting='uiSounds'] {
   --ln-ext-setting-glyph: url('chrome-extension://__MSG_@@extension_id__/img/hugeicons/volume-high.svg');
 }
 
-.ln-ext-setting[data-ln-ext-setting='coachMotion'] {
+:is(.ln-ext-setting, .ln-ext-fav)[data-ln-ext-setting='coachMotion'] {
   --ln-ext-setting-color: var(--ln-ext-purple);
   --ln-ext-setting-glyph: url('chrome-extension://__MSG_@@extension_id__/img/hugeicons/three-d-rotate.svg');
 }
 
-.ln-ext-setting[data-ln-ext-setting='analysisCoach'] {
+:is(.ln-ext-setting, .ln-ext-fav)[data-ln-ext-setting='analysisCoach'] {
   --ln-ext-setting-color: var(--ln-ext-orange);
   --ln-ext-setting-glyph: url('chrome-extension://__MSG_@@extension_id__/img/hugeicons/bubble-chat.svg');
 }
 
-.ln-ext-setting[data-ln-ext-setting='coachBoard'] {
+:is(.ln-ext-setting, .ln-ext-fav)[data-ln-ext-setting='coachBoard'] {
   --ln-ext-setting-color: var(--ln-ext-cyan);
   --ln-ext-setting-glyph: url('chrome-extension://__MSG_@@extension_id__/img/hugeicons/drawing-mode.svg');
 }
 
-.ln-ext-setting[data-ln-ext-setting='classStyle'] {
+:is(.ln-ext-setting, .ln-ext-fav)[data-ln-ext-setting='classStyle'] {
   --ln-ext-setting-color: var(--ln-ext-green);
   --ln-ext-setting-glyph: url('chrome-extension://__MSG_@@extension_id__/img/hugeicons/star.svg');
 }
 
-.ln-ext-setting[data-ln-ext-setting='reviewRating'] {
+:is(.ln-ext-setting, .ln-ext-fav)[data-ln-ext-setting='reviewRating'] {
   --ln-ext-setting-color: var(--ln-ext-yellow);
   --ln-ext-setting-glyph: url('chrome-extension://__MSG_@@extension_id__/img/hugeicons/medal-01.svg');
 }
 
-.ln-ext-setting[data-ln-ext-setting='sidebarRating'] {
+:is(.ln-ext-setting, .ln-ext-fav)[data-ln-ext-setting='sidebarRating'] {
   --ln-ext-setting-color: var(--ln-ext-green);
   --ln-ext-setting-glyph: url('chrome-extension://__MSG_@@extension_id__/img/hugeicons/ranking.svg');
 }
 
-.ln-ext-setting[data-ln-ext-setting='gameIntro'] {
+:is(.ln-ext-setting, .ln-ext-fav)[data-ln-ext-setting='gameIntro'] {
   --ln-ext-setting-color: var(--ln-ext-pink);
   --ln-ext-setting-glyph: url('chrome-extension://__MSG_@@extension_id__/img/hugeicons/sparkles.svg');
 }
 
-.ln-ext-setting[data-ln-ext-setting='ratingStakes'] {
+:is(.ln-ext-setting, .ln-ext-fav)[data-ln-ext-setting='ratingStakes'] {
   --ln-ext-setting-color: var(--ln-ext-green);
   --ln-ext-setting-glyph: url('chrome-extension://__MSG_@@extension_id__/img/hugeicons/chart-increase.svg');
 }

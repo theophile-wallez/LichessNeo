@@ -302,6 +302,21 @@
   "settingUiSoundsBody": {
     "message": "Les petits sons des commandes de l’extension, comme les crans du curseur de niveau de Stockfish. Les sons de Lichess et de votre pack ne changent pas."
   },
+  "favoritesTitle": {
+    "message": "Favoris"
+  },
+  "favoritePin": {
+    "message": "Ajouter aux favoris"
+  },
+  "favoriteUnpin": {
+    "message": "Retirer des favoris"
+  },
+  "favoriteGameIntro": {
+    "message": "Intro de partie"
+  },
+  "favoriteSidebarRating": {
+    "message": "Classement affiché"
+  },
   "settingCoachMotion": {
     "message": "Coachs animés"
   },

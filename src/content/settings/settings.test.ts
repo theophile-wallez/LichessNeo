@@ -83,6 +83,21 @@ describe('the settings', () => {
     expect(parseSettings({ navigation: 'bottom' }).navigation).toBe('rail');
   });
 
+  it('pin no favorite at first, but the Chess.com ratings for those who have them on', () => {
+    expect(parseSettings({}).favoriteSettings).toEqual([]);
+    expect(parseSettings({ chesscomRating: true }).favoriteSettings).toEqual(['chesscomRating']);
+    // Once saved, the list is the user's, even empty.
+    expect(parseSettings({ chesscomRating: true, favoriteSettings: [] }).favoriteSettings).toEqual(
+      [],
+    );
+  });
+
+  it('keep the favorites in their order, dropping one no longer offered rather than all', () => {
+    const favoriteSettings = ['gameIntro', 'navigation', 'uiSounds', 'gameIntro'];
+    expect(parseSettings({ favoriteSettings }).favoriteSettings).toEqual(['gameIntro', 'uiSounds']);
+    expect(parseSettings({ favoriteSettings: 'uiSounds' }).favoriteSettings).toEqual([]);
+  });
+
   it('count as read in a script the extension left behind, which can’t read them', () => {
     expect(settingsRead()).toBe(true);
   });

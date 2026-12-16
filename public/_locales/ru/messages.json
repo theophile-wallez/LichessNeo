@@ -302,6 +302,21 @@
   "settingUiSoundsBody": {
     "message": "Небольшие звуки при работе с элементами расширения, например щелчки ползунка уровня Stockfish. Звуки Lichess и вашего набора не меняются."
   },
+  "favoritesTitle": {
+    "message": "Избранное"
+  },
+  "favoritePin": {
+    "message": "Добавить в избранное"
+  },
+  "favoriteUnpin": {
+    "message": "Убрать из избранного"
+  },
+  "favoriteGameIntro": {
+    "message": "Заставка партии"
+  },
+  "favoriteSidebarRating": {
+    "message": "Показываемый рейтинг"
+  },
   "settingCoachMotion": {
     "message": "Анимированные тренеры"
   },

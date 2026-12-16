@@ -15,6 +15,7 @@ import { DEFAULT_WIN_COLOR, WinColorSchema } from '#content/board-wave/win-color
 import { CardPicksSchema } from '#content/pages/speed-cards/picks.ts';
 import { ChatRepliesSchema, DEFAULT_REPLIES } from '#content/game/chat-replies.ts';
 import { DEFAULT_REVIEW_ENGINE, ReviewEngineSchema } from '#shared/review-engine/options.ts';
+import { FavoritesSchema, type FavoriteKey } from '#content/favorites/keys.ts';
 
 // The extension's settings (the account page's Lichess Neo section),
 // kept in chrome.storage.sync so they follow the user to their other
@@ -78,6 +79,8 @@ const SettingsFields = z.object({
   reviewEngine: z.catch(ReviewEngineSchema, DEFAULT_REVIEW_ENGINE),
   /** The themes the user made. Unreadable, they're dropped rather than every setting. */
   customThemes: z.catch(z.array(CustomThemeSchema).check(z.maxLength(MAX_CUSTOM_THEMES)), []),
+  /** The settings pinned to the user menu (content/favorites). */
+  favoriteSettings: FavoritesSchema,
 });
 
 type Fields = z.infer<typeof SettingsFields>;
@@ -89,7 +92,15 @@ const withDefaultNavigation = (settings: Fields): Fields =>
     ? settings
     : { ...settings, navigation: DEFAULT_NAVIGATION };
 
-export const SettingsSchema = z.pipe(SettingsFields, z.transform(withDefaultNavigation));
+// Before the favorites, the Chess.com ratings were the switch users asked to reach from the
+// menu (issue #63): those who have them on find it pinned.
+const withDefaults = (fields: Fields) => {
+  const settings = withDefaultNavigation(fields);
+  const seeded: FavoriteKey[] = settings.chesscomRating ? ['chesscomRating'] : [];
+  return { ...settings, favoriteSettings: settings.favoriteSettings ?? seeded };
+};
+
+export const SettingsSchema = z.pipe(SettingsFields, z.transform(withDefaults));
 
 export type Settings = z.infer<typeof SettingsSchema>;
 

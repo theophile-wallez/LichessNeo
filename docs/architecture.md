@@ -221,6 +221,9 @@ so the logic can be unit-tested without a page.
   open where their cards went. Kept in `chrome.storage.sync`, but the
   coach's (the home's own too), the avatar's and the name's picks in
   localStorage, where the page world reads them.
+- `favorites`: the settings pinned with the star on their settings card, in
+  the user menu over its sub-menus (five rows and a half, then they scroll),
+  each in a view of its own (`views.ts`): a switch, or a menu of its choices.
 - `colors`: the color themes, one picked for each of Lichess's schemes.
 - `sidebar`: the Donate item, its folding to icons, and its shape (the
   settings' pick: unfolded, its sections folding open on a click and kept so,

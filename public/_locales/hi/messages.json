@@ -302,6 +302,21 @@
   "settingUiSoundsBody": {
     "message": "एक्सटेंशन के नियंत्रणों का उपयोग करते समय छोटी ध्वनियाँ, जैसे Stockfish के स्तर स्लाइडर की खट-खट। Lichess की ध्वनियाँ और आपके पैक की ध्वनियाँ नहीं बदलतीं।"
   },
+  "favoritesTitle": {
+    "message": "पसंदीदा"
+  },
+  "favoritePin": {
+    "message": "पसंदीदा में जोड़ें"
+  },
+  "favoriteUnpin": {
+    "message": "पसंदीदा से हटाएँ"
+  },
+  "favoriteGameIntro": {
+    "message": "खेल का परिचय"
+  },
+  "favoriteSidebarRating": {
+    "message": "दिखाई गई रेटिंग"
+  },
   "settingCoachMotion": {
     "message": "एनिमेटेड कोच"
   },
