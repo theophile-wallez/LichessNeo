@@ -12,7 +12,7 @@ beforeEach(() => {
     runtime: { id: 'test', getURL: (path: string) => `chrome-extension://test/${path}` },
     storage: {
       sync: {
-        get: (key: string) => Promise.resolve({ [key]: synced.get(key) }),
+        get: () => Promise.resolve(Object.fromEntries(synced)),
         set: (items: Record<string, unknown>) => {
           for (const [key, value] of Object.entries(items)) synced.set(key, value);
           return Promise.resolve();

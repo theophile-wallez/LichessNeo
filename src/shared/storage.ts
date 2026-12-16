@@ -88,6 +88,7 @@ export const StorageKey = {
   reviewEngineSpeed: prefixed('review-engine-speed'),
   // The extension's settings, in chrome.storage.sync rather than the page's (content/settings).
   settings: prefixed('settings'),
+  settingsOverflow: prefixed('settings-overflow'),
   // The picked color themes' palettes, kept here too to be drawn from document_start (content/colors).
   palettes: prefixed('palettes'),
   // The game move list's tag names last seen, when Lichess renamed them (content/round-tags).

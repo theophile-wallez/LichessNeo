@@ -218,8 +218,10 @@ so the logic can be unit-tested without a page.
   GitHub and a review on the store the extension came from, the other store a
   quieter link). A control waits for the stored settings, and a change is
   saved over them, never over the defaults. The links of pages since merged
-  open where their cards went. The settings share one `chrome.storage.sync`
-  item, compressed only past its 8 KiB limit (`synced.ts`). A failed save
+  open where their cards went. The settings stay readable by older versions:
+  past `chrome.storage.sync`'s 8 KiB per item, replies or custom themes go
+  compressed in a second item. A whole item compressed by 0.2.546 is split
+  on read (`synced.ts`). A failed save
   restores the last saved picks and shows a toast. The coach's (the home's
   own too), the avatar's and the name's picks live in localStorage, where
   the page world reads them. A restore checks the pack images before writing

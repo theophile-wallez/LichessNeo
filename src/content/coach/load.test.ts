@@ -11,8 +11,8 @@ beforeEach(() => {
     runtime: { id: 'test', getURL },
     storage: {
       sync: {
-        get: (key: string) =>
-          new Promise(resolve => (answer = settings => resolve({ [key]: settings }))),
+        get: () =>
+          new Promise(resolve => (answer = settings => resolve({ 'ln-ext-settings': settings }))),
         set: () => Promise.resolve(),
       },
       onChanged: { addListener: () => {} },

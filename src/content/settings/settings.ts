@@ -1,6 +1,5 @@
 import { z } from 'zod/mini';
 import { HiddenDrawingsSchema } from '#shared/coach-drawings.ts';
-import { StorageKey } from '#shared/storage.ts';
 import { isConnected, onSyncedChange, readSynced, writeSynced } from '#content/platform/runtime.ts';
 import { CustomThemeSchema, DEFAULT_THEME, ThemePicksSchema } from '#content/colors/themes.ts';
 import { RatingPickSchema } from '#content/sidebar/top-rating.ts';
@@ -16,7 +15,7 @@ import { CardPicksSchema } from '#content/pages/speed-cards/picks.ts';
 import { ChatRepliesSchema, DEFAULT_REPLIES } from '#content/game/chat-replies.ts';
 import { DEFAULT_REVIEW_ENGINE, ReviewEngineSchema } from '#shared/review-engine/options.ts';
 import { FavoritesSchema, type FavoriteKey } from '#content/favorites/keys.ts';
-import { syncValue, unpackSettings } from './synced.ts';
+import { SYNC_KEYS, syncItems, unpackSettings } from './synced.ts';
 
 // The extension's settings (the account page's Lichess Neo section),
 // kept in chrome.storage.sync so they follow the user to their other
@@ -109,7 +108,7 @@ const DEFAULTS: Settings = SettingsSchema.parse({});
 
 /** The stored settings; the defaults for any that's missing or unreadable. */
 export function parseSettings(value: unknown): Settings {
-  return SettingsSchema.safeParse(unpackSettings(value)).data ?? DEFAULTS;
+  return SettingsSchema.safeParse(value).data ?? DEFAULTS;
 }
 
 let current: Settings = DEFAULTS;
@@ -128,15 +127,41 @@ function update(next: Settings): void {
   for (const listener of listeners) listener(next);
 }
 
+let synced: Record<string, unknown> = {};
+let pending: Record<string, unknown> | undefined;
+
+// A quota failure must not prevent the user from reading or exporting the original.
+async function migrateSettings(settings: Settings): Promise<void> {
+  try {
+    await writeSynced(syncItems(settings));
+  } catch (error) {
+    console.warn('[LichessNeo] settings not migrated', error);
+    saveFailed();
+  }
+}
+
+function accept(items: Record<string, unknown>): void {
+  synced = items;
+  const { fields, migrate } = unpackSettings(items);
+  saved = migrate ? SettingsSchema.parse(fields) : parseSettings(fields);
+  readOk = true;
+  update(saved);
+  if (migrate && current === saved) void migrateSettings(saved);
+}
+
 // A failed read leaves the defaults without telling the settings' listeners: what keeps a
 // copy of them (the nav's, the coach's) keeps the one it has.
 async function readSettings(): Promise<boolean> {
   try {
-    saved = parseSettings(await readSynced(StorageKey.settings));
-    update(saved);
-    readOk = true;
+    pending = {};
+    const items = await readSynced(SYNC_KEYS);
+    Object.assign(items, pending);
+    // A migration can immediately notify us of the new overflow item.
+    pending = undefined;
+    accept(items);
     return true;
   } catch (error) {
+    pending = undefined;
     console.warn('[LichessNeo] settings unread', error);
     return false;
   } finally {
@@ -150,16 +175,23 @@ function load(): void {
   if (loaded || !isConnected()) return;
   loaded = true;
   reading = readSettings();
-  onSyncedChange(StorageKey.settings, value => {
+  onSyncedChange(SYNC_KEYS, changes => {
+    if (pending) {
+      Object.assign(pending, changes);
+      return;
+    }
+    // After a failed read, a single changed key isn't a complete snapshot.
+    if (!readOk) {
+      reading = readSettings();
+      return;
+    }
     try {
-      saved = parseSettings(value);
+      accept(Object.assign(synced, changes));
     } catch (error) {
       console.warn('[LichessNeo] settings unread', error);
       readOk = false;
       reading = Promise.resolve(false);
-      return;
     }
-    update(saved);
   });
 }
 
@@ -214,7 +246,7 @@ export async function updateSettings(change: (settings: Settings) => Settings): 
   const next = SettingsSchema.parse(changed);
   update(next);
   try {
-    await writeSynced(StorageKey.settings, syncValue(next));
+    await writeSynced(syncItems(next));
     saved = next;
   } catch (error) {
     console.warn('[LichessNeo] settings not saved', error);

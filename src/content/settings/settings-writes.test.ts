@@ -14,9 +14,9 @@ beforeEach(() => {
     runtime: { id: 'test' },
     storage: {
       sync: {
-        get: (key: string) =>
+        get: () =>
           new Promise((resolve, reject) =>
-            reads.push({ resolve: () => resolve({ [key]: synced.get(key) }), reject }),
+            reads.push({ resolve: () => resolve(Object.fromEntries(synced)), reject }),
           ),
         set: (items: Record<string, unknown>) => {
           for (const [key, value] of Object.entries(items)) synced.set(key, value);
@@ -35,8 +35,8 @@ afterEach(() => {
 
 const settingsModule = () => import('./settings.ts');
 const stored = (): unknown => synced.get('ln-ext-settings');
-const size = (value: unknown): number =>
-  new TextEncoder().encode(StorageKey.settings + JSON.stringify(value)).length;
+const size = (key: string, value: unknown): number =>
+  new TextEncoder().encode(key + JSON.stringify(value)).length;
 
 /** Answers the oldest read waiting, or fails it. */
 async function answer(failed = false): Promise<void> {
@@ -60,8 +60,8 @@ describe('the settings’ writes', () => {
     const replies = Array.from({ length: 10 }, (_, i) => String(i).padStart(140, '界'));
     const chatReplies = { start: replies.slice(0, 5), end: replies.slice(5) };
     await updateSettings(settings => ({ ...settings, customThemes, chatReplies }));
-    expect(size(currentSettings())).toBeGreaterThan(8192);
-    expect(size(stored())).toBeLessThanOrEqual(8192);
+    expect(size(StorageKey.settings, currentSettings())).toBeGreaterThan(8192);
+    for (const [key, value] of synced) expect(size(key, value)).toBeLessThanOrEqual(8192);
     vi.resetModules();
     const reloaded = await settingsModule();
     reloaded.currentSettings();

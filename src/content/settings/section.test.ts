@@ -33,9 +33,9 @@ beforeEach(() => {
     runtime: { id: 'test', getURL: (path: string) => `chrome-extension://test/${path}` },
     storage: {
       sync: {
-        get: (key: string) =>
+        get: () =>
           new Promise(resolve => {
-            answers.push(() => resolve({ [key]: undefined }));
+            answers.push(() => resolve({}));
           }),
         set: () => Promise.resolve(),
       },

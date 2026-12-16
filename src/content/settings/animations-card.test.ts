@@ -21,7 +21,7 @@ beforeEach(() => {
     runtime: { id: 'test' },
     storage: {
       sync: {
-        get: (key: string) => Promise.resolve({ [key]: synced.get(key) }),
+        get: () => Promise.resolve(Object.fromEntries(synced)),
         set: (items: Record<string, unknown>) => {
           for (const [key, value] of Object.entries(items)) synced.set(key, value);
           return Promise.resolve();

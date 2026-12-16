@@ -6,7 +6,7 @@ import { notifyPackChange } from '#content/packs/library.ts';
 import { deletePack, readPacks, writePack } from '#content/packs/store.ts';
 import { BACKED_UP_KEYS, type Backup, KEPT_UNLESS_BACKED_UP, makeBackup } from './backup-file.ts';
 import { parseSettings } from './settings.ts';
-import { syncValue } from './synced.ts';
+import { SYNC_KEYS, syncItems, unpackSettings } from './synced.ts';
 
 /** A backup of everything kept now. Throws if a storage can't be read. */
 export async function createBackup(): Promise<Backup> {
@@ -16,7 +16,7 @@ export async function createBackup(): Promise<Backup> {
     if (value !== null) stored[key] = value;
   }
   // Memory holds the defaults until the storage answers.
-  const settings = parseSettings(await readSynced(StorageKey.settings));
+  const settings = parseSettings(unpackSettings(await readSynced(SYNC_KEYS)).fields);
   const packs = await readPacks();
   return makeBackup({
     settings,
@@ -62,12 +62,12 @@ async function restorePacks(packs: Backup['packs'], undo: Undo[]): Promise<void>
 
 /** The three stores can't share a transaction. Undo completed writes if a later one fails. */
 export async function restoreBackup(backup: Backup): Promise<void> {
-  const synced = syncValue(backup.settings);
+  const synced = syncItems(backup.settings);
   const undo: Undo[] = [];
   try {
     await restorePacks(backup.packs, undo);
     restorePicks(backup.stored, undo);
-    await writeSynced(StorageKey.settings, synced);
+    await writeSynced(synced);
   } catch (error) {
     for (const revert of undo.toReversed()) {
       try {

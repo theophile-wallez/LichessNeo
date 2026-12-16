@@ -24,7 +24,7 @@ beforeEach(() => {
     runtime: { id: 'test' },
     storage: {
       sync: {
-        get: (key: string) => Promise.resolve({ [key]: stored }),
+        get: () => Promise.resolve({ 'ln-ext-settings': stored }),
         set: (items: Record<string, unknown>) => {
           stored = Object.values(items)[0];
           writes.push(stored);

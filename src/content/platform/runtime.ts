@@ -35,19 +35,26 @@ export function message(name: string, ...substitutions: string[]): string {
   return bundledMessage(language, name, substitutions);
 }
 
-/** A value of the browser's synced storage, which follows the user to their other browsers. */
-export async function readSynced(key: string): Promise<unknown> {
-  const items: Record<string, unknown> = await chrome.storage.sync.get(key);
-  return items[key];
+/** Read related items together so a save can't fall between two reads. */
+export async function readSynced(keys: string[]): Promise<Record<string, unknown>> {
+  return chrome.storage.sync.get(keys);
 }
 
-export const writeSynced = (key: string, value: unknown): Promise<void> =>
-  chrome.storage.sync.set({ [key]: value });
+export const writeSynced = (items: Record<string, unknown>): Promise<void> =>
+  chrome.storage.sync.set(items);
 
-/** Calls `listener` with the new value whenever `key` changes, here or in another tab. */
-export function onSyncedChange(key: string, listener: (value: unknown) => void): void {
+/** A single save may change several keys, or only one of them. */
+export function onSyncedChange(
+  keys: string[],
+  listener: (items: Record<string, unknown>) => void,
+): void {
   chrome.storage.onChanged.addListener((changes, area) => {
-    const change = changes[key];
-    if (area === 'sync' && change) listener(change.newValue);
+    if (area !== 'sync') return;
+    const items: Record<string, unknown> = {};
+    for (const key of keys) {
+      const change = changes[key];
+      if (change) items[key] = change.newValue;
+    }
+    if (Object.keys(items).length) listener(items);
   });
 }

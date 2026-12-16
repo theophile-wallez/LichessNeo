@@ -93,7 +93,7 @@ describe('the coach', () => {
     vi.stubGlobal('chrome', {
       runtime: { id: 'test' },
       storage: {
-        sync: { get: (key: string) => Promise.resolve({ [key]: {} }) },
+        sync: { get: () => Promise.resolve({}) },
         onChanged: { addListener: () => {} },
       },
     });
@@ -122,8 +122,8 @@ describe('the coach', () => {
       runtime: { id: 'test' },
       storage: {
         sync: {
-          get: (key: string) =>
-            new Promise(resolve => (answer = settings => resolve({ [key]: settings }))),
+          get: () =>
+            new Promise(resolve => (answer = settings => resolve({ 'ln-ext-settings': settings }))),
         },
         onChanged: { addListener: () => {} },
       },
@@ -147,8 +147,10 @@ describe('the coach', () => {
       runtime: { id: 'test' },
       storage: {
         sync: {
-          get: (key: string) =>
-            Promise.resolve({ [key]: { coachBoard: false, coachDrawingsHidden: ['pins'] } }),
+          get: () =>
+            Promise.resolve({
+              'ln-ext-settings': { coachBoard: false, coachDrawingsHidden: ['pins'] },
+            }),
         },
         onChanged: { addListener: () => {} },
       },
@@ -169,7 +171,7 @@ describe('the coach', () => {
       runtime: { id: 'test' },
       storage: {
         sync: {
-          get: (key: string) => Promise.resolve({ [key]: stored }),
+          get: () => Promise.resolve({ 'ln-ext-settings': stored }),
           set: (items: Record<string, unknown>) => {
             stored = Object.values(items)[0];
             return Promise.resolve();
