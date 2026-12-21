@@ -1,6 +1,7 @@
 /* Board editor (/editor): the board between its spare pieces, each in line with its file, and
  * one panel on the right with the engine, the tools, the position's settings, then the FEN and
- * URL. From 1020px the page never scrolls; below it the panel goes under the board. */
+ * URL. From 1020px the page never scrolls; below it the panel goes under the board. A study's
+ * editor, in a dialog, has its own (embed.css). */
 
 /* ---- Desktop --- */
 
@@ -11,7 +12,7 @@
     overflow: hidden !important;
   }
 
-  .board-editor {
+  main > .board-editor {
     --ln-ext-gap: 24px;
     --ln-ext-panel-w: 360px;
     --ln-ext-coords-off: calc(1.2 * var(--ln-ext-coords-size, 13px) + 8px);
@@ -58,32 +59,32 @@
   }
 
   /* Coordinates inside the board, the user's pick (board/coordinates.css): no strip for them. */
-  html[data-ln-ext-prefs~='coords-in'] .board-editor {
+  html[data-ln-ext-prefs~='coords-in'] main > .board-editor {
     --ln-ext-coords-off: 0px;
   }
 
   /* A 3D board is less tall than wide (board/pieces.css): squared, its squares and pieces
    * stretched apart. At its area's foot, it leaves what it doesn't fill to its pieces' heads,
    * as much as they stand above it with the row's 8px. */
-  .board-editor .main-board {
+  main > .board-editor .main-board {
     align-self: end;
     width: var(--ln-ext-board) !important;
     height: calc(var(--ln-ext-board) * var(--ln-ext-board-ratio, 1)) !important;
   }
 
-  .board-editor .spare {
+  main > .board-editor .spare {
     width: var(--ln-ext-board) !important;
   }
 
-  .board-editor .spare-top {
+  main > .board-editor .spare-top {
     align-self: start;
   }
 
-  .board-editor .spare-bottom {
+  main > .board-editor .spare-bottom {
     align-self: end;
   }
 
-  .board-editor .board-editor__tools {
+  main > .board-editor .board-editor__tools {
     align-self: stretch !important;
     width: auto !important;
     min-height: 0;
@@ -93,7 +94,7 @@
   }
 
   /* Down to the panel's foot, its fields at the bottom, so a smaller board leaves no gap. */
-  .board-editor .copyables {
+  main > .board-editor .copyables {
     align-self: stretch;
     justify-content: flex-end;
     width: auto !important;
@@ -102,7 +103,7 @@
 
 /* A small window: a narrower panel, so the board keeps its room. */
 @media (min-width: 1020px) and (max-width: 1259.98px) {
-  .board-editor {
+  main > .board-editor {
     --ln-ext-panel-w: 300px;
     --ln-ext-gap: 18px;
   }
@@ -112,7 +113,7 @@
 
 /* One column that scrolls: the board between its spare pieces, then the panel. */
 @media (max-width: 1019.98px) {
-  .board-editor {
+  main > .board-editor {
     --ln-ext-board: round(down, min(100vw - 16px, 640px), 8px);
     --ln-ext-spare-h: calc(var(--ln-ext-board) / 8);
 
@@ -133,20 +134,20 @@
 
   /* A 3D board's height, and room over it for its pieces' heads (board/pieces.css), less the
    * row's gap. */
-  .board-editor .main-board {
+  main > .board-editor .main-board {
     width: var(--ln-ext-board) !important;
     height: calc(var(--ln-ext-board) * var(--ln-ext-board-ratio, 1)) !important;
     margin-top: max(0px, var(--ln-ext-board) * var(--ln-ext-board-rise, 0) - 8px) !important;
   }
 
-  .board-editor .spare,
-  .board-editor .board-editor__tools,
-  .board-editor .copyables {
+  main > .board-editor .spare,
+  main > .board-editor .board-editor__tools,
+  main > .board-editor .copyables {
     width: auto !important;
     margin: 0 !important;
   }
 
-  .board-editor .board-editor__tools {
+  main > .board-editor .board-editor__tools {
     margin-top: 8px !important;
   }
 }

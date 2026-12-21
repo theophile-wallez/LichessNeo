@@ -20,8 +20,8 @@ function board(dimension: 'is2d' | 'is3d', width: number): CSSStyleDeclaration {
   );
   document.head.replaceChildren(style);
   document.body.innerHTML =
-    `<div id="main-wrap" class="${dimension}"><main class="board-editor">` +
-    '<div class="main-board"></div></main></div>';
+    `<div id="main-wrap" class="${dimension}"><main id="board-editor"><div class="board-editor">` +
+    '<div class="main-board"></div></div></main></div>';
   const element = queryOne(document, '.main-board', HTMLElement);
   if (!element) throw new Error('no board');
   return getComputedStyle(element);

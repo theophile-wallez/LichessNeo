@@ -1,0 +1,50 @@
+/* ---- In a study --- */
+
+/* The editor a study's new chapter embeds in its dialog (lila's chapterNewForm.ts), with no
+ * engine nor FEN: Lichess's grid, the board beside the tools, sized to the dialog. The page's
+ * layout (layout.css) sizes from the window and pushed the tools off the screen here. */
+.board-editor-wrap > .board-editor {
+  /* The dialog's padding and the tools' column across, its form's other fields down. */
+  --ln-ext-board: round(
+    down,
+    clamp(200px, min(100vw - 64px - 16px - 240px, (94dvh - 300px) * 0.8), 400px),
+    8px
+  );
+  --ln-ext-spare-h: calc(var(--ln-ext-board) / 8);
+
+  grid-template-columns: var(--ln-ext-board) 16px 240px;
+  justify-content: center;
+}
+
+.board-editor-wrap > .board-editor .spare {
+  width: var(--ln-ext-board);
+}
+
+.board-editor-wrap > .board-editor .spare-top {
+  margin-bottom: 8px !important;
+}
+
+.board-editor-wrap > .board-editor .spare-bottom {
+  margin-top: 8px !important;
+}
+
+/* A whole card: no engine over it, no FEN under it (panel.css). */
+.board-editor-wrap > .board-editor .board-editor__tools {
+  padding: 16px !important;
+  border-bottom: 1px solid var(--ln-ext-card-border);
+  border-radius: 12px;
+  text-align: start;
+}
+
+/* A phone: Lichess's one column, the board as wide as the dialog leaves. */
+@media (max-width: 576px) {
+  .board-editor-wrap > .board-editor {
+    --ln-ext-board: round(down, min(100vw - 80px, 400px), 8px);
+
+    grid-template-columns: var(--ln-ext-board);
+  }
+
+  .board-editor-wrap > .board-editor .board-editor__tools {
+    margin-top: 8px;
+  }
+}
