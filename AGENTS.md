@@ -121,6 +121,16 @@ back. `pnpm check` enforces much of what follows; the rest is on you.
   (`#shared/testing/numbers.ts`): `Math.exp` and `Math.log` differ in the
   last bit between macOS and Linux.
 - No fixed real-time sleeps in tests: wait for the thing you need.
+- A test that depends on the machine (its locale, its time zone, its Node)
+  rather than on the code is broken: pin what it reads (`<html lang>` for
+  `Intl`, as `pageLocale()` falls back to the machine's locale), and run the
+  Node `.nvmrc` names (`fnm exec --using .nvmrc pnpm …` in a shell that
+  doesn't switch on `cd`; `vitest.config.ts` refuses an older one).
+- **A broken check is yours to fix, even one you didn't break.** A test, a
+  lint or a type error that fails on `main` before your change is not
+  "unrelated": find why, fix it in its own commit (shipped with yours or
+  before it), and say so in your summary. Only a fix that needs the user's
+  call (a behavior change, a product choice) waits, and then you ask.
 
 **Docs**
 

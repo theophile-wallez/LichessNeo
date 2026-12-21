@@ -7,14 +7,17 @@ import { SIMUL_FORM } from '#shared/testing/simul-form.ts';
 const getMessage = (name: string, substitutions: string[] = []): string =>
   [name, ...substitutions].join(' ');
 
+// An English Lichess: without its lang, Intl speaks the machine's locale ("30 s" under LANG=C).
 beforeEach(() => {
   vi.resetModules();
   vi.stubGlobal('chrome', { i18n: { getMessage } });
+  document.documentElement.lang = 'en';
 });
 
 afterEach(() => {
   vi.unstubAllGlobals();
   document.body.innerHTML = '';
+  document.documentElement.lang = '';
 });
 
 async function start(): Promise<HTMLFormElement> {

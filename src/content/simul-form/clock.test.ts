@@ -1,5 +1,14 @@
-import { describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { formatMinutes, formatSeconds, hostStart, hostTime, timeControl } from './clock.ts';
+
+// An English Lichess: without its lang, Intl speaks the machine's locale ("30 s" under LANG=C).
+beforeEach(() => {
+  document.documentElement.lang = 'en';
+});
+
+afterEach(() => {
+  document.documentElement.lang = '';
+});
 
 const CLOCK = { minutes: 20, increment: 60, hostExtra: 10, hostPerPlayer: 30 };
 
