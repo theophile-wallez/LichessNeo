@@ -28,8 +28,11 @@
   margin-top: 8px !important;
 }
 
-/* A whole card: no engine over it, no FEN under it (panel.css). */
+/* A whole card: no engine over it, no FEN under it (panel.css). As tall as what it holds, at
+ * the top of the board's row, where Lichess makes it the board's height. */
 .board-editor-wrap > .board-editor .board-editor__tools {
+  align-self: start !important;
+  height: auto !important;
   padding: 16px !important;
   border-bottom: 1px solid var(--ln-ext-card-border);
   border-radius: 12px;

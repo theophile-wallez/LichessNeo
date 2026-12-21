@@ -10,27 +10,38 @@ const STYLES = join(import.meta.dirname, '..');
 // happy-dom misreads some rules the formatter spreads over several lines.
 const oneLine = (css: string): string => css.replace(/\s+/g, ' ');
 
-/** The grid columns of the editor in `markup`, in a window `width` wide. */
-function columns(markup: string, width: number): string {
+/** `markup` under our editor's sheets, after `lichess`'s rules, in a window `width` wide. */
+function mount(markup: string, width: number, lichess = ''): void {
   Reflect.set(window, 'innerWidth', width);
   const style = document.createElement('style');
-  style.textContent = oneLine(readFileSync(join(STYLES, 'editor/index.css'), 'utf8')).replace(
-    /@import '\.\/([\w-]+\.css)';/g,
-    (_, file: string) => oneLine(readFileSync(join(STYLES, 'editor', file), 'utf8')),
-  );
+  style.textContent =
+    lichess +
+    oneLine(readFileSync(join(STYLES, 'editor/index.css'), 'utf8')).replace(
+      /@import '\.\/([\w-]+\.css)';/g,
+      (_, file: string) => oneLine(readFileSync(join(STYLES, 'editor', file), 'utf8')),
+    );
   document.head.replaceChildren(style);
   document.body.innerHTML = markup;
-  const editor = queryOne(document, '.board-editor', HTMLElement);
-  if (!editor) throw new Error('no editor');
-  return getComputedStyle(editor).gridTemplateColumns;
+}
+
+function computed(selector: string): CSSStyleDeclaration {
+  const element = queryOne(document, selector, HTMLElement);
+  if (!element) throw new Error(`no ${selector}`);
+  return getComputedStyle(element);
+}
+
+/** The grid columns of the editor in `markup`, in a window `width` wide. */
+function columns(markup: string, width: number): string {
+  mount(markup, width);
+  return computed('.board-editor').gridTemplateColumns;
 }
 
 const PAGE = '<main id="board-editor"><div class="board-editor"></div></main>';
 // lila's chapterNewForm.ts: the dialog mounts the editor in `.board-editor-wrap`.
 const STUDY =
   '<dialog open><div class="scrollable"><div class="dialog-content chapter-new study-modal">' +
-  '<form class="form3"><div class="board-editor-wrap"><div class="board-editor"></div></div>' +
-  '</form></div></div></dialog>';
+  '<form class="form3"><div class="board-editor-wrap"><div class="board-editor">' +
+  '<div class="board-editor__tools"></div></div></div></form></div></div></dialog>';
 
 afterEach(() => {
   Reflect.set(window, 'innerWidth', 1024);
@@ -49,5 +60,13 @@ describe('the editor in a study’s dialog', () => {
 
   it('leaves the /editor page its layout', () => {
     expect(columns(PAGE, 1440)).toMatch(/ 360px$/);
+  });
+
+  // Lichess's study sheet (ui/analyse/css/study/_editor.scss) made the card the board's height,
+  // empty under its last setting.
+  it('keeps its tools card as tall as what it holds', () => {
+    mount(STUDY, 1440, '.board-editor__tools { height: 100%; align-self: center; }');
+    const tools = computed('.board-editor__tools');
+    expect([tools.height, tools.alignSelf]).toEqual(['auto', 'start']);
   });
 });

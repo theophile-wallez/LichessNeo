@@ -205,6 +205,23 @@ describe('sliding tabs', () => {
     expect(bar.style.getPropertyValue('--ln-ext-tab-x')).toBe('90px');
   });
 
+  // Lichess's underline sat on a form of boxes: its sources are segments, as the game setup's.
+  it('draws a study’s new chapter’s sources as segments', () => {
+    document.body.innerHTML =
+      '<dialog open><div class="scrollable"><div class="dialog-content chapter-new study-modal">' +
+      '<form class="form3"><div class="tabs-horiz" role="tablist">' +
+      '<button class="init active" role="tab">Empty</button>' +
+      '<button class="pgn" role="tab">PGN</button></div></form></div></div></dialog>';
+    const [bar] = elements('.tabs-horiz');
+    const [empty, pgn] = elements('.tabs-horiz > button');
+    if (!bar || !empty || !pgn) throw new Error('no bar');
+    layOut(bar, () => ({ top: 0, left: 0, width: 200, height: 44 }));
+    layOut(empty, () => ({ top: 4, left: 4, width: 94, height: 36 }));
+    layOut(pgn, () => ({ top: 4, left: 102, width: 94, height: 36 }));
+    createTabBars().sync();
+    expect(bar.dataset.lnExtTabs).toBe('pill');
+  });
+
   it('slides to the choice the practice page picks', async () => {
     document.body.innerHTML =
       '<div id="ln-ext-review"><div class="ln-ext-seg" role="group">' +

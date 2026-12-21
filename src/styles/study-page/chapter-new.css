@@ -1,0 +1,257 @@
+/* ---- New chapter --- */
+
+/* A study's new chapter (lila's chapterNewForm.ts): the title on the close button's line, the
+ * five sources as a segmented control, the fields in one rhythm, a PGN's two imports as
+ * buttons under its box. Lichess centers the title over a form aligned to the left. */
+
+dialog .chapter-new.study-modal {
+  min-width: min(500px, 100vw - 40px) !important;
+  padding: 20px 24px 24px !important;
+  text-align: start;
+}
+
+dialog:has(> .scrollable > .chapter-new) button.close-button {
+  top: 20px !important;
+  right: 20px !important;
+}
+
+html[dir='rtl'] dialog:has(> .scrollable > .chapter-new) button.close-button {
+  right: auto !important;
+  left: 20px !important;
+}
+
+dialog .chapter-new.study-modal > h2 {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin: 0 40px 20px 0 !important;
+  font-size: 20px !important;
+  line-height: 32px;
+}
+
+/* The tour of the form, a quiet button beside the title. */
+dialog .chapter-new.study-modal > h2 > icon.help {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  margin: 0 !important;
+  border-radius: 6px;
+  color: var(--ln-ext-text-dim);
+  font-size: 18px !important;
+  line-height: 1;
+  opacity: 1 !important;
+  transition:
+    background-color 0.15s,
+    color 0.15s !important;
+}
+
+dialog .chapter-new.study-modal > h2 > icon.help::before {
+  vertical-align: baseline !important;
+}
+
+dialog .chapter-new.study-modal > h2 > icon.help:hover {
+  background: var(--ln-ext-lift-8);
+  color: var(--ln-ext-text-strong) !important;
+}
+
+/* The editor's tab has no title: the name's label takes the close button's line. */
+dialog .chapter-new.study-modal > form:first-child {
+  margin-top: 12px;
+}
+
+/* ---- Fields --- */
+
+dialog .chapter-new.study-modal .form-group {
+  margin-bottom: 20px !important;
+}
+
+dialog .chapter-new.study-modal .form-label {
+  display: block;
+  margin-bottom: 8px !important;
+  color: var(--ln-ext-text-dim);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+dialog .chapter-new.study-modal :is(input.form-control:not([type='file']), select.form-control) {
+  box-sizing: border-box;
+  height: 44px;
+  padding-inline: 14px !important;
+  border-radius: 8px !important;
+  font-size: 15px;
+}
+
+dialog .chapter-new.study-modal textarea.form-control {
+  box-sizing: border-box;
+  min-height: 128px;
+  padding: 12px 14px !important;
+  border-radius: 8px !important;
+  font-size: 15px;
+  line-height: 1.5;
+  resize: vertical;
+}
+
+/* Side by side, or one under the other once a half can't hold "Automatique" and its chevron. */
+dialog .chapter-new.study-modal .form-split {
+  column-gap: 16px;
+}
+
+dialog .chapter-new.study-modal .form-half {
+  flex: 1 1 180px;
+  min-width: 0;
+}
+
+/* ---- Sources --- */
+
+/* Empty, editor, URL, FEN, PGN: segments on a track, as the game setup's time controls.
+ * Lichess draws the bar anew on each pick, so the highlight lands without sliding. */
+dialog .chapter-new.study-modal > form > .tabs-horiz {
+  display: flex;
+  gap: 4px;
+  margin: 0 0 20px !important;
+  padding: 4px;
+  border: 1px solid var(--ln-ext-card-border) !important;
+  border-radius: 11px;
+  background: var(--ln-ext-neutral-1);
+}
+
+dialog .chapter-new.study-modal > form > .tabs-horiz > button {
+  flex: 1;
+  min-width: 0;
+  height: 36px;
+  margin: 0 !important;
+  padding: 0 8px !important;
+  overflow: hidden;
+  border: none !important;
+  border-radius: 7px;
+  background: transparent;
+  font-size: 14px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  transition:
+    background-color 0.15s,
+    color 0.15s !important;
+}
+
+@media (hover: hover) {
+  dialog .chapter-new.study-modal > form > .tabs-horiz > button:not(.active):hover {
+    background: var(--ln-ext-lift-4);
+  }
+}
+
+dialog .chapter-new.study-modal > form > .tabs-horiz > button.active {
+  background: var(--ln-ext-bg-raised) !important;
+  box-shadow: 0 1px 3px var(--ln-ext-shade-50);
+}
+
+dialog .chapter-new.study-modal > form > .tabs-horiz[data-ln-ext-tabs] > button.active {
+  background: transparent !important;
+  box-shadow: none;
+}
+
+/* A phone: each segment as wide as its word, so none is cut. */
+@media (max-width: 576px) {
+  dialog .chapter-new.study-modal > form > .tabs-horiz > button {
+    flex: 1 1 auto;
+    padding: 0 6px !important;
+    font-size: 13px;
+  }
+}
+
+/* ---- A PGN's imports --- */
+
+/* The current chapter's PGN and a file, side by side under the box, in our grey buttons.
+ * Contained, so the buttons' row doesn't widen the dialog. */
+dialog .chapter-new.study-modal .form-group:has(> #chapter-pgn) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  contain: inline-size;
+}
+
+dialog .chapter-new.study-modal #chapter-pgn {
+  flex: 1 0 100%;
+  margin-bottom: 4px;
+}
+
+dialog .chapter-new.study-modal :is(.import-from__chapter, .preview-in-editor) {
+  box-sizing: border-box;
+  height: 36px;
+  max-width: 100%;
+  margin: 0 !important;
+  padding: 0 14px !important;
+  border-radius: 7px;
+  background: var(--ln-ext-btn-grey);
+  box-shadow: var(--ln-ext-btn-grey-shadow);
+  color: var(--ln-ext-text-strong) !important;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+/* A block of text, so a long chapter's name ends in an ellipsis, with room left for the file's
+ * button beside it. */
+dialog .chapter-new.study-modal .import-from__chapter {
+  display: inline-block;
+  max-width: calc(100% - 122px);
+  overflow: hidden;
+  line-height: 36px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+dialog .chapter-new.study-modal .import-from__chapter::before {
+  content: '';
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  margin-inline-end: 8px;
+  vertical-align: -3px;
+  background: currentColor;
+  mask: url('chrome-extension://__MSG_@@extension_id__/img/hugeicons/file-import.svg') center /
+    contain no-repeat;
+}
+
+dialog .chapter-new.study-modal :is(.import-from__chapter, .preview-in-editor):hover {
+  background: var(--ln-ext-btn-grey-hover);
+}
+
+/* The file picker: its button alone, beside the import's. Lichess pastes the file into the box
+ * once picked, which says more than the file's name. */
+dialog .chapter-new.study-modal #chapter-pgn-file {
+  flex: none;
+  width: auto;
+  height: 36px;
+  padding: 0 !important;
+  border: none !important;
+  background: none !important;
+  font-size: 0;
+}
+
+dialog .chapter-new.study-modal #chapter-pgn-file::file-selector-button {
+  height: 36px;
+  margin-inline-end: 10px;
+  padding: 0 14px;
+  border-radius: 7px;
+}
+
+/* ---- A FEN's preview --- */
+
+dialog .chapter-new.study-modal .preview-in-editor {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  float: none !important;
+  margin-top: 8px !important;
+}
+
+dialog .chapter-new.study-modal .preview-in-editor > icon {
+  font-size: 16px;
+  line-height: 1;
+}
+
+dialog .chapter-new.study-modal .preview-in-editor > icon::before {
+  margin: 0 !important;
+}
