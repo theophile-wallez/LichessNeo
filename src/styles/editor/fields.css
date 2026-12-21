@@ -85,8 +85,10 @@
 
 /* ---- En passant --- */
 
+/* One row, as Lichess's wraps the menu under its label in a study's narrower tools. */
 .board-editor .enpassant {
   display: flex !important;
+  flex-wrap: nowrap !important;
   align-items: center;
   justify-content: space-between;
   gap: 10px;
@@ -96,7 +98,17 @@
   font-weight: 700;
 }
 
-.board-editor .enpassant select {
+/* A long label ("Droit de prise en passant") wraps, where Lichess's .metadata keeps it on one
+ * line and pushes the menu out of a study's tools. */
+.board-editor .enpassant label {
+  min-width: 0;
+  white-space: normal;
+}
+
+/* Lichess's `.board-editor__tools .metadata .enpassant select` sets 9ch, too narrow for the
+ * blank choice's label (content/pages/editor-tools.ts) beside the chevron. */
+.board-editor .board-editor__tools .metadata .enpassant select {
+  flex: none;
   width: 110px;
 }
 

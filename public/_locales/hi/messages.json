@@ -893,6 +893,9 @@
   "editorDeleteConfirm": {
     "message": "हटाने के लिए फिर से क्लिक करें"
   },
+  "boardEditorNoEnPassant": {
+    "message": "कोई नहीं"
+  },
   "editorShare": {
     "message": "कोड कॉपी करें"
   },

@@ -48,6 +48,21 @@ afterEach(() => {
   document.body.innerHTML = '';
 });
 
+describe('the en passant menu', () => {
+  // Lichess's width (lila's ui/editor/css/_tools.scss) cut its label and its chevron.
+  it('is wider than Lichess makes it', () => {
+    const lichess = document.createElement('style');
+    lichess.textContent = '.board-editor__tools .metadata .enpassant select { width: 9ch; }';
+    document.head.prepend(lichess);
+    document.body.innerHTML =
+      '<div class="board-editor"><div class="board-editor__tools"><div class="metadata">' +
+      '<div class="enpassant"><select><option value=""></option></select></div></div></div></div>';
+    const select = queryOne(document, 'select', HTMLSelectElement);
+    if (!select) throw new Error('no select');
+    expect(getComputedStyle(select).width).toBe('110px');
+  });
+});
+
 describe('the editor’s castling rights', () => {
   it('lay out a side’s name and its two rights on one row', () => {
     const table = queryOne(document, '.castling-table', HTMLElement);

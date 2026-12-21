@@ -1187,6 +1187,10 @@
     "message": "Click again to delete",
     "description": "The delete button, after a first click."
   },
+  "boardEditorNoEnPassant": {
+    "message": "None",
+    "description": "The board editor's en passant menu: no square where a pawn can be taken en passant."
+  },
   "editorShare": {
     "message": "Copy code",
     "description": "Copies the theme's code, to share it."

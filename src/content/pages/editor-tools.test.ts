@@ -1,4 +1,5 @@
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { queryAll } from '#shared/dom.ts';
 import { syncEditorTools, toolTip } from './editor-tools.ts';
 
 // The board editor's tools as Lichess draws them (lila's ui/editor view.ts).
@@ -16,8 +17,35 @@ const tips = (): (string | undefined)[][] =>
     tool.getAttribute('title') ?? undefined,
   ]);
 
+// The en passant menu, in a study's new chapter: its blank first, then the squares, those the
+// position rules out hidden.
+const EN_PASSANT = `<dialog><div class="board-editor-wrap"><div class="board-editor">
+  <div class="board-editor__tools"><div class="enpassant"><select id="enpassant-select">
+  <option value=""></option><option value="a6" hidden disabled>a6</option>
+  <option value="e6">e6</option></select></div></div></div></div></dialog>`;
+
+beforeEach(() => {
+  vi.stubGlobal('chrome', { i18n: { getMessage: (name: string) => `[${name}]` } });
+});
+
 afterEach(() => {
   document.body.innerHTML = '';
+  document.documentElement.lang = '';
+});
+
+describe('the board editor’s en passant menu', () => {
+  // Lichess leaves its first choice blank: the menu looked empty.
+  it('names its blank choice in Lichess’s language, and leaves the squares alone', () => {
+    document.documentElement.lang = 'fr';
+    document.body.innerHTML = EN_PASSANT;
+    syncEditorTools();
+    const options = queryAll(document, 'option', HTMLOptionElement);
+    expect(options.map(option => [option.getAttribute('label'), option.text])).toEqual([
+      ['Aucune', ''],
+      [null, 'a6'],
+      [null, 'e6'],
+    ]);
+  });
 });
 
 describe('the board editor’s tools', () => {

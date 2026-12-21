@@ -894,6 +894,9 @@
   "editorDeleteConfirm": {
     "message": "Cliquez encore pour supprimer"
   },
+  "boardEditorNoEnPassant": {
+    "message": "Aucune"
+  },
   "editorShare": {
     "message": "Copier le code"
   },

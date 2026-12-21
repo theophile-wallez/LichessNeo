@@ -893,6 +893,9 @@
   "editorDeleteConfirm": {
     "message": "Нажмите ещё раз для удаления"
   },
+  "boardEditorNoEnPassant": {
+    "message": "Нет"
+  },
   "editorShare": {
     "message": "Копировать код"
   },
