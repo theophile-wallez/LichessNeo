@@ -25,6 +25,44 @@
   color: var(--ln-ext-text-dim);
 }
 
+/* lila wraps the input in a row of its own, with a broadcast's button that cites the move:
+ * the row takes the input's room, which would add to its own padding. */
+.mchat .mchat__say-wrap {
+  gap: 6px;
+  padding: 6px 8px 8px;
+}
+
+.mchat .mchat__say-wrap .mchat__say {
+  flex: 1 1 auto;
+  width: auto;
+  min-width: 0;
+  margin: 0;
+}
+
+.mchat .mchat__position-ref {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  margin: 0;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: var(--ln-ext-bg-raised);
+  box-shadow: inset 0 0 0 1px var(--ln-ext-card-border);
+  color: var(--ln-ext-text-dim);
+  transition:
+    background-color 0.15s,
+    color 0.15s !important;
+}
+
+.mchat .mchat__position-ref:hover {
+  background: var(--ln-ext-lift-8);
+  color: var(--ln-ext-text-strong);
+}
+
 /* Lichess's quick replies, as chips with their whole words (its labels are "GG", "WP"…);
  * one already said goes away, rather than staying as an empty box. */
 .mchat .mchat__presets {

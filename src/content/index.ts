@@ -79,6 +79,7 @@ import { tv } from './pages/tv.ts';
 import { practiceIcons } from './pages/practice-icons.ts';
 import { streamerSections } from './pages/streamer-sections.ts';
 import { racerHome } from './pages/racer-home.ts';
+import { racerCar } from './pages/racer-car.ts';
 import { videoCountPill } from './pages/video-count.ts';
 import { teamShow } from './pages/team-show/index.ts';
 import { studyCards } from './pages/study-cards.ts';
@@ -194,6 +195,7 @@ const FEATURES = [
   practiceIcons,
   streamerSections,
   racerHome,
+  racerCar,
   videoCountPill,
   teamShow,
   studyCards,

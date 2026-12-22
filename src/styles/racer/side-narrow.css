@@ -36,6 +36,12 @@
     border-radius: 12px;
   }
 
+  .racer .puz-side__top::after {
+    width: 48px;
+    height: 48px;
+    mask-size: 40px;
+  }
+
   :is(.racer, .storm) .puz-side__start__text strong {
     font-size: 21px !important;
   }

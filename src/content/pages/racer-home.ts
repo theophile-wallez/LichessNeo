@@ -1,4 +1,4 @@
-import { createElement, queryOne, setData } from '#shared/dom.ts';
+import { closestTo, createElement, queryAll, queryOne, setData } from '#shared/dom.ts';
 import type { Feature } from '#shared/features.ts';
 import { syncWhileParsing } from '#shared/frame.ts';
 import { html, type SafeHtml, setHtml } from '#shared/html.ts';
@@ -13,8 +13,8 @@ import { followRoad } from './racer-road.ts';
 
 const SCENE = 'ln-ext-racer-scene';
 
-// The racer font's vehicles: 0 the car, 1 the bus.
-const CARS = ['0', '1', '0'] as const;
+// Lichess's vehicles, as its buttons number them: the car, the bus, the vintage car.
+const CARS = [0, 1, 2] as const;
 
 interface Card {
   readonly kind: string;
@@ -38,9 +38,28 @@ const card = ({ title, body }: Card): SafeHtml =>
   html`<span class="ln-ext-racer-card__icon" aria-hidden="true"></span>
     <span class="ln-ext-racer-card__text"><b>${message(title)}</b><span>${message(body)}</span></span>`;
 
-function sceneMarkup(): SafeHtml {
-  const cars = CARS.map(car => html`<icon class="car">${car}</icon>`);
-  return html`<div class="ln-ext-racer-scene__cars" aria-hidden="true">${cars}</div>`;
+// Lichess draws its vehicles from hashed SVG files, whose URLs only its buttons know.
+function vehicleUrls(main: HTMLElement): Map<number, string> {
+  const urls = new Map<number, string>();
+  for (const use of queryAll(main, '.racer-home__buttons .car__body use', SVGUseElement)) {
+    const car = closestTo(use, '.car', HTMLElement);
+    const href = use.getAttribute('href');
+    const vehicle = CARS.find(index => car?.classList.contains(`vehicle${index}`));
+    if (href && vehicle !== undefined) urls.set(vehicle, href);
+  }
+  return urls;
+}
+
+// Drawn once Lichess's buttons are all in: the page may still be parsing them.
+function syncCars(main: HTMLElement, scene: HTMLElement): void {
+  const cars = queryOne(scene, `.${SCENE}__cars`, HTMLElement);
+  if (!cars || cars.childElementCount === CARS.length) return;
+  const urls = vehicleUrls(main);
+  if (urls.size < CARS.length) return;
+  setHtml(
+    cars,
+    html`${CARS.map(vehicle => html`<svg class="car"><use href="${urls.get(vehicle)}" width="100%" height="100%"></use></svg>`)}`,
+  );
 }
 
 const copyMarkup = (): SafeHtml =>
@@ -72,13 +91,14 @@ function syncRacerHome(): void {
   if (!main) return;
   let scene = queryOne(main, `:scope > .${SCENE}`, HTMLElement);
   if (!scene) {
-    scene = part(SCENE, sceneMarkup());
+    scene = part(SCENE, html`<div class="${SCENE}__cars" aria-hidden="true"></div>`);
     main.append(
       scene,
       part('ln-ext-racer-copy', copyMarkup()),
       part('ln-ext-racer-about', aboutMarkup()),
     );
   }
+  syncCars(main, scene);
   // The scene may come in before Lichess's buttons, still being parsed.
   const buttons = queryOne(
     main,

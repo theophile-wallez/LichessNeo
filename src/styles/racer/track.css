@@ -89,13 +89,19 @@ html[dir='rtl'] .racer .racer__race__track::before {
   flex-basis: 3.4rem !important;
   font-size: 3.4rem !important;
   translate: 0 3px;
-  text-shadow: 0 2px 3px var(--ln-ext-shade-50) !important;
+  filter: drop-shadow(0 2px 3px var(--ln-ext-shade-50)) !important;
+}
+
+/* Lichess sizes its vehicle in rem, ours by the lane. */
+.racer .racer__race__player__car > svg {
+  width: 1em !important;
+  height: 1em !important;
 }
 
 /* Lichess's boost flame, in fire colors rather than the car's. */
-.racer .racer__race__track--boost .racer__race__player__car::before {
+.racer .racer__race__track--boost .racer__race__player__car .boost {
   color: var(--ln-ext-orange-dark);
-  text-shadow: 0 0 8px var(--ln-ext-orange-dark);
+  filter: drop-shadow(0 0 4px var(--ln-ext-orange-dark));
 }
 
 .racer .racer__race__player__name {

@@ -26,11 +26,6 @@
   main > .racer .racer__race {
     margin: 0 !important;
   }
-
-  .racer .puz-side__top::before {
-    padding-bottom: 12px;
-    font-size: 40px;
-  }
 }
 
 /* A tablet or a phone on its side: the panel beside the board, the track under both, as on
