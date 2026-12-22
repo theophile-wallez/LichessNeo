@@ -104,7 +104,7 @@
       }
     },
     {
-      "files": ["scripts/**", "*.config.ts", "tests/e2e/login.ts"],
+      "files": ["scripts/**", "*.config.ts", "tests/e2e/login.ts", "tests/e2e/kept-browser.ts"],
       "env": { "browser": false, "node": true },
       "rules": {
         "eslint/no-console": "off"

@@ -271,6 +271,7 @@ hold:
 | `pnpm test:e2e:fast`            | the same, without the `@slow` ones (the engine's)                                |
 | `pnpm test:firefox`             | Firefox smoke test of `dist/firefox` (after `pnpm build --target firefox`)       |
 | `pnpm lichess:login`            | signs a kept Chromium profile in to lichess.org, by hand, for signed-in checks   |
+| `pnpm lichess:browser`          | this worktree's build in the browser kept open for checks (`status`, `shot`)     |
 | `pnpm lichess:drift`            | our selectors against lila's source: names Lichess dropped, commits to review    |
 | `pnpm lint:fix` / `pnpm format` | fix what oxlint and oxfmt can                                                    |
 | `pnpm package`                  | release zips of every target into `dist/`, plus the sources zip                  |
@@ -838,8 +839,22 @@ link to it, and a line here). The rest hold everywhere:
   `test:e2e:fast` nor `test:firefox`, which open browser after browser across
   their specs and leave the machine swapping. CI runs them when the user
   starts it. A one-off check of your own is what the rest of this section is
-  for: one browser at a time, closed as soon as you're done.
-- The end-to-end tests (`tests/e2e`) and any one-off check use Playwright's
+  for, in the kept browser.
+- **The kept browser.** One-off checks go through one Chromium kept open,
+  never one launched per check: each new window takes the user's focus, and
+  Cloudflare's bot check stops it on its first page, for the user to pass by
+  hand. `pnpm lichess:browser` builds your worktree into it and reloads the
+  extension (opening it the first time: the user passes the check once for
+  its profile, in `~/.lichess-neo/kept-browser`); `status` says whose build
+  it has, `shot <path> --size 390x844 --out <file>` takes a screenshot. A
+  script of your own connects with `connectKept()` and opens pages with
+  `openFromCopy()` (`tests/e2e/support/kept-browser.ts`), which serves a
+  Lichess page from a copy its tab fetched once, at the page's own address:
+  never `page.goto` a lichess.org page there, nor close the browser (end with
+  `process.exit`). One for every session: a build replaces the last one's.
+  For a game with all its parts (avatars, titles, ratings, clocks), check on
+  a real rated game, not an anonymous one.
+- The end-to-end tests (`tests/e2e`) use Playwright's
   Chromium with `dist/chrome` loaded (`tests/e2e/fixtures.ts`). Branded
   Chrome ignores `--load-extension`; Playwright's default headless shell
   drops extensions silently, hence `channel: 'chromium'`. Use a desktop
