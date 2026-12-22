@@ -1,11 +1,7 @@
 import { execFileSync, spawn } from 'node:child_process';
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import path from 'node:path';
 import { setTimeout as sleep } from 'node:timers/promises';
 import { parseArgs } from 'node:util';
 import { chromium } from '@playwright/test';
-import { z } from 'zod/mini';
-import { parseJson } from '#shared/json.ts';
 import { DESKTOP_CHROME } from './support/extension.ts';
 import {
   connectKept,
@@ -13,6 +9,7 @@ import {
   KEPT_EXTENSION,
   KEPT_PORT,
   KEPT_PROFILE,
+  keepDeveloperMode,
   lichessTab,
   openFromCopy,
   readBuilder,
@@ -52,23 +49,7 @@ function build(): void {
   writeBuilder({ worktree, branch: git('rev-parse', '--abbrev-ref', 'HEAD'), at: Date.now() });
 }
 
-const PreferencesSchema = z.looseObject({
-  extensions: z.optional(z.looseObject({ ui: z.optional(z.looseObject({})) })),
-});
-
-// Out of developer mode, Chrome disables an extension the command line loaded once it
-// reloads itself: the profile starts in it.
-function keepDeveloperMode(): void {
-  const file = path.join(KEPT_PROFILE, 'Default', 'Preferences');
-  const prefs = existsSync(file) ? parseJson(readFileSync(file, 'utf8'), PreferencesSchema) : {};
-  const extensions = prefs?.extensions;
-  const ui = { ...extensions?.ui, developer_mode: true };
-  mkdirSync(path.dirname(file), { recursive: true });
-  writeFileSync(file, JSON.stringify({ ...prefs, extensions: { ...extensions, ui } }));
-}
-
 async function open(): Promise<void> {
-  keepDeveloperMode();
   const browser = spawn(
     chromium.executablePath(),
     [
@@ -90,6 +71,7 @@ async function open(): Promise<void> {
     if (Date.now() - started > START_WAIT_MS) throw new Error('The kept browser didn’t start.');
     await sleep(START_STEP_MS);
   }
+  await keepDeveloperMode(await connectKept());
   console.log('Opened the kept browser: pass Cloudflare’s check in its window, once.');
 }
 

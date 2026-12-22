@@ -1,6 +1,7 @@
 import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { homedir } from 'node:os';
 import path from 'node:path';
+import { setTimeout as sleep } from 'node:timers/promises';
 import { type BrowserContext, chromium, type Page, type Worker } from '@playwright/test';
 import { z } from 'zod/mini';
 import { parseJson } from '#shared/json.ts';
@@ -24,6 +25,8 @@ const BUILDER_FILE = path.join(KEPT_DIR, 'builder.json');
 const COPY_MAX_AGE_MS = 12 * 60 * 60 * 1000;
 const CHECK_WAIT_MS = 10 * 60 * 1000;
 const LICHESS = 'https://lichess.org';
+const RELOAD_WAIT_MS = 10_000;
+const RELOAD_STEP_MS = 100;
 
 const BuilderSchema = z.object({ worktree: z.string(), branch: z.string(), at: z.number() });
 
@@ -119,13 +122,57 @@ export async function openFromCopy(page: Page, pagePath: string): Promise<void> 
 const extensionWorker = (context: BrowserContext): Worker | undefined =>
   context.serviceWorkers().find(worker => worker.url().startsWith('chrome-extension://'));
 
+// chrome://extensions's own API, which the extension's types don't have.
+const DEVELOPER_MODE =
+  'chrome.developerPrivate.updateProfileConfiguration({ inDeveloperMode: true })';
+
+/**
+ * Out of developer mode, Chrome disables an extension the command line loaded once it
+ * reloads itself; turned on, it enables it again. The profile's preference alone isn't
+ * kept: Chrome drops it.
+ */
+export async function keepDeveloperMode(context: BrowserContext): Promise<void> {
+  const page = await context.newPage();
+  try {
+    await page.goto('chrome://extensions');
+    await page.evaluate(DEVELOPER_MODE);
+  } finally {
+    await page.close();
+  }
+}
+
+const nextWorker = (context: BrowserContext): Promise<Worker> =>
+  context.waitForEvent('serviceworker', { timeout: 10_000 });
+
+/** The extension's worker, started if Chrome stopped it while idle. */
+async function wakeWorker(context: BrowserContext): Promise<Worker> {
+  const running = extensionWorker(context);
+  if (running) return running;
+  // Its own dev reload may be under way, or Chrome stopped it while idle: a Lichess tab's
+  // dev check (content/dev/reload.ts), which runs on focus, starts it again.
+  const woken = nextWorker(context);
+  for (const page of context.pages().filter(tab => tab.url().startsWith(LICHESS))) {
+    await page.evaluate(() => window.dispatchEvent(new Event('focus'))).catch(() => undefined);
+  }
+  try {
+    return await woken;
+  } catch {
+    // Disabled, out of developer mode.
+    const enabled = nextWorker(context);
+    await keepDeveloperMode(context);
+    return enabled;
+  }
+}
+
 /** Loads the extension's files again, after a build into KEPT_EXTENSION. */
 export async function reloadKeptExtension(context: BrowserContext): Promise<void> {
-  // Its own dev reload may be under way, the worker gone until it's back.
-  const worker =
-    extensionWorker(context) ?? (await context.waitForEvent('serviceworker', { timeout: 10_000 }));
-  const next = context.waitForEvent('serviceworker', { timeout: 10_000 });
-  // The worker goes with the reload, so its answer may never come.
+  const worker = await wakeWorker(context);
+  // The worker goes with the reload, so its answer may never come. The next one starts only
+  // when something calls on it: the pages' content scripts are in from the reload on.
   await worker.evaluate(() => chrome.runtime.reload()).catch(() => undefined);
-  await next;
+  const started = Date.now();
+  while (context.serviceWorkers().includes(worker)) {
+    if (Date.now() - started > RELOAD_WAIT_MS) throw new Error('The extension didn’t reload.');
+    await sleep(RELOAD_STEP_MS);
+  }
 }
