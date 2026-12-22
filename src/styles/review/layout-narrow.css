@@ -2,7 +2,7 @@
 
 /* The review in the analysis page's column (analysis/layout-narrow.css): the eval bar as a
    strip over the board, the review's controls under it, then the panel as a card (the
-   summary, or the coach over the graph), the moves after it. */
+   summary under its tabs, or the coach over the graph above them), the moves after it. */
 
 @media (max-width: 1019.98px) {
   html.ln-ext-review main.analyse {
@@ -53,7 +53,70 @@
     bottom: 6px;
   }
 
+  /* ---- Compact, move by move --- */
+
+  /* The board and the coach's first lines on one screen: one-line player bars, lower
+     controls, and a board that leaves the controls and the verdict in view. */
+  html.ln-ext-review-moves:is(
+      [data-ln-ext-has~='analyse-game'],
+      [data-ln-ext-has~='analyse-players'],
+      [data-ln-ext-has~='analyse-clock']
+    ):not([data-ln-ext-has~='practice'])
+    main.analyse:not(.has-relay-tour) {
+    --ln-ext-bar: 32px;
+  }
+
+  /* The controls and the card's margins, then the coach's title and first line. */
+  html.ln-ext-review-moves main.analyse:not(.has-relay-tour) {
+    --ln-ext-below-board: 190px;
+  }
+
+  html.ln-ext-review-moves main.analyse > .ln-ext-player {
+    /* No clock beside the name here: only the pieces taken. */
+    --ln-ext-clock-room: 110px;
+    margin-top: 6px !important;
+    padding-left: 32px !important;
+  }
+
+  html.ln-ext-review-moves main.analyse > .ln-ext-player::before {
+    top: -2px;
+    width: 24px;
+    height: 24px;
+  }
+
+  /* The pieces taken end the name's line, where the clock would stand. */
+  html.ln-ext-review-moves main.analyse > .ln-ext-captured {
+    justify-self: end;
+    margin: 7px var(--ln-ext-inset-r, 0px) 0 0;
+  }
+
   /* ---- Panel --- */
+
+  /* Move by move, the coach right under the board and its controls, so a phone shows the
+     board and its words together: the graph and the key moments end its card, and the
+     board's tools, the tabs and the moves come after it. */
+  html.ln-ext-review-moves main.analyse:not(.has-relay-tour) {
+    grid-template-areas:
+      'gauge'
+      'user-top'
+      'board'
+      'user-bot'
+      'rctrl'
+      'rtop'
+      'controls'
+      'kb-move'
+      'rmodes'
+      'tools'
+      'side'
+      'round-training'
+      'under'
+      'chat'
+      'uchat' !important;
+  }
+
+  html.ln-ext-review-moves #ln-ext-review > :is(.ln-ext-moments, .ln-ext-review__graph-box) {
+    order: 1;
+  }
 
   #ln-ext-review {
     grid-area: rtop;
@@ -132,11 +195,27 @@
   #ln-ext-review-controls {
     grid-area: rctrl;
     gap: 6px;
-    height: 60px;
-    margin: 8px 0 0;
-    padding: 6px;
+    height: 48px;
+    margin: 6px 0 0;
+    padding: 4px;
     border-top: none;
     border-radius: 10px;
     background: var(--ln-ext-bg-panel);
+  }
+
+  /* The board's tools end the row, as they end Lichess's (analysis/board-tools.css), rather
+     than take one of their own. */
+  html.ln-ext-review-moves #ln-ext-review-controls {
+    padding-inline-end: calc(4px + 2 * 40px);
+  }
+
+  html.ln-ext-review-moves main.analyse > .ln-ext-board-tools {
+    grid-area: rctrl !important;
+    align-self: start;
+    margin: 10px 2px 0 0;
+  }
+
+  html.ln-ext-review-moves main.analyse .ln-ext-board-tools__btn {
+    height: 40px;
   }
 }

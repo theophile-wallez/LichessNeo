@@ -22,3 +22,4 @@
 @import './practice-pages.css';
 /* Last: it rearranges the parts above below 1020px. */
 @import './layout-narrow.css';
+@import './coach-wrap.css';

@@ -15,6 +15,7 @@ import { renderBoard } from './board.ts';
 import { fitBubble } from './bubble.ts';
 import { renderClosed } from './closed-panel.ts';
 import { keepAvatar } from './coach-avatar.ts';
+import { wrapCoach } from './coach-wrap.ts';
 import { attach } from './elements.ts';
 import { syncEnginePopover } from './engine-popover.ts';
 import { movesGraph } from './graph.ts';
@@ -86,6 +87,7 @@ function redrawPanel(session: Session, analysis: Analysis): void {
   if (!session.tipFor?.isConnected) hideTip(session);
   startStream(session);
   fitBubble(panel);
+  wrapCoach(panel, session.wide.matches);
 }
 
 /**

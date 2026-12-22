@@ -1,0 +1,59 @@
+/* ---- The coach's card below 1020px --- */
+
+/* A long comment runs over the coach too, rather than down a narrow column beside it: the
+   coach floats at the card's bottom left, still standing on its edge, under a spacer as tall
+   as what the words leave above it (view/coach-wrap.ts measures it and marks the card). */
+
+@media (max-width: 1019.98px) {
+  #ln-ext-review .ln-ext-coach[data-ln-ext-wrap] {
+    display: flow-root;
+  }
+
+  #ln-ext-review .ln-ext-coach[data-ln-ext-wrap]::before {
+    content: '';
+    float: left;
+    height: var(--ln-ext-coach-drop, 0px);
+  }
+
+  /* Room over its head, and its arms' at its side, as the card's gap gave them. */
+  #ln-ext-review .ln-ext-coach[data-ln-ext-wrap] > .ln-ext-coach__avatar {
+    float: left;
+    clear: left;
+    margin: 8px 18px 0 0;
+  }
+
+  /* Its canvas spills over the words above it: they stay clickable. */
+  #ln-ext-review .ln-ext-coach[data-ln-ext-wrap] .ln-ext-coach__face canvas {
+    pointer-events: none;
+  }
+
+  /* Flex boxes keep their lines off a float as a whole: the words are blocks again. So does
+     a block with an `align-content` or an `overflow` of its own. */
+  #ln-ext-review .ln-ext-coach[data-ln-ext-wrap] :is(.ln-ext-bubble, .ln-ext-bubble__body) {
+    display: block;
+    align-content: normal;
+    overflow: visible;
+  }
+
+  #ln-ext-review .ln-ext-coach[data-ln-ext-wrap] .ln-ext-bubble {
+    padding-bottom: 10px;
+  }
+
+  #ln-ext-review .ln-ext-coach[data-ln-ext-wrap] .ln-ext-bubble > :last-child {
+    margin-bottom: 0;
+  }
+
+  #ln-ext-review .ln-ext-coach[data-ln-ext-wrap] .ln-ext-bubble__body {
+    padding-bottom: 0;
+  }
+
+  #ln-ext-review .ln-ext-coach[data-ln-ext-wrap] .ln-ext-bubble__body > * + * {
+    margin-top: 8px;
+  }
+
+  /* The move's time stands 10px into the card's corner, 14px before the words: the verdict
+     clears it by 8px. */
+  #ln-ext-review .ln-ext-coach[data-ln-ext-wrap] .ln-ext-bubble__row {
+    margin-left: max(0px, var(--ln-ext-coach-time-w, 0px) - 6px);
+  }
+}
