@@ -480,8 +480,9 @@ features and its name: free analysis, open data, no ads.
   Learn stage…), it's the Game Review's coach card (`styles/review/bubble.css`,
   "The coach's card"): the coach standing on the card's bottom edge, its
   words to its right on the card itself. Below 1020px a long comment in the
-  review runs over the coach too, around it (`view/coach-wrap.ts`). Never a
-  speech bubble beside it.
+  review runs over the coach too, around it (`view/coach-wrap.ts`), unless it
+  overflows a card held to the screen (move by move): it then scrolls beside
+  the coach. Never a speech bubble beside it.
   Its words are typed out word by word, as the review's coach types its
   comments, each laid out from the start and hidden until its turn
   (`WORD_MS`), so the card has its final size at once: in the review's panel

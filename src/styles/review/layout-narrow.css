@@ -55,8 +55,7 @@
 
   /* ---- Compact, move by move --- */
 
-  /* The board and the coach's first lines on one screen: one-line player bars, lower
-     controls, and a board that leaves the controls and the verdict in view. */
+  /* One-line player bars, to leave the coach's card more of the screen. */
   html.ln-ext-review-moves:is(
       [data-ln-ext-has~='analyse-game'],
       [data-ln-ext-has~='analyse-players'],
@@ -64,11 +63,6 @@
     ):not([data-ln-ext-has~='practice'])
     main.analyse:not(.has-relay-tour) {
     --ln-ext-bar: 32px;
-  }
-
-  /* The controls and the card's margins, then the coach's title and first line. */
-  html.ln-ext-review-moves main.analyse:not(.has-relay-tour) {
-    --ln-ext-below-board: 190px;
   }
 
   html.ln-ext-review-moves main.analyse > .ln-ext-player {
@@ -165,6 +159,47 @@
     min-height: 136px;
   }
 
+  /* Move by move, the board as wide as the screen, the controls at its foot, and the card
+     with its buttons between them, as tall as they leave it: its words scroll inside it
+     once they fill it. */
+  html.ln-ext-review-moves main.analyse:not(.has-relay-tour) {
+    --ln-ext-review-nav: calc(48px + env(safe-area-inset-bottom, 0px));
+    --ln-ext-review-actions: 68px;
+    /* What stands around the card: the header (and Lichess's gap under it), the page's top
+       padding, the strip, the bars, the board, the panel's margins, its buttons, the
+       controls. The small viewport's, so the mobile toolbar sliding away doesn't move the
+       coach. */
+    --ln-ext-coach-room: max(
+      136px,
+      100svh - var(---site-header-height, 60px) - var(---site-header-margin, 0px) -
+        var(---sticky-gap, 0px) - 28px - var(--ln-ext-strip) - 2 * var(--ln-ext-bar) -
+        var(--ln-ext-board-headroom) - var(--ln-ext-board) * var(--ln-ext-board-ratio, 1) -
+        var(--ln-ext-review-actions) - var(--ln-ext-review-nav)
+    );
+
+    /* A tablet's board leaves the card, its buttons and the controls in view, but a phone's
+       stays as wide as the screen: the card then scrolls into view. */
+    --ln-ext-below-board: calc(
+      136px + var(--ln-ext-review-actions) + var(--ln-ext-review-nav) + 32px
+    );
+    --ln-ext-board-floor: max(280px, min(100vw - 16px, 440px));
+
+    padding-bottom: calc(32px + var(--ln-ext-review-nav)) !important;
+  }
+
+  /* First in the panel here, so it keeps the panel's room over it too. */
+  html.ln-ext-review-moves #ln-ext-review .ln-ext-coach {
+    min-height: var(--ln-ext-coach-room);
+    max-height: var(--ln-ext-coach-room);
+    margin-top: 12px;
+  }
+
+  html.ln-ext-review-moves #ln-ext-review .ln-ext-review__nav {
+    box-sizing: border-box;
+    height: var(--ln-ext-review-actions);
+    padding-block: 12px;
+  }
+
   /* A phone's card leaves the verdict a third of its width: the scores go under it. */
   @container ln-ext-review (max-width: 440px) {
     #ln-ext-review .ln-ext-bubble__row {
@@ -203,16 +238,30 @@
     background: var(--ln-ext-bg-panel);
   }
 
-  /* The board's tools end the row, as they end Lichess's (analysis/board-tools.css), rather
-     than take one of their own. */
+  /* Move by move, at the screen's foot whatever scrolls, as a phone app's. The board's
+     tools end the row, as they end Lichess's (analysis/board-tools.css), rather than take
+     one of their own. */
   html.ln-ext-review-moves #ln-ext-review-controls {
-    padding-inline-end: calc(4px + 2 * 40px);
+    position: fixed;
+    bottom: 0;
+    left: calc(50% - var(--ln-ext-board) / 2);
+    z-index: 5;
+    box-sizing: border-box;
+    width: var(--ln-ext-board);
+    height: var(--ln-ext-review-nav);
+    margin: 0;
+    padding: 4px calc(4px + 2 * 40px) calc(4px + env(safe-area-inset-bottom, 0px)) 4px;
+    border-radius: 0;
+    /* The panel's room under the card, which the page scrolls under. */
+    box-shadow: 0 -12px 0 var(--ln-ext-bg-panel);
   }
 
   html.ln-ext-review-moves main.analyse > .ln-ext-board-tools {
-    grid-area: rctrl !important;
-    align-self: start;
-    margin: 10px 2px 0 0;
+    position: fixed;
+    right: calc(50% - var(--ln-ext-board) / 2 + 2px);
+    bottom: calc(4px + env(safe-area-inset-bottom, 0px));
+    z-index: 6;
+    margin: 0;
   }
 
   html.ln-ext-review-moves main.analyse .ln-ext-board-tools__btn {

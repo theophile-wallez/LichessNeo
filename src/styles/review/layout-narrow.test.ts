@@ -3,9 +3,10 @@ import { join } from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
 import { queryOne } from '#shared/dom.ts';
 
-// Below 1020px, move by move, a phone shows the board and the coach's first lines together:
-// the coach's card right under the review's controls, the graph and the moments at its foot,
-// one-line player bars, and the board's tools at the end of the controls' row.
+// Below 1020px, move by move, a phone shows the board, the coach's card and the controls
+// together, as a phone app does: the controls held at the screen's foot with the board's
+// tools, the card between them and the board, the graph and the moments at its foot, and
+// one-line player bars. A phone's board stays as wide as the screen.
 
 const SHEETS = [
   join(import.meta.dirname, '..', 'analysis', 'layout-narrow.css'),
@@ -27,7 +28,8 @@ function render(mode: string, width: number): HTMLElement {
     '<main class="analyse"><div class="ln-ext-player ln-ext-player--top"></div>' +
     '<div class="ln-ext-captured ln-ext-captured--top"></div><div class="ln-ext-board-tools"></div>' +
     '<div id="ln-ext-review"><div class="ln-ext-review__graph-box"></div>' +
-    '<div class="ln-ext-moments"></div><div class="ln-ext-coach"></div></div></main>';
+    '<div class="ln-ext-moments"></div><div class="ln-ext-coach"></div></div>' +
+    '<div id="ln-ext-review-controls"></div></main>';
   const main = queryOne(document, 'main.analyse', HTMLElement);
   if (!main) throw new Error('no analysis page');
   return main;
@@ -80,29 +82,40 @@ describe('the move-by-move review on a phone', () => {
     expect(styleOf('.ln-ext-coach').order).not.toBe('1');
   });
 
-  it('draws one-line player bars, and keeps the coach’s first lines in view', () => {
+  it('draws one-line player bars, and keeps a phone’s board as wide as the screen', () => {
     const main = render('moves', 390);
     expect(getComputedStyle(main).getPropertyValue('--ln-ext-bar').trim()).toBe('32px');
-    expect(getComputedStyle(main).getPropertyValue('--ln-ext-below-board').trim()).toBe('190px');
+    expect(getComputedStyle(main).getPropertyValue('--ln-ext-board-floor')).toContain('100vw');
     expect(styleOf('.ln-ext-player').marginTop).toBe('6px');
     expect(styleOf('.ln-ext-captured').justifySelf).toBe('end');
   });
 
-  it('ends the controls’ row with the board’s tools', () => {
+  it('holds the controls and the board’s tools at the screen’s foot', () => {
     render('moves', 390);
-    expect(styleOf('.ln-ext-board-tools').gridArea).toMatch(/^rctrl\b/);
+    expect(styleOf('#ln-ext-review-controls').position).toBe('fixed');
+    expect(styleOf('#ln-ext-review-controls').bottom).toBe('0px');
+    expect(styleOf('.ln-ext-board-tools').position).toBe('fixed');
   });
 
-  it('leaves the summary’s bars and board as they were', () => {
+  it('holds the coach’s card to the room they leave, its words scrolling inside', () => {
+    render('moves', 390);
+    expect(styleOf('.ln-ext-coach').maxHeight).not.toBe('none');
+    expect(styleOf('.ln-ext-coach').maxHeight).toBe(styleOf('.ln-ext-coach').minHeight);
+  });
+
+  it('leaves the summary’s bars, board and controls as they were', () => {
     const main = render('summary', 390);
     expect(getComputedStyle(main).getPropertyValue('--ln-ext-bar').trim()).toBe('56px');
     expect(getComputedStyle(main).getPropertyValue('--ln-ext-below-board').trim()).toBe('84px');
-    expect(styleOf('.ln-ext-board-tools').gridArea).toMatch(/^controls\b/);
+    expect(getComputedStyle(main).getPropertyValue('--ln-ext-board-floor').trim()).toBe('280px');
+    expect(styleOf('.ln-ext-board-tools').position).not.toBe('fixed');
+    expect(styleOf('.ln-ext-coach').maxHeight).toMatch(/^(none|)$/);
   });
 
   it('changes nothing from 1020px', () => {
     render('moves', 1020);
     expect(styleOf('.ln-ext-review__graph-box').order).not.toBe('1');
-    expect(styleOf('.ln-ext-board-tools').gridArea).not.toMatch(/^rctrl\b/);
+    expect(styleOf('#ln-ext-review-controls').position).not.toBe('fixed');
+    expect(styleOf('.ln-ext-board-tools').position).not.toBe('fixed');
   });
 });

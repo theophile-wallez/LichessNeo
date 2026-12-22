@@ -9,11 +9,15 @@ interface Layout {
   readonly coachHeight: number;
   readonly wordsBottom: (drop: number) => number;
   readonly time?: number;
+  /** The card's height when it's held to the screen, move by move on a phone. */
+  readonly held?: number;
 }
 
-function card({ coachHeight, wordsBottom, time }: Layout): HTMLElement {
+function card({ coachHeight, wordsBottom, time, held }: Layout): HTMLElement {
+  const size =
+    held === undefined ? 'min-height: 136px' : `min-height: ${held}px; max-height: ${held}px`;
   document.body.innerHTML =
-    '<div id="panel"><div class="ln-ext-coach" style="min-height: 136px">' +
+    `<div id="panel"><div class="ln-ext-coach" style="${size}">` +
     '<button class="ln-ext-coach__avatar"></button>' +
     (time === undefined ? '' : '<span class="ln-ext-tag ln-ext-tag--time"></span>') +
     '<div class="ln-ext-bubble"></div></div></div>';
@@ -67,6 +71,22 @@ describe('wrapCoach', () => {
     expect(coach.dataset['lnExtWrap']).toBe('');
     expect(coach.style.getPropertyValue('--ln-ext-coach-drop')).toBe('200px');
     expect(coach.style.getPropertyValue('--ln-ext-coach-time-w')).toBe('60px');
+  });
+
+  it('stands the coach on a held card’s edge when the words fit it', () => {
+    const panel = card({ coachHeight: 100, wordsBottom: () => 120, held: 180 });
+    wrapCoach(panel, false);
+    const coach = coachOf(panel);
+    expect(coach.dataset['lnExtWrap']).toBe('');
+    expect(coach.style.getPropertyValue('--ln-ext-coach-drop')).toBe('80px');
+  });
+
+  it('keeps the coach beside words that overflow a held card, where they scroll', () => {
+    const panel = card({ coachHeight: 100, wordsBottom: settling, held: 180 });
+    wrapCoach(panel, false);
+    const coach = coachOf(panel);
+    expect(coach.dataset['lnExtWrap']).toBeUndefined();
+    expect(coach.style.getPropertyValue('--ln-ext-coach-drop')).toBe('');
   });
 
   it('leaves the card alone on a wide panel, and undoes its wrap', () => {

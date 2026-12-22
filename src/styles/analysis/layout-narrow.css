@@ -13,15 +13,16 @@
     --ln-ext-gap: 12px;
     /* The review's eval strip over the board (review/layout-narrow.css). */
     --ln-ext-strip: 0px;
-    /* What stays in view under the board: its controls (the review's coach too,
-     * review/layout-narrow.css). */
+    /* What stays in view under the board, and the narrowest it gets for it (the review's
+     * coach too, review/layout-narrow.css). */
     --ln-ext-below-board: 84px;
+    --ln-ext-board-floor: 280px;
     /* As wide as the screen, but no taller than what leaves the bars and what is below it in
      * view on a tablet. */
     --ln-ext-board: min(
       100vw - 16px,
       max(
-        280px,
+        var(--ln-ext-board-floor),
         (
             100dvh - var(---site-header-height, 60px) - 2 * var(--ln-ext-bar) -
               var(--ln-ext-strip) - var(--ln-ext-below-board)
