@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { planShots, selectTemplates } from './render-plan.ts';
 
-const DIRS = { store: '/repo/store', icons: '/repo/public/icons' };
+const DIRS = { store: '/repo/store', icons: '/repo/public/icons', site: '/repo/site' };
 
 describe('planShots', () => {
   it('draws a page once, at its size', () => {
@@ -35,6 +35,25 @@ describe('planShots', () => {
       ['/repo/public/icons/icon128.png', 1, '128×128'],
     ]);
     expect(shots.every(shot => shot.transparent)).toBe(true);
+  });
+
+  it('draws a page targeted at the site into site/<name>.png', () => {
+    const html = '<meta name="size" content="192x192">\n<meta name="target" content="site">';
+    expect(planShots('favicon', html, DIRS)).toEqual([
+      {
+        output: '/repo/site/favicon.png',
+        viewport: { width: 192, height: 192 },
+        deviceScaleFactor: 1,
+        transparent: false,
+        language: null,
+        size: '192×192',
+      },
+    ]);
+  });
+
+  it('refuses an unknown target', () => {
+    const html = '<meta name="size" content="192x192">\n<meta name="target" content="other">';
+    expect(() => planShots('favicon', html, DIRS)).toThrow(/unknown target "other"/);
   });
 
   it('says which page has no size', () => {

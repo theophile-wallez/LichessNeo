@@ -4,7 +4,8 @@ import path from 'node:path';
 // <meta name="size"> gives and becomes store/<name>.png, or store/<lang>/<name>.png
 // once per language its <meta name="languages"> lists; a page with a
 // <meta name="icons"> is the extension's icon instead, drawn once per size it
-// lists, with a transparent background.
+// lists, with a transparent background; one with <meta name="target" content="site">
+// goes in site/<name>.png.
 
 export interface Shot {
   readonly output: string;
@@ -20,6 +21,7 @@ export interface Shot {
 export interface RenderDirs {
   readonly store: string;
   readonly icons: string;
+  readonly site: string;
 }
 
 function readSize(name: string, html: string): { width: number; height: number } {
@@ -32,6 +34,10 @@ function readSize(name: string, html: string): { width: number; height: number }
 function readList(html: string, meta: string): string[] | null {
   const list = new RegExp(`<meta name="${meta}" content="([\\w,]+)">`).exec(html)?.[1];
   return list === undefined ? null : list.split(',');
+}
+
+function readTarget(html: string): string | null {
+  return /<meta name="target" content="([^"]+)">/.exec(html)?.[1] ?? null;
 }
 
 export function planShots(name: string, html: string, dirs: RenderDirs): Shot[] {
@@ -54,6 +60,9 @@ export function planShots(name: string, html: string, dirs: RenderDirs): Shot[] 
     language,
     size: `${viewport.width}×${viewport.height}`,
   });
+  const target = readTarget(html);
+  if (target === 'site') return [page(path.join(dirs.site, `${name}.png`), null)];
+  if (target !== null) throw new Error(`${name}.html has unknown target "${target}"`);
   const languages = readList(html, 'languages');
   if (!languages) return [page(path.join(dirs.store, `${name}.png`), null)];
   return languages.map(language => page(path.join(dirs.store, language, `${name}.png`), language));

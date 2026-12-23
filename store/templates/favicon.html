@@ -1,0 +1,55 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="size" content="192x192">
+<meta name="target" content="site">
+<style>
+  html,
+  body {
+    margin: 0;
+    width: 192px;
+    height: 192px;
+    overflow: hidden;
+  }
+
+  /* Full-bleed purple background, no margin or rounded corners: circular masks
+     (Google Search) and rounded frames (iOS, bookmarks) clip it cleanly with
+     no white border showing through. */
+  .favicon {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+  }
+
+  .favicon > * {
+    position: absolute;
+  }
+
+  svg {
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  /* The Pion bust, sized to stay clear of a circular crop's edges. */
+  .bust {
+    left: 10%;
+    bottom: 0;
+    width: 80%;
+    filter: drop-shadow(0 3px 5px #1c145080);
+  }
+</style>
+
+<div class="favicon">
+  <svg viewBox="0 0 100 100">
+    <defs>
+      <linearGradient id="tile" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#7b6cff"/>
+        <stop offset="0.55" stop-color="#5a4ce0"/>
+        <stop offset="1" stop-color="#3f33b8"/>
+      </linearGradient>
+    </defs>
+    <rect width="100" height="100" fill="url(#tile)"/>
+  </svg>
+  <img class="bust" src="coaches/icon-pion-bust.webp">
+</div>

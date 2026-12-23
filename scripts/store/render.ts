@@ -1,6 +1,6 @@
 // Renders the pages in store/templates: public/icons/icon<n>.png for the icon's
-// page, store/<lang>/<name>.png for the store's images. Needs
-// Playwright's Chromium (`pnpm exec playwright install chromium`).
+// page, site/<name>.png for a site page, store/<lang>/<name>.png for the
+// store's images. Needs Playwright's Chromium (`pnpm exec playwright install chromium`).
 //
 //   node scripts/store/render.ts [name…]
 
@@ -12,7 +12,7 @@ import { fromRoot, ROOT } from '#scripts/lib/paths.ts';
 import { planShots, selectTemplates } from './render-plan.ts';
 
 const TEMPLATES = fromRoot('store/templates');
-const DIRS = { store: fromRoot('store'), icons: fromRoot('public/icons') };
+const DIRS = { store: fromRoot('store'), icons: fromRoot('public/icons'), site: fromRoot('site') };
 
 const names = selectTemplates(await readdir(TEMPLATES), process.argv.slice(2));
 const browser = await chromium.launch({ channel: 'chromium' });
