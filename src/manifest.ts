@@ -14,8 +14,20 @@ export const BASE_VERSION = '0.2';
 const GECKO_ID = 'lichess-neo@theophile-wallez.github.io';
 const LICHESS = ['https://lichess.org/*'];
 
+// Lichess's API docs (`/api`, a standalone Scalar app) and raw API routes
+// (`/api/…`) aren't Lichess pages; injecting into `/api` breaks its hash
+// navigation. Match patterns include the query string and ignore fragments,
+// so these three cover `/api` with or without a query/subpath without
+// excluding unrelated paths that merely start with `/api`.
+const EXCLUDED = [
+  'https://lichess.org/api',
+  'https://lichess.org/api?*',
+  'https://lichess.org/api/*',
+];
+
 const ContentScriptSchema = z.strictObject({
   matches: z.array(z.string()),
+  exclude_matches: z.array(z.string()),
   js: z.array(z.string()),
   css: z.optional(z.array(z.string())),
   run_at: z.literal('document_start'),
@@ -83,12 +95,14 @@ export function createManifest(target: Target, version: string): Manifest {
     content_scripts: [
       {
         matches: LICHESS,
+        exclude_matches: EXCLUDED,
         css: [OUTPUT.styles],
         js: [OUTPUT.content],
         run_at: 'document_start',
       },
       {
         matches: LICHESS,
+        exclude_matches: EXCLUDED,
         js: [OUTPUT.page],
         run_at: 'document_start',
         world: 'MAIN',
