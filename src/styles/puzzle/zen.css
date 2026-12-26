@@ -1,0 +1,66 @@
+/* ---- Zen --- */
+
+/* Zen mode (body.zenable.zen) leaves only the board and the status/coach card: the side info
+ * (puzzle id, theme, rating, rated switch), our menu cog, the session chips, the move controls,
+ * the move list and the end card's rating change all go, matching default Lichess. */
+
+body.zenable.zen
+  main.puzzle
+  :is(
+    .puzzle__side,
+    .ln-ext-puzzle-menu,
+    .puzzle__session,
+    .puzzle__controls,
+    .puzzle__moves.areplay,
+    .ln-ext-puzzle-result__change
+  ) {
+  display: none !important;
+}
+
+@media (min-width: 1020px) and (max-width: 1259.29px) {
+  body.zenable.zen main.puzzle .puzzle__tools {
+    align-self: center;
+    padding-bottom: 0 !important;
+  }
+}
+
+@media (min-width: 1259.3px) {
+  body.zenable.zen main.puzzle {
+    --ln-ext-head-h: 0px !important;
+    --ln-ext-session-h: 0px !important;
+    /* Keep #zenzone's column clear at the left (game/zen.css). */
+    --ln-ext-zen-margin: 56px;
+    --ln-ext-cols-w: calc(
+      var(--ln-ext-main-w, 100vw) - var(--ln-ext-coords-l) - var(--ln-ext-gauge-w) - 8px - 2 *
+        var(--ln-ext-gap) - 48px - var(--ln-ext-zen-margin)
+    );
+
+    padding-inline-start: var(--ln-ext-zen-margin);
+  }
+
+  body.zenable.zen main.puzzle .puzzle__tools {
+    align-self: center;
+    grid-template-rows: auto auto !important;
+    grid-template-areas: 'ceval' 'card' !important;
+    padding-bottom: 0 !important;
+    border-radius: 12px !important;
+    box-shadow:
+      inset 0 0 0 1px var(--ln-ext-panel-border),
+      0 10px 28px var(--ln-ext-shade-20) !important;
+  }
+}
+
+@media (max-width: 1019.98px) and (orientation: landscape) {
+  body.zenable.zen main.puzzle {
+    grid-template-rows: var(--ln-ext-board) auto !important;
+    grid-template-areas:
+      'board . tools'
+      'kb-move kb-move kb-move' !important;
+  }
+
+  body.zenable.zen main.puzzle .puzzle__tools {
+    align-self: center;
+    grid-template-rows: auto auto !important;
+    grid-template-areas: 'ceval' 'card' !important;
+  }
+}

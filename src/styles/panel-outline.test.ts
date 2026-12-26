@@ -89,6 +89,8 @@ describe('the panel’s outline', () => {
   it('leaves Zen mode and the narrow layouts alone', () => {
     expect(outline({ main: 'round', body: 'zenable zen' }).content).not.toBe("''");
     document.head.innerHTML = '';
+    expect(outline({ main: 'puzzle', body: 'zenable zen' }).content).not.toBe("''");
+    document.head.innerHTML = '';
     expect(outline({ main: 'analyse', width: 1000 }).content).not.toBe("''");
   });
 });

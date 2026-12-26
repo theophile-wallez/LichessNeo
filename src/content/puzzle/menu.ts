@@ -36,8 +36,12 @@ const ownButton = createOwnedElement(buildButton);
 
 export function syncPuzzleMenu(): void {
   const main = queryOne(document, 'main.puzzle', HTMLElement);
-  if (main) ownButton(main);
-  else if (isOpen()) setOpen(false);
+  if (main) {
+    ownButton(main);
+    if (document.body.classList.contains('zen') && isOpen()) setOpen(false);
+  } else if (isOpen()) {
+    setOpen(false);
+  }
 }
 
 // A press anywhere else closes the card, as Escape does.

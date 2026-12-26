@@ -33,7 +33,7 @@
 
 /* From where the puzzle's panel stands right of the board (puzzle/layout.css). */
 @media (min-width: 1259.3px) {
-  main.puzzle::after {
+  body:not(.zenable.zen) main.puzzle::after {
     content: '';
     grid-column: side;
     grid-row: side-start / tools-end;
