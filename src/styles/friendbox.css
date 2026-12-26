@@ -9,14 +9,48 @@
   font-size: 13px;
 }
 
-/* The count heads the card, as a menu's title. */
-#friend_box .friend_box_count {
+/* The count heads the card, as a menu's title; newer Lichess wraps it in .friend_box_header with
+   a link to the friends list at its end. */
+#friend_box .friend_box_header {
   display: flex;
   align-items: center;
+  gap: 6px;
+  padding: 0 !important;
+}
+
+#friend_box .friend_box_count {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
   gap: 10px;
+  min-width: 0;
   padding: 6px 8px !important;
   color: var(--ln-ext-text-dim);
   font-weight: 600;
+}
+
+#friend_box .friend_box_see_all {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  padding: 0 !important;
+  border-radius: 6px;
+  color: var(--ln-ext-text-dim) !important;
+  font-size: 16px;
+  transition:
+    background 0.15s,
+    color 0.15s !important;
+}
+
+#friend_box .friend_box_see_all:hover {
+  background: var(--ln-ext-menu-hover);
+  color: var(--ln-ext-text-strong) !important;
+}
+
+#friend_box .friend_box_see_all::before {
+  margin: 0 !important;
 }
 
 #friend_box .friend_box_count::before {
