@@ -2,7 +2,7 @@
 name: ci-publish
 description: Send main to the Chrome Web Store and Firefox Add-ons, by tagging it `store-<version>`.
 disable-model-invocation: true
-allowed-tools: Bash(git *), Bash(gh *), Bash(node scripts/version.ts *)
+allowed-tools: Bash(git *), Bash(gh *), Bash(agent-push *), Bash(node scripts/version.ts *)
 ---
 
 A `store-<version>` tag on `origin/main`'s last commit runs the Release
@@ -25,7 +25,7 @@ get-url origin`): the checkout has more than one remote.
    missing, name it and stop: that store's job would fail.
 4. If `store-$v` exists on `origin` already, that commit was sent: say so
    and stop.
-5. Tag and push: `git tag "store-$v" origin/main && git push origin
+5. Tag and push: `git tag "store-$v" origin/main && agent-push --tag
    "store-$v"`. Then find the run it made (`gh run list --workflow
    release.yml --event push --limit 1 --json databaseId,url,headBranch`,
    retrying briefly until its `headBranch` is the tag) and give its URL.
@@ -33,8 +33,9 @@ get-url origin`): the checkout has more than one remote.
    background (it takes several minutes, the end-to-end tests most of it),
    then give each job's outcome (`gh run view <id> --json jobs`). If the
    CI fails, nothing was sent: name the failing tests (`gh run view <id>
-   --log-failed`) and what they say, then delete the tag (`git push origin
-   :store-$v`, `git tag -d store-$v`): it would say this version was sent. If
+   --log-failed`) and what they say, then delete the tag (`agent-push
+   --delete-tag "store-$v"`, `git tag -d "store-$v"`): it would say this
+   version was sent. If
    `release`, `store` or `amo` fails, give its error line: none holds the
    others up. If the release passed, give its URL (`gh release view
    "v$v" --json url`). If both stores passed, say each has the version in
