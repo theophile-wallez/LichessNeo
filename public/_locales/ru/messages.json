@@ -341,6 +341,30 @@
   "settingMoveBadgesBody": {
     "message": "Значки на доске, в списке ходов и на графике. Показать все, ни одного или только нужные."
   },
+  "settingLiveShapes": {
+    "message": "Рисовать стрелки на ходу"
+  },
+  "settingLiveShapesBody": {
+    "message": "Стрелки видны, пока тянешь правой кнопкой, как на Lichess. Если выключено, они появятся, когда отпустишь."
+  },
+  "settingBrushColors": {
+    "message": "Цвета стрелок"
+  },
+  "settingBrushColorsBody": {
+    "message": "Тяни правой кнопкой по доске, чтобы рисовать. Зажми клавишу для другого цвета."
+  },
+  "brushRightClick": {
+    "message": "Правый клик"
+  },
+  "brushArrows": {
+    "message": "Стрелки"
+  },
+  "brushSquares": {
+    "message": "Поля"
+  },
+  "brushReset": {
+    "message": "Сбросить"
+  },
   "moveClassBrilliant": {
     "message": "Блестящий"
   },

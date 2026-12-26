@@ -7,6 +7,7 @@ import { mateBadgeMarkup } from '#shared/mate-badge.ts';
 import { createSvgElement } from '#shared/svg.ts';
 import { currentNode } from '#page/lichess/analysis.ts';
 import { ENGINE_COLOR, REVIEW_COLOR, THREAT_COLOR } from '#shared/board/colors.ts';
+import { DEFAULT_BOARD_SHAPES, type BoardShapes } from '#shared/board/brushes.ts';
 import { occupiedBy, squareCenter } from '#shared/board/geometry.ts';
 import { parseFen } from '#shared/chess/fen.ts';
 import { clearOfArrows, drawingMarkup } from '#shared/board/drawing.ts';
@@ -23,6 +24,8 @@ import { readShapes, readVariations, type Arrow } from './svg-shapes.ts';
 
 export interface DrawOptions {
   readonly mateLabel: string;
+  /** The settings' board shapes as they are now: read on each draw. */
+  readonly boardShapes?: () => BoardShapes;
 }
 
 const BRUSH_COLORS: Readonly<Record<ReviewArrow['brush'], string>> = {
@@ -54,7 +57,10 @@ function redrawn(element: Element, markup: SafeHtml, drawn: string | undefined):
 }
 
 /** Returns the draw: cheap when nothing changed, as it runs on most mutations. */
-export function createShapeDrawer({ mateLabel }: DrawOptions): () => void {
+export function createShapeDrawer({
+  mateLabel,
+  boardShapes = () => DEFAULT_BOARD_SHAPES,
+}: DrawOptions): () => void {
   const layer = createElement('div', { id: 'ln-ext-shapes' });
   const mateLayer = createElement('div', { id: 'ln-ext-mate' });
   const marks = createSvgElement('svg', { class: 'ln-ext-marks', viewBox: '0 0 8 8' });
@@ -75,7 +81,8 @@ export function createShapeDrawer({ mateLabel }: DrawOptions): () => void {
     const bottom = wrap ? wrapOrientation(wrap) : 'white';
     const whiteAtBottom = bottom === 'white';
     const reviewing = isReviewing(root);
-    const { fills, arrows } = readShapes(svg, { reviewing });
+    const { live, colors } = boardShapes();
+    const { fills, arrows } = readShapes(svg, { reviewing, live, colors });
     // In the review, its own arrows say where the game goes.
     const below = reviewing ? null : queryOne(container, 'svg.cg-shapes-below', Element);
     const variations = below ? readVariations(below) : [];

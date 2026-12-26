@@ -3,13 +3,15 @@ import type { PartKind } from '#shared/packs/pack.ts';
 import { importSection } from '#content/packs/import-section.ts';
 import type { Library } from '#content/packs/library.ts';
 import { PACKS_HASH } from './address.ts';
+import { buildBoardShapesCards } from './board-shapes-card.ts';
 import { buildLooksCard } from './looks-card.ts';
 import { buildLooksPreview } from './looks-preview.ts';
 import { readLichessLooks } from './lichess-looks.ts';
 
 // The settings' Board & sounds page: a card for the sounds, the board and the
 // pieces (looks-card.ts), beside a board that shows them (looks-preview.ts),
-// then the packs these cards offer.
+// then the shapes drawn on the board (board-shapes-card.ts) and the packs the
+// cards offer.
 // Lichess's lists are read the first time it shows.
 
 const KINDS: readonly PartKind[] = ['sound', 'board', 'piece'];
@@ -34,7 +36,7 @@ export function buildLooksPage(library: Library): LooksPage {
   const layout = createElement('div', { className: 'ln-ext-looks-page' });
   const column = createElement('div', { className: 'ln-ext-looks-page__cards' });
   const packs = importSection(library);
-  column.append(...cards.map(card => card.element), packs);
+  column.append(...cards.map(card => card.element), buildBoardShapesCards(), packs);
   layout.append(preview.element, column);
   let shown = false;
   let read = false;

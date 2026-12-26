@@ -1,5 +1,6 @@
 import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
 import { queryOne } from '#shared/dom.ts';
+import { DEFAULT_BRUSH_COLORS } from '#shared/board/brushes.ts';
 import { renderBoard } from './fixtures/board-markup.ts';
 import { shapes } from './index.ts';
 import { setReviewArrows } from './review-arrows.ts';
@@ -69,6 +70,33 @@ describe('shapes', () => {
     setReviewArrows([]);
     await untilDrawn();
     expect(layer()?.innerHTML).toBe('');
+  });
+
+  it('draws again in the colors the content script tells of', async () => {
+    renderBoard({
+      orientation: 'white',
+      shapes: [
+        {
+          tag: 'line',
+          attrs: { stroke: '#15781B', x1: '0.5', y1: '2.5', x2: '0.5', y2: '0.69' },
+          hash: '800,800,1,e2,e4,green',
+        },
+      ],
+    });
+    await untilDrawn();
+    expect(layer()?.innerHTML).toContain('rgba(255,170,0,0.8)');
+    const colors = {
+      ...DEFAULT_BRUSH_COLORS,
+      arrows: { ...DEFAULT_BRUSH_COLORS.arrows, green: '#112233' },
+    };
+    window.dispatchEvent(
+      new MessageEvent('message', {
+        data: { type: 'ln-ext:board-shapes', shapes: { live: true, colors } },
+        source: window,
+      }),
+    );
+    await untilDrawn();
+    expect(layer()?.innerHTML).toContain('rgba(17,34,51,0.8)');
   });
 
   it('draws again when the board turns round', async () => {

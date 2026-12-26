@@ -1,38 +1,39 @@
+import { DEFAULT_BRUSH_COLORS, rgbOf, type Brush, type BrushColors } from './brushes.ts';
+
 // Our colors for Lichess's brushes, as "r,g,b". They're keyed by the stroke
 // color chessground paints with, because the brush names don't reach the svg.
 
-const GREEN = '#15781B';
-const RED = '#882020';
-const BLUE = '#003088';
+// The brushes a player draws with, in the colors the settings pick (#shared/board/brushes.ts).
+const PLAYER_BRUSHES: ReadonlyMap<string, Brush> = new Map([
+  ['#15781B', 'green'],
+  ['#882020', 'red'],
+  ['#003088', 'blue'],
+  ['#e68f00', 'yellow'],
+]);
 
-// Lichess's default green brush becomes our orange, and its yellow brush becomes our green.
-const ARROWS: ReadonlyMap<string, string> = new Map([
-  [GREEN, '255,170,0'],
-  [RED, '248,85,63'],
-  [BLUE, '72,193,249'],
-  ['#e68f00', '159,207,63'],
+// Those only Lichess draws with (studies, the engine's lines).
+const LICHESS_BRUSHES: ReadonlyMap<string, string> = new Map([
   ['#4a4a4a', '200,200,200'],
   ['#68217a', '170,110,210'],
   ['#ee2080', '238,32,128'],
   ['#ffffff', '255,255,255'],
 ]);
 
-// Right-clicked squares are red by default, so Lichess's default brush fills
-// them in our red, and its red brush uses orange instead to stay distinct.
-const SQUARES: ReadonlyMap<string, string> = new Map([
-  ...ARROWS,
-  [GREEN, '235,97,80'],
-  [RED, '255,170,0'],
-]);
+function colorOf(stroke: string | null, brushes: BrushColors[keyof BrushColors]): string {
+  const brush = PLAYER_BRUSHES.get(stroke ?? '');
+  if (brush) return rgbOf(brushes[brush]);
+  return LICHESS_BRUSHES.get(stroke ?? '') ?? rgbOf(brushes.green);
+}
 
-const DEFAULT_ARROW = '255,170,0';
-const DEFAULT_SQUARE = '235,97,80';
+export const arrowColor = (
+  stroke: string | null,
+  colors: BrushColors = DEFAULT_BRUSH_COLORS,
+): string => colorOf(stroke, colors.arrows);
 
-export const arrowColor = (stroke: string | null): string =>
-  ARROWS.get(stroke ?? '') ?? DEFAULT_ARROW;
-
-export const squareColor = (stroke: string | null): string =>
-  SQUARES.get(stroke ?? '') ?? DEFAULT_SQUARE;
+export const squareColor = (
+  stroke: string | null,
+  colors: BrushColors = DEFAULT_BRUSH_COLORS,
+): string => colorOf(stroke, colors.squares);
 
 /** The Game Review's best move, in green. */
 export const REVIEW_COLOR = '159,207,63';

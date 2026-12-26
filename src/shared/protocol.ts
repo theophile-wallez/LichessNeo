@@ -1,4 +1,5 @@
 import { z } from 'zod/mini';
+import { BoardShapesSchema, type BoardShapes } from './board/brushes.ts';
 import { CoachMoodSchema, CoachOptionsSchema, type CoachOptions } from './coach.ts';
 import { CustomSeekSchema, type CustomSeek } from './custom-seek.ts';
 import { GameEndSchema, type GameEnd } from './end-animation.ts';
@@ -41,6 +42,11 @@ const CoachPickedSchema = z.object({
 const CoachOptionsMessageSchema = z.object({
   type: z.literal(messageType('coach-options')),
   options: CoachOptionsSchema,
+});
+
+const BoardShapesMessageSchema = z.object({
+  type: z.literal(messageType('board-shapes')),
+  shapes: BoardShapesSchema,
 });
 
 const ReviewEngineMessageSchema = z.object({
@@ -160,6 +166,12 @@ export const postCoachOptions = (options: CoachOptions): void =>
   post({ type: messageType('coach-options'), options });
 export const onCoachOptions = (handler: (options: CoachOptions) => void): (() => void) =>
   listen(CoachOptionsMessageSchema, message => handler(message.options));
+
+/** Content → page: the settings' board shapes changed, here or in another tab. */
+export const postBoardShapes = (shapes: BoardShapes): void =>
+  post({ type: messageType('board-shapes'), shapes });
+export const onBoardShapes = (handler: (shapes: BoardShapes) => void): (() => void) =>
+  listen(BoardShapesMessageSchema, message => handler(message.shapes));
 
 /** Content → page: the Debrief's engine settings changed, here or in another tab. */
 export const postReviewEngine = (options: ReviewEngine): void =>

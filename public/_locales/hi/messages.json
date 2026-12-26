@@ -341,6 +341,30 @@
   "settingMoveBadgesBody": {
     "message": "बोर्ड, चाल सूची और ग्राफ़ पर दिखाए जाने वाले मूल्यांकन। सभी दिखाएँ, कोई नहीं, या केवल वही जो आपको पसंद हों।"
   },
+  "settingLiveShapes": {
+    "message": "खींचते समय तीर दिखाएँ"
+  },
+  "settingLiveShapesBody": {
+    "message": "राइट-क्लिक करके खींचते ही तीर दिखते हैं, Lichess की तरह। बंद होने पर, छोड़ने के बाद दिखते हैं।"
+  },
+  "settingBrushColors": {
+    "message": "तीरों के रंग"
+  },
+  "settingBrushColorsBody": {
+    "message": "बोर्ड पर बनाने के लिए राइट-क्लिक करके खींचें। दूसरे रंग के लिए कोई कुंजी दबाए रखें।"
+  },
+  "brushRightClick": {
+    "message": "राइट-क्लिक"
+  },
+  "brushArrows": {
+    "message": "तीर"
+  },
+  "brushSquares": {
+    "message": "खाने"
+  },
+  "brushReset": {
+    "message": "रीसेट करें"
+  },
   "moveClassBrilliant": {
     "message": "शानदार"
   },

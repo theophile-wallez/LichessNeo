@@ -1,6 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { queryOne } from '#shared/dom.ts';
 import { VARIATION_COLOR, VARIATION_PICKED_COLOR } from '#shared/board/colors.ts';
+import { DEFAULT_BOARD_SHAPES } from '#shared/board/brushes.ts';
 import { createShapeDrawer } from './draw.ts';
 import { renderBoard } from './fixtures/board-markup.ts';
 import { LegacySchema } from './fixtures/schema.ts';
@@ -53,7 +54,9 @@ afterEach(() => {
 
 describe('createShapeDrawer', () => {
   it('draws each frame as the original did', () => {
-    const draw = createShapeDrawer({ mateLabel: legacy.mateLabel });
+    // The original drew a shape once it was let go.
+    const original = { ...DEFAULT_BOARD_SHAPES, live: false };
+    const draw = createShapeDrawer({ mateLabel: legacy.mateLabel, boardShapes: () => original });
     const drawn = [];
     for (const frame of legacy.frames) {
       document.documentElement.className = frame.review ?? '';
@@ -159,8 +162,9 @@ describe('createShapeDrawer', () => {
     expect(marks()).not.toContain('ln-ext-drawing');
   });
 
-  it('leaves the shape being dragged to Lichess until it’s let go', () => {
-    const draw = createShapeDrawer({ mateLabel: 'Checkmate' });
+  it('leaves the shape being dragged until it’s let go, with the live drawing off', () => {
+    const settled = { ...DEFAULT_BOARD_SHAPES, live: false };
+    const draw = createShapeDrawer({ mateLabel: 'Checkmate', boardShapes: () => settled });
     // A right-button drag from e2 draws a circle there first, then the arrow once over e4.
     const circle = {
       tag: 'circle' as const,

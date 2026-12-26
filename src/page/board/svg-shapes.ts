@@ -1,5 +1,6 @@
 import { queryAll } from '#shared/dom.ts';
 import type { Point } from '#shared/geometry.ts';
+import { DEFAULT_BRUSH_COLORS, type BrushColors } from '#shared/board/brushes.ts';
 import {
   arrowColor,
   squareColor,
@@ -52,6 +53,10 @@ function opacityOf(element: Element): number {
 export interface ReadOptions {
   /** During the Game Review, Lichess's engine arrows give way to the review's. */
   readonly reviewing: boolean;
+  /** The arrow being dragged is drawn too; otherwise only once it's let go. */
+  readonly live: boolean;
+  /** The colors of the player's brushes. */
+  readonly colors: BrushColors;
 }
 
 type Center = (element: Element, xName: string, yName: string) => Point;
@@ -93,26 +98,31 @@ export function readVariations(svg: Element): Arrow[] {
 
 export function readShapes(
   svg: Element,
-  { reviewing }: ReadOptions,
+  { reviewing, live, colors }: ReadOptions,
 ): { fills: SquareFill[]; arrows: Arrow[] } {
   const center = centerIn(svg);
   const isEngineShape = (element: Element): boolean => reviewing && opacityOf(element) < 0.8;
+  const shown = (element: Element, whileDragged: boolean): boolean =>
+    (whileDragged || !isBeingDrawn(element)) && !isEngineShape(element);
+  // Lichess's pale brushes (the engine's) share their strokes with the player's: they keep ours.
+  const colorsOf = (element: Element): BrushColors =>
+    opacityOf(element) < 0.8 ? DEFAULT_BRUSH_COLORS : colors;
 
-  // Skip the shape being dragged: Lichess draws it as you drag, we wait for the release.
-  // Its first one is a circle on the square the drag started from.
+  // The shape being dragged starts as a circle on the square the drag started from: filled at
+  // once, it flashed at the start of every arrow, so a square is marked once it's let go.
   const fills = queryAll(svg, 'circle', Element)
-    .filter(circle => !isBeingDrawn(circle) && !isEngineShape(circle))
+    .filter(circle => shown(circle, false))
     .map(circle => ({
       at: center(circle, 'cx', 'cy'),
-      color: squareColor(circle.getAttribute('stroke')),
+      color: squareColor(circle.getAttribute('stroke'), colorsOf(circle)),
       opacity: opacityOf(circle),
     }));
   const arrows = queryAll(svg, 'line', Element)
-    .filter(line => !isBeingDrawn(line) && !isEngineShape(line))
+    .filter(line => shown(line, live))
     .map(line => ({
       from: center(line, 'x1', 'y1'),
       to: center(line, 'x2', 'y2'),
-      color: arrowColor(line.getAttribute('stroke')),
+      color: arrowColor(line.getAttribute('stroke'), colorsOf(line)),
       opacity: opacityOf(line),
     }));
   return { fills, arrows };

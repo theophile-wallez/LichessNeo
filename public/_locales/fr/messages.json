@@ -410,6 +410,30 @@
   "settingMoveBadgesBody": {
     "message": "Les badges affichés sur l’échiquier, la liste des coups et le graphique. Affiche-les tous, aucun, ou seulement ceux qui te plaisent."
   },
+  "settingLiveShapes": {
+    "message": "Dessiner les flèches en glissant"
+  },
+  "settingLiveShapesBody": {
+    "message": "Les flèches s’affichent pendant que tu glisses avec le clic droit, comme sur Lichess. Désactivé, elles apparaissent quand tu relâches."
+  },
+  "settingBrushColors": {
+    "message": "Couleurs des flèches"
+  },
+  "settingBrushColorsBody": {
+    "message": "Fais un clic droit et glisse sur l’échiquier pour dessiner. Maintiens une touche pour changer de couleur."
+  },
+  "brushRightClick": {
+    "message": "Clic droit"
+  },
+  "brushArrows": {
+    "message": "Flèches"
+  },
+  "brushSquares": {
+    "message": "Cases"
+  },
+  "brushReset": {
+    "message": "Réinitialiser"
+  },
   "moveClassBrilliant": {
     "message": "Brillant"
   },

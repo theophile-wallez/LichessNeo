@@ -451,6 +451,38 @@
     "message": "The verdicts shown on the board, the move list and the graph. Show them all, none, or just the ones you like.",
     "description": "What the move evaluations setting covers."
   },
+  "settingLiveShapes": {
+    "message": "Draw arrows as you drag",
+    "description": "The setting that draws arrows and marked squares while the right-click drag goes on."
+  },
+  "settingLiveShapesBody": {
+    "message": "Arrows show as you right-click and drag, as on Lichess. Off, they appear once you let go.",
+    "description": "What the live drawing setting does."
+  },
+  "settingBrushColors": {
+    "message": "Arrow colors",
+    "description": "The card that picks the colors of the arrows and squares drawn on the board."
+  },
+  "settingBrushColorsBody": {
+    "message": "Right-click and drag on the board to draw. Hold a key for another color.",
+    "description": "How to draw on the board, over the color pickers."
+  },
+  "brushRightClick": {
+    "message": "Right-click",
+    "description": "The column of the colors drawn with no key held."
+  },
+  "brushArrows": {
+    "message": "Arrows",
+    "description": "The row of the arrows' colors."
+  },
+  "brushSquares": {
+    "message": "Squares",
+    "description": "The row of the marked squares' colors."
+  },
+  "brushReset": {
+    "message": "Reset",
+    "description": "The button that puts the arrow colors back to their defaults."
+  },
   "moveClassBrilliant": {
     "message": "Brilliant",
     "description": "Move class label in the move evaluations setting."

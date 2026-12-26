@@ -170,6 +170,10 @@ so the logic can be unit-tested without a page.
 - `review-engine`: the Debrief's engine settings, between the extension's settings
   and the page world: kept where the page reads them as it starts, told to it as they
   change, and saved once a pick rests (`chrome.storage.sync` takes 120 writes a minute).
+- `board-shapes`: the shapes a player draws on the board, from the settings to
+  the page world, which draws them (`page/board`): whether they show as the drag
+  goes, and each brush's colors (`#shared/board/brushes.ts`), kept where the page
+  reads them as it starts and told to it as they change.
 - `review-rating`: the rating the review says each side played at, under its
   accuracy in the summary, hidden unless the settings show it.
 - `chesscom-ratings`: with the settings' Chess.com ratings on, every rating
@@ -254,7 +258,7 @@ so the logic can be unit-tested without a page.
   its move.
 - `labels`: Lichess's words for what the content script adds, copied onto
   `<html>`.
-- `board`: shapes, checkmate, the coach's drawings.
+- `board`: shapes (the arrow being dragged too, unless the settings wait for its release, in the brushes' colors they pick), checkmate, the coach's drawings.
 - `backlit`: the backlit boards' light around each move.
 - `piece-squares`: each piece's square, light or dark, on the piece, for the
   rings a set of ours draws where a piece blends into its square.

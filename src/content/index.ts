@@ -110,6 +110,7 @@ import { ratingChart } from './charts/rating-chart/index.ts';
 import { coach } from './coach/index.ts';
 import { coachPicker } from './coach/picker.ts';
 import { reviewEngine } from './review-engine/index.ts';
+import { boardShapes } from './board-shapes/index.ts';
 import { computer } from './computer/index.ts';
 import { gameSetup } from './game-setup/index.ts';
 import { reloadIfInjectedLate } from './bootstrap/late-reload.ts';
@@ -225,6 +226,7 @@ const FEATURES = [
   coach,
   coachPicker,
   reviewEngine,
+  boardShapes,
   computer,
   gameSetup,
 ] as const;

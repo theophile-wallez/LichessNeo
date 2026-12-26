@@ -1,0 +1,139 @@
+/* ---- The arrows' colors, on the Board page (content/settings/board-shapes-card.ts) --- */
+
+/* A setting's card (extension-settings.css), Reset beside its title, then a grid: a column per
+   key held, a row for the arrows and one for the squares, each cell the browser's color picker
+   behind a swatch that draws the shape in its color. */
+
+.ln-ext-brushes {
+  flex-wrap: wrap;
+}
+
+.ln-ext-brushes__reset {
+  flex: none;
+  height: 32px;
+  margin: 0;
+  padding: 0 14px;
+  border: none;
+  border-radius: 9px;
+  background: var(--ln-ext-btn-grey);
+  box-shadow: var(--ln-ext-btn-grey-shadow);
+  color: var(--ln-ext-text-strong);
+  font: 600 13px var(--ln-ext-font);
+  cursor: pointer;
+}
+
+.ln-ext-brushes__reset:hover:not(:disabled) {
+  background: var(--ln-ext-btn-grey-hover);
+}
+
+.ln-ext-brushes__reset:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.ln-ext-brushes__reset:focus-visible {
+  outline: 2px solid var(--ln-ext-accent);
+  outline-offset: 2px;
+}
+
+.ln-ext-brushes__grid {
+  display: grid;
+  flex: 1 0 100%;
+  grid-template-columns: auto repeat(4, minmax(0, 1fr));
+  align-items: center;
+  gap: 8px;
+}
+
+/* The keys, as keycaps over their column. */
+.ln-ext-brushes__key {
+  justify-self: center;
+  max-width: 100%;
+  padding: 3px 8px;
+  border-radius: 7px;
+  background: var(--ln-ext-lift-6);
+  box-shadow: inset 0 -1px var(--ln-ext-lift-10);
+  color: var(--ln-ext-text-dim);
+  font: 700 12px var(--ln-ext-font);
+  line-height: 1.3;
+  text-align: center;
+}
+
+.ln-ext-brushes__kind {
+  padding-inline-end: 6px;
+  color: var(--ln-ext-text-strong);
+  font: 700 13.5px var(--ln-ext-font);
+}
+
+.ln-ext-brushes__swatch {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 52px;
+  margin: 0;
+  border-radius: 12px;
+  background: var(--ln-ext-bg-panel-dark);
+  box-shadow: inset 0 0 0 1px var(--ln-ext-card-border);
+  color: var(--ln-ext-swatch);
+  cursor: pointer;
+  transition: background 0.2s !important;
+}
+
+.ln-ext-brushes__swatch:hover {
+  background: var(--ln-ext-lift-8);
+}
+
+.ln-ext-brushes__swatch:focus-within {
+  outline: 2px solid var(--ln-ext-accent);
+  outline-offset: 2px;
+}
+
+/* The picker covers the swatch, out of sight: a click anywhere on it opens the browser's. */
+.ln-ext-brushes__swatch input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: none;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.ln-ext-brushes__swatch svg {
+  width: 32px;
+  height: 32px;
+  filter: drop-shadow(0 1px 1px var(--ln-ext-shade-30));
+  pointer-events: none;
+}
+
+/* A phone's card: the keys' names over their swatches, smaller, and Reset under them. */
+@container ln-ext-settings-list (max-width: 420px) {
+  .ln-ext-brushes__reset {
+    order: 1;
+    margin-inline-start: auto;
+  }
+
+  .ln-ext-brushes__grid {
+    gap: 6px;
+  }
+
+  .ln-ext-brushes__key {
+    padding: 3px 5px;
+    font-size: 11px;
+  }
+
+  .ln-ext-brushes__kind {
+    font-size: 12.5px;
+  }
+
+  .ln-ext-brushes__swatch {
+    height: 44px;
+  }
+
+  .ln-ext-brushes__swatch svg {
+    width: 26px;
+    height: 26px;
+  }
+}

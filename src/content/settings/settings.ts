@@ -1,6 +1,7 @@
 import { z } from 'zod/mini';
 import { HiddenDrawingsSchema } from '#shared/coach-drawings.ts';
 import { HiddenClassesSchema } from '#shared/move-classes.ts';
+import { BrushColorsSchema, DEFAULT_BRUSH_COLORS } from '#shared/board/brushes.ts';
 import { isConnected, onSyncedChange, readSynced, writeSynced } from '#content/platform/runtime.ts';
 import { CustomThemeSchema, DEFAULT_THEME, ThemePicksSchema } from '#content/colors/themes.ts';
 import { RatingPickSchema } from '#content/sidebar/top-rating.ts';
@@ -55,6 +56,10 @@ const SettingsFields = z.object({
   reviewRating: z.prefault(z.boolean(), false),
   /** The kinds of the coach's drawing kept off the board while it draws the rest (drawings-card.ts). */
   coachDrawingsHidden: HiddenDrawingsSchema,
+  /** The arrow a player drags on the board drawn as it goes, as Lichess does; off, once let go. */
+  liveShapes: z.prefault(z.boolean(), true),
+  /** The colors of the arrows and squares a player draws, by the keys held (board-shapes-card.ts). */
+  brushColors: z.catch(BrushColorsSchema, DEFAULT_BRUSH_COLORS),
   navigation: z.catch(NavigationSchema, DEFAULT_NAVIGATION),
   /** Whether the user picked the nav in the settings (navigation-row.ts), not just kept the default. */
   navigationPicked: z.prefault(z.boolean(), false),
