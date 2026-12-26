@@ -335,6 +335,42 @@
   "settingCoachBoardBody": {
     "message": "Что тренер рисует на доске, объясняя ход. Показать все, ни одного или только любимые."
   },
+  "settingMoveBadges": {
+    "message": "Оценки ходов"
+  },
+  "settingMoveBadgesBody": {
+    "message": "Значки на доске, в списке ходов и на графике. Показать все, ни одного или только нужные."
+  },
+  "moveClassBrilliant": {
+    "message": "Блестящий"
+  },
+  "moveClassGreat": {
+    "message": "Отличный"
+  },
+  "moveClassBook": {
+    "message": "Теория"
+  },
+  "moveClassBest": {
+    "message": "Лучший"
+  },
+  "moveClassExcellent": {
+    "message": "Очень хороший"
+  },
+  "moveClassGood": {
+    "message": "Хороший"
+  },
+  "moveClassInaccuracy": {
+    "message": "Неточность"
+  },
+  "moveClassMistake": {
+    "message": "Ошибка"
+  },
+  "moveClassMiss": {
+    "message": "Упущение"
+  },
+  "moveClassBlunder": {
+    "message": "Зевок"
+  },
   "settingClassStyle": {
     "message": "Стиль оценки"
   },

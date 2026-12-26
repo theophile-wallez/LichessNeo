@@ -1,4 +1,6 @@
+import { coachOptions } from '#shared/coach.ts';
 import { html, type SafeHtml } from '#shared/html.ts';
+import { showsClass } from '#shared/move-classes.ts';
 import { isError } from '#page/review/classes/classes.ts';
 import { classIcon } from '#page/review/classes/icon-svg.ts';
 import {
@@ -174,8 +176,11 @@ export function verdictMarkup(
   const { language, stream } = session;
   const { move, parts } = comment;
   const said = commentMarkup(parts, { stream: stream.state, language });
-  return html`<div class="ln-ext-bubble__row">${classIcon(move.moveClass)}
-      <p class="ln-ext-bubble__title">${verdictTitle(move.moveClass, move.san, language)}</p>
+  const showVerdict = showsClass(coachOptions(), move.moveClass);
+  const icon = showVerdict ? classIcon(move.moveClass) : html``;
+  const title = showVerdict ? verdictTitle(move.moveClass, move.san, language) : move.san;
+  return html`<div class="ln-ext-bubble__row">${icon}
+      <p class="ln-ext-bubble__title">${title}</p>
       ${scoreMarkup(move, language)}</div>
     <div class="ln-ext-bubble__body"><p class="ln-ext-bubble__sub">${said}</p>
       ${tagsMarkup(session, comment)}${actions}</div>`;

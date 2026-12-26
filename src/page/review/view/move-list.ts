@@ -1,4 +1,6 @@
+import { coachOptions } from '#shared/coach.ts';
 import { queryAll, queryOne, setData, setStyleProperty } from '#shared/dom.ts';
+import { showsClass } from '#shared/move-classes.ts';
 import type { Analysis } from '#page/lichess/analysis.ts';
 import { firstChild } from '#page/lichess/tree.ts';
 import { CLASS_COLORS, LIST_BADGES, type MoveClass } from '#page/review/classes/classes.ts';
@@ -20,6 +22,15 @@ function markClass(move: HTMLElement, moveClass: MoveClass, badge: boolean): voi
   setData(move, 'lnExtBadge', badge ? '' : null);
 }
 
+function clearClass(move: HTMLElement): void {
+  setData(move, 'lnExtCls', null);
+  setData(move, 'lnExtBadge', null);
+  setData(move, 'lnExtCost', null);
+  setStyleProperty(move, '--ln-ext-cost', null);
+  setStyleProperty(move, '--ln-ext-class-color', null);
+  setStyleProperty(move, '--ln-ext-class-icon', null);
+}
+
 // A move giving away this much of the mover's win chance, or more, fills its bar.
 const FULL_COST = 30;
 // Below this, the bar would be a speck: none.
@@ -39,16 +50,24 @@ function markCost(element: HTMLElement, loss: number): void {
 
 /** The game's moves, from the review's draft; a book badge only on the last book move. */
 function mainlineBadges(moves: readonly HTMLElement[], review: Review): void {
+  const options = coachOptions();
   for (const [i, element] of moves.entries()) {
     const move = review.draft[i];
     if (!move) continue;
+    if (!showsClass(options, move.moveClass)) {
+      clearClass(element);
+      markPiece(element, move.san);
+      continue;
+    }
     // A deeper pass may change what a move cost without changing its class.
     markCost(element, move.loss);
     markPiece(element, move.san);
     // Skip a move whose verdict hasn't changed: its badge was set with it.
-    if (element.dataset.lnExtCls === move.moveClass) continue;
     const lastBook = !(move.moveClass === 'book' && review.draft[i + 1]?.moveClass === 'book');
-    markClass(element, move.moveClass, LIST_BADGES.has(move.moveClass) && lastBook);
+    const badge = LIST_BADGES.has(move.moveClass) && lastBook;
+    if (element.dataset.lnExtCls === move.moveClass && 'lnExtBadge' in element.dataset === badge)
+      continue;
+    markClass(element, move.moveClass, badge);
   }
 }
 
@@ -95,13 +114,13 @@ export function liveBadges(
   analysis: Analysis,
   moves: readonly HTMLElement[],
 ): void {
+  const options = coachOptions();
   for (const element of moves) {
     const path = element.getAttribute('p') ?? '';
     const move = judgeAt(live, analysis, path);
     if (move) markPiece(element, move.san);
-    if (!move) {
-      setData(element, 'lnExtCls', null);
-      setData(element, 'lnExtBadge', null);
+    if (!move || !showsClass(options, move.moveClass)) {
+      clearClass(element);
       continue;
     }
     const next = firstChild(analysis.nodeAtPath(path));

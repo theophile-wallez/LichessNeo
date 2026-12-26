@@ -1,5 +1,7 @@
+import { coachOptions } from '#shared/coach.ts';
 import { queryAll, queryOne } from '#shared/dom.ts';
 import { html, type SafeHtml } from '#shared/html.ts';
+import { showsClass } from '#shared/move-classes.ts';
 import { CLASS_COLORS, GRAPH_DOTS } from '#page/review/classes/classes.ts';
 import { classIcon } from '#page/review/classes/icon-svg.ts';
 import type { ReviewLanguage } from '#page/review/i18n/types.ts';
@@ -10,8 +12,14 @@ import type { JudgedMove, Review } from '#page/review/session.ts';
 // sides', in order. A click goes to the move.
 
 /** The moves worth a card, in the order they were played. */
-export const keyMoments = (review: Pick<Review, 'draft'> | null): JudgedMove[] =>
-  review?.draft.flatMap(move => (move && GRAPH_DOTS.has(move.moveClass) ? [move] : [])) ?? [];
+export const keyMoments = (review: Pick<Review, 'draft'> | null): JudgedMove[] => {
+  const options = coachOptions();
+  return (
+    review?.draft.flatMap(move =>
+      move && GRAPH_DOTS.has(move.moveClass) && showsClass(options, move.moveClass) ? [move] : [],
+    ) ?? []
+  );
+};
 
 /**
  * "16." for White, "16…" for Black, as Lichess numbers the move: from its

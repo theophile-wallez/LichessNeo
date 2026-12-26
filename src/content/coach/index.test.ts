@@ -52,6 +52,8 @@ const CoachOptionsMessage = z.object({
     board: z.boolean(),
     dots: z.boolean(),
     hidden: z.array(z.string()),
+    badges: z.boolean(),
+    hiddenClasses: z.array(z.string()),
   }),
 });
 
@@ -138,7 +140,7 @@ describe('the coach', () => {
     await flush();
     expect(isLive()).toBe(false);
     expect(localStorage.getItem('ln-ext-coach-options')).toBe(
-      '{"motion":false,"analysis":false,"board":true,"dots":false,"hidden":[]}',
+      '{"motion":false,"analysis":false,"board":true,"dots":false,"hidden":[],"badges":true,"hiddenClasses":[]}',
     );
   });
 
@@ -161,7 +163,7 @@ describe('the coach', () => {
     fresh.coach.start();
     await flush();
     expect(localStorage.getItem('ln-ext-coach-options')).toBe(
-      '{"motion":true,"analysis":true,"board":false,"dots":false,"hidden":["pins"]}',
+      '{"motion":true,"analysis":true,"board":false,"dots":false,"hidden":["pins"],"badges":true,"hiddenClasses":[]}',
     );
   });
 
@@ -190,7 +192,15 @@ describe('the coach', () => {
     fresh.coach.start();
     await flush();
     expect(told()).toEqual([
-      { motion: true, analysis: false, board: true, dots: false, hidden: [] },
+      {
+        motion: true,
+        analysis: false,
+        board: true,
+        dots: false,
+        hidden: [],
+        badges: true,
+        hiddenClasses: [],
+      },
     ]);
 
     const { saveSetting } = await import('#content/settings/settings.ts');
@@ -203,6 +213,8 @@ describe('the coach', () => {
       board: true,
       dots: false,
       hidden: [],
+      badges: true,
+      hiddenClasses: [],
     });
     await saveSetting('classStyle', 'dots');
     expect(told().at(-1)).toEqual({
@@ -211,6 +223,8 @@ describe('the coach', () => {
       board: true,
       dots: true,
       hidden: [],
+      badges: true,
+      hiddenClasses: [],
     });
     await saveSetting('coachDrawingsHidden', ['mates', 'endings']);
     expect(told().at(-1)).toMatchObject({ board: true, hidden: ['mates', 'endings'] });

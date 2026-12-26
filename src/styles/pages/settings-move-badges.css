@@ -1,0 +1,107 @@
+/* ---- Move evaluation indicators, on the Analysis page (content/settings/move-badges-card.ts) --- */
+
+/* Shares the card shell, count pill, All/None presets and check ring with settings-drawings.css;
+   each tile shows the verdict's own SVG icon (icons or dots) and name. */
+
+.ln-ext-move-badges {
+  position: relative;
+  flex-wrap: wrap;
+}
+
+.ln-ext-move-badges__grid {
+  display: grid;
+  flex: 1 0 100%;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.ln-ext-move-badge {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  margin: 0;
+  padding: 10px 12px;
+  border: none;
+  border-radius: 12px;
+  background: none;
+  box-shadow: inset 0 0 0 1px var(--ln-ext-lift-8);
+  color: var(--ln-ext-text-dim);
+  font-family: var(--ln-ext-font);
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background 0.2s,
+    box-shadow 0.2s,
+    transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
+}
+
+.ln-ext-move-badge:hover {
+  transform: translateY(-2px);
+  background: var(--ln-ext-lift-6);
+}
+
+/* The hover bridge: the strip the lift leaves, and the border (styles/hover-bridges.test.ts). */
+.ln-ext-move-badge:hover::after {
+  content: '';
+  position: absolute;
+  inset: 100% 0 -3px;
+}
+
+.ln-ext-move-badge:focus-visible {
+  outline: 2px solid var(--ln-ext-accent);
+  outline-offset: 2px;
+}
+
+.ln-ext-move-badge[aria-pressed='true'] {
+  background: var(--ln-ext-lift-4);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ln-ext-kind-color) 40%, transparent);
+  color: var(--ln-ext-text-strong);
+}
+
+.ln-ext-move-badge__icon {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  transition:
+    filter 0.2s,
+    opacity 0.2s !important;
+}
+
+.ln-ext-move-badge__icon svg {
+  width: 100%;
+  height: 100%;
+}
+
+.ln-ext-move-badge[aria-pressed='false'] .ln-ext-move-badge__icon {
+  filter: grayscale(1);
+  opacity: 0.45;
+}
+
+.ln-ext-move-badge__name {
+  flex: 1;
+  min-width: 0;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.ln-ext-move-badge[aria-pressed='true'] .ln-ext-drawing-kind__check {
+  background: var(--ln-ext-kind-color);
+  box-shadow: none;
+}
+
+.ln-ext-move-badge[aria-pressed='true'] .ln-ext-drawing-kind__check::after {
+  opacity: 1;
+  scale: 1;
+}
+
+@container ln-ext-settings-list (max-width: 560px) {
+  .ln-ext-move-badges__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

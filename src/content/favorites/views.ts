@@ -74,6 +74,7 @@ const FAVORITES: Readonly<Record<FavoriteKey, () => Favorite>> = {
   coachBoard: switchFavorite('coachBoard', 'settingCoachBoard'),
   analysisCoach: switchFavorite('analysisCoach', 'settingAnalysisCoach'),
   reviewRating: switchFavorite('reviewRating', 'settingReviewRating'),
+  moveBadges: switchFavorite('moveBadges', 'settingMoveBadges'),
   classStyle: () => ({
     title: message('settingClassStyle'),
     view: menuOf('classStyle', classStyleOptions()),

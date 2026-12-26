@@ -1,5 +1,6 @@
 import { z } from 'zod/mini';
 import { HiddenDrawingsSchema } from './coach-drawings.ts';
+import { HiddenClassesSchema } from './move-classes.ts';
 import {
   readStored,
   readStoredJson,
@@ -138,6 +139,10 @@ export const CoachOptionsSchema = z.object({
   dots: z.prefault(z.boolean(), false),
   /** The kinds of drawing it keeps off the board all the same. */
   hidden: HiddenDrawingsSchema,
+  /** The review's move evaluation indicators on the board, move list and graph. */
+  badges: z.prefault(z.boolean(), true),
+  /** The move classes kept off while move indicators are on. */
+  hiddenClasses: HiddenClassesSchema,
 });
 export type CoachOptions = z.infer<typeof CoachOptionsSchema>;
 
@@ -147,6 +152,8 @@ const DEFAULT_OPTIONS: CoachOptions = {
   board: true,
   dots: false,
   hidden: [],
+  badges: true,
+  hiddenClasses: [],
 };
 
 /** The settings' coach switches as last kept, for the page world and before the settings are read. */

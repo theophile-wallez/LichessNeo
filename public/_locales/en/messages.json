@@ -443,6 +443,54 @@
     "message": "What the coach draws on the board as it explains a move. Show them all, none, or just the ones you like.",
     "description": "What the coach's drawings setting covers."
   },
+  "settingMoveBadges": {
+    "message": "Move evaluations",
+    "description": "The setting that toggles the review's move evaluation indicators."
+  },
+  "settingMoveBadgesBody": {
+    "message": "The verdicts shown on the board, the move list and the graph. Show them all, none, or just the ones you like.",
+    "description": "What the move evaluations setting covers."
+  },
+  "moveClassBrilliant": {
+    "message": "Brilliant",
+    "description": "Move class label in the move evaluations setting."
+  },
+  "moveClassGreat": {
+    "message": "Great",
+    "description": "Move class label in the move evaluations setting."
+  },
+  "moveClassBook": {
+    "message": "Book",
+    "description": "Move class label in the move evaluations setting."
+  },
+  "moveClassBest": {
+    "message": "Best",
+    "description": "Move class label in the move evaluations setting."
+  },
+  "moveClassExcellent": {
+    "message": "Excellent",
+    "description": "Move class label in the move evaluations setting."
+  },
+  "moveClassGood": {
+    "message": "Good",
+    "description": "Move class label in the move evaluations setting."
+  },
+  "moveClassInaccuracy": {
+    "message": "Inaccuracy",
+    "description": "Move class label in the move evaluations setting."
+  },
+  "moveClassMistake": {
+    "message": "Mistake",
+    "description": "Move class label in the move evaluations setting."
+  },
+  "moveClassMiss": {
+    "message": "Miss",
+    "description": "Move class label in the move evaluations setting."
+  },
+  "moveClassBlunder": {
+    "message": "Blunder",
+    "description": "Move class label in the move evaluations setting."
+  },
   "settingClassStyle": {
     "message": "Evaluation style",
     "description": "The setting of how the review draws its best, excellent and good moves."

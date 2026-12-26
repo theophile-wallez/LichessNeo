@@ -9,7 +9,14 @@ const iconSvg = async (): Promise<typeof IconSvg> => {
   return import('./icon-svg.ts');
 };
 
-const OPTIONS = { motion: true, analysis: true, board: true, hidden: [] };
+const OPTIONS = {
+  motion: true,
+  analysis: true,
+  board: true,
+  hidden: [],
+  badges: true,
+  hiddenClasses: [],
+};
 
 // The content script telling of the switches (#shared/protocol.ts).
 const tell = (options: object): void => {

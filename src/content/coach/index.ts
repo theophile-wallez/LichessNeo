@@ -94,18 +94,30 @@ const sameOptions = (one: CoachOptions, other: CoachOptions): boolean =>
   one.analysis === other.analysis &&
   one.board === other.board &&
   one.dots === other.dots &&
-  one.hidden.join() === other.hidden.join();
+  one.hidden.join() === other.hidden.join() &&
+  one.badges === other.badges &&
+  one.hiddenClasses.join() === other.hiddenClasses.join();
 
 // Kept for the page world, which can't read the settings, and for the next page's first look;
 // told to it too, as a page open in this tab doesn't hear its storage change.
 function followSettings(settings: Settings): void {
-  const { coachMotion, analysisCoach, coachBoard, classStyle, coachDrawingsHidden } = settings;
+  const {
+    coachMotion,
+    analysisCoach,
+    coachBoard,
+    classStyle,
+    coachDrawingsHidden,
+    moveBadges,
+    moveBadgesHidden,
+  } = settings;
   const options = {
     motion: coachMotion,
     analysis: analysisCoach,
     board: coachBoard,
     dots: classStyle === 'dots',
     hidden: coachDrawingsHidden,
+    badges: moveBadges,
+    hiddenClasses: moveBadgesHidden,
   };
   if (!told || !sameOptions(told, options)) {
     told = options;

@@ -335,6 +335,42 @@
   "settingCoachBoardBody": {
     "message": "चाल समझाते समय कोच बोर्ड पर जो चित्र बनाता है। सभी दिखाएँ, कोई नहीं, या केवल वही जो आपको पसंद हों।"
   },
+  "settingMoveBadges": {
+    "message": "चाल मूल्यांकन"
+  },
+  "settingMoveBadgesBody": {
+    "message": "बोर्ड, चाल सूची और ग्राफ़ पर दिखाए जाने वाले मूल्यांकन। सभी दिखाएँ, कोई नहीं, या केवल वही जो आपको पसंद हों।"
+  },
+  "moveClassBrilliant": {
+    "message": "शानदार"
+  },
+  "moveClassGreat": {
+    "message": "बेहतरीन"
+  },
+  "moveClassBook": {
+    "message": "किताबी"
+  },
+  "moveClassBest": {
+    "message": "सर्वश्रेष्ठ"
+  },
+  "moveClassExcellent": {
+    "message": "उत्कृष्ट"
+  },
+  "moveClassGood": {
+    "message": "अच्छा"
+  },
+  "moveClassInaccuracy": {
+    "message": "अशुद्धि"
+  },
+  "moveClassMistake": {
+    "message": "गलती"
+  },
+  "moveClassMiss": {
+    "message": "चूक"
+  },
+  "moveClassBlunder": {
+    "message": "बड़ी गलती"
+  },
   "settingClassStyle": {
     "message": "मूल्यांकन शैली"
   },

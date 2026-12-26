@@ -43,6 +43,7 @@ describe('the settings’ Analysis page', () => {
     expect(order).toEqual([
       'Debrief engine',
       'settingsGroupReview',
+      'moveBadges',
       'classStyle',
       'reviewRating',
       'coachBoard',

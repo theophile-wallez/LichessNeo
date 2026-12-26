@@ -1,48 +1,8 @@
 import type { CoachMood } from '#shared/coach.ts';
+import { CLASS_COLORS, MOVE_CLASSES, type MoveClass } from '#shared/move-classes.ts';
 
 // The verdicts a move can get, in the summary's order.
-
-export type MoveClass =
-  | 'brilliant'
-  | 'great'
-  | 'book'
-  | 'best'
-  | 'excellent'
-  | 'good'
-  | 'inaccuracy'
-  | 'mistake'
-  | 'miss'
-  | 'blunder';
-
-export const MOVE_CLASSES: readonly MoveClass[] = [
-  'brilliant',
-  'great',
-  'book',
-  'best',
-  'excellent',
-  'good',
-  'inaccuracy',
-  'mistake',
-  'miss',
-  'blunder',
-];
-
-// Lichess's own annotation colors (--c-mistake, --c-blunder…), its good-move
-// green a little lighter, but ours for a brilliant move (azure) and an
-// inaccuracy (indigo), which Lichess draws in two blues too close to tell apart;
-// the three good tiers in greys, under the annotated ones.
-export const CLASS_COLORS: Readonly<Record<MoveClass, string>> = {
-  brilliant: '#1ec8f0',
-  great: '#77ba2c',
-  book: '#ba9978',
-  best: '#a3a1ad',
-  excellent: '#96949f',
-  good: '#8a8893',
-  inaccuracy: '#8b8cf8',
-  mistake: '#e69d00',
-  miss: '#de7cd3',
-  blunder: '#df5353',
-};
+export { CLASS_COLORS, MOVE_CLASSES, type MoveClass };
 
 /** From best to worst: a mate verdict only ever makes a move's class worse. Book has no rank. */
 export const RANK: readonly MoveClass[] = [

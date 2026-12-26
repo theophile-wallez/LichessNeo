@@ -2,6 +2,7 @@ import { coachOptions } from '#shared/coach.ts';
 import { drawsTopic } from '#shared/coach-drawings.ts';
 import { setData } from '#shared/dom.ts';
 import { html, setHtml } from '#shared/html.ts';
+import { showsClass } from '#shared/move-classes.ts';
 import type { Analysis } from '#page/lichess/analysis.ts';
 import { parentPath } from '#page/lichess/tree.ts';
 import {
@@ -135,15 +136,23 @@ function renderDrawing(session: Session, analysis: Analysis): void {
   if (JSON.stringify(marks) !== JSON.stringify(reviewDrawing())) setReviewDrawing(marks);
 }
 
+const shownBoardMove = (session: Session, move: JudgedMove | null): JudgedMove | null => {
+  if (!move) return null;
+  const { retry, mode } = session.view;
+  if (retry !== null || mode === 'openings') return move;
+  return showsClass(coachOptions(), move.moveClass) ? move : null;
+};
+
 export function renderBoard(session: Session, analysis: Analysis): void {
   const { view, live } = session;
   const shown = onFreeBoard(view.mode) ? null : bestShown(session, analysis);
   renderBar(session, analysis, shown);
   const move = boardMove(session, analysis, shown);
-  setData(document.documentElement, 'lnExtCls', move ? move.moveClass : '');
+  const badged = shownBoardMove(session, move);
+  setData(document.documentElement, 'lnExtCls', badged ? badged.moveClass : '');
   // A move whose theory the coach explains gets a taller card (styles/review/layout.css).
   setData(document.documentElement, 'lnExtTheory', move && hasTheory(move) ? 'on' : null);
-  renderBadge(session, analysis, move);
+  renderBadge(session, analysis, badged);
   // Lichess's panel shows the verdict's badge, and leaves the arrows to its own engine.
   renderArrows(session, analysis, view.mode === 'normal' ? null : move);
   renderDrawing(session, analysis);

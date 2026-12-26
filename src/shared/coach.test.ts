@@ -190,17 +190,29 @@ describe('coachOptions', () => {
       board: true,
       dots: false,
       hidden: [],
+      badges: true,
+      hiddenClasses: [],
     });
   });
 
   it('reads back the switches kept', () => {
-    keepCoachOptions({ motion: false, analysis: true, board: false, dots: false, hidden: [] });
+    keepCoachOptions({
+      motion: false,
+      analysis: true,
+      board: false,
+      dots: false,
+      hidden: [],
+      badges: true,
+      hiddenClasses: [],
+    });
     expect(coachOptions()).toEqual({
       motion: false,
       analysis: true,
       board: false,
       dots: false,
       hidden: [],
+      badges: true,
+      hiddenClasses: [],
     });
   });
 
@@ -212,6 +224,8 @@ describe('coachOptions', () => {
       board: true,
       dots: false,
       hidden: [],
+      badges: true,
+      hiddenClasses: [],
     });
   });
 
@@ -223,6 +237,8 @@ describe('coachOptions', () => {
       board: true,
       dots: false,
       hidden: [],
+      badges: true,
+      hiddenClasses: [],
     });
   });
 });

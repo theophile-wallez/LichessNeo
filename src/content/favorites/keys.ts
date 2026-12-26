@@ -12,6 +12,7 @@ export const FavoriteKeySchema = z.enum([
   'coachBoard',
   'analysisCoach',
   'reviewRating',
+  'moveBadges',
   'classStyle',
   'gameIntro',
 ]);

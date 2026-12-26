@@ -1,5 +1,7 @@
+import { coachOptions } from '#shared/coach.ts';
 import type { Color } from '#shared/chess/types.ts';
 import { html, type SafeHtml } from '#shared/html.ts';
+import { showsClass } from '#shared/move-classes.ts';
 import {
   CLASS_COLORS,
   MOVE_CLASSES,
@@ -54,21 +56,34 @@ function row(input: MovesInput, moveClass: MoveClass): SafeHtml {
     </div>`;
 }
 
-function shownClasses({ review, allRows }: MovesInput): MoveClass[] {
+function availableClasses(): MoveClass[] {
+  const options = coachOptions();
+  return MOVE_CLASSES.filter(moveClass => showsClass(options, moveClass));
+}
+
+function defaultClasses(review: Review | null, available: readonly MoveClass[]): MoveClass[] {
   const brilliant =
     (review?.counts.white.brilliant ?? 0) > 0 || (review?.counts.black.brilliant ?? 0) > 0;
-  return MOVE_CLASSES.filter(
-    moveClass => allRows || SUMMARY_ROWS.has(moveClass) || (moveClass === 'brilliant' && brilliant),
+  return available.filter(
+    moveClass => SUMMARY_ROWS.has(moveClass) || (moveClass === 'brilliant' && brilliant),
   );
 }
 
 export function movesMarkup(input: MovesInput): SafeHtml {
   const { review, allRows, language } = input;
+  const available = availableClasses();
+  if (available.length === 0) return html``;
+  const compact = defaultClasses(review, available);
+  const shown = allRows || compact.length === 0 ? available : compact;
+  const expandable = compact.length > 0 && compact.length < available.length;
   const loading = !review?.complete;
   const label = allRows ? language.ui.less : language.ui.more;
+  const toggle = expandable
+    ? html`<button class="ln-ext-review__more${allRows ? ' ln-ext-review__more--open' : ''}" data-ln-ext="rows" data-ln-ext-tip="${label}" aria-label="${label}" aria-expanded="${String(allRows)}">${CHEVRON_ICON}</button>`
+    : html``;
   return html`<h2 class="ln-ext-sum-h">${language.ui.moves}</h2>
     <div class="ln-ext-sum-moves${loading ? ' ln-ext-sum-moves--loading' : ''}">
-      ${shownClasses(input).map(moveClass => row(input, moveClass))}
-      <button class="ln-ext-review__more${allRows ? ' ln-ext-review__more--open' : ''}" data-ln-ext="rows" data-ln-ext-tip="${label}" aria-label="${label}" aria-expanded="${String(allRows)}">${CHEVRON_ICON}</button>
+      ${shown.map(moveClass => row(input, moveClass))}
+      ${toggle}
     </div>`;
 }

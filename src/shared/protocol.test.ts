@@ -109,9 +109,18 @@ describe('protocol', () => {
     const told: unknown[] = [];
     stops.push(onCoachOptions(options => told.push(options)));
     vi.spyOn(window, 'postMessage').mockImplementation((data: unknown) => receive(data));
-    postCoachOptions({ motion: false, analysis: true, board: true, dots: false, hidden: [] });
+    const options = {
+      motion: false,
+      analysis: true,
+      board: true,
+      dots: false,
+      hidden: [],
+      badges: true,
+      hiddenClasses: [],
+    };
+    postCoachOptions(options);
     receive({ type: 'ln-ext:coach-options', options: { motion: 'no' } });
-    expect(told).toEqual([{ motion: false, analysis: true, board: true, dots: false, hidden: [] }]);
+    expect(told).toEqual([options]);
   });
 
   it('carries the Debrief’s engine settings each way, each its own, and drops a pick out of shape', () => {

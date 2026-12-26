@@ -404,6 +404,42 @@
   "drawingEndingsBody": {
     "message": "Opposition, cases clés, Lucena"
   },
+  "settingMoveBadges": {
+    "message": "Évaluations des coups"
+  },
+  "settingMoveBadgesBody": {
+    "message": "Les badges affichés sur l’échiquier, la liste des coups et le graphique. Affiche-les tous, aucun, ou seulement ceux qui te plaisent."
+  },
+  "moveClassBrilliant": {
+    "message": "Brillant"
+  },
+  "moveClassGreat": {
+    "message": "Excellent"
+  },
+  "moveClassBook": {
+    "message": "Théorique"
+  },
+  "moveClassBest": {
+    "message": "Meilleur"
+  },
+  "moveClassExcellent": {
+    "message": "Très bien"
+  },
+  "moveClassGood": {
+    "message": "Bon"
+  },
+  "moveClassInaccuracy": {
+    "message": "Imprécision"
+  },
+  "moveClassMistake": {
+    "message": "Erreur"
+  },
+  "moveClassMiss": {
+    "message": "Manqué"
+  },
+  "moveClassBlunder": {
+    "message": "Gaffe"
+  },
   "settingClassStyle": {
     "message": "Style des évaluations"
   },

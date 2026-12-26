@@ -69,6 +69,13 @@ function run(session: Session, mode: Mode): void {
   setInterval(() => render(session), RENDER_MS);
   onJump(() => renderJump(session));
   followClassDots(() => render(session, true));
+  let badgeKey = `${coachOptions().badges}:${coachOptions().hiddenClasses.join()}`;
+  onCoachOptions(({ badges, hiddenClasses }) => {
+    const next = `${badges}:${hiddenClasses.join()}`;
+    if (next === badgeKey) return;
+    badgeKey = next;
+    render(session, true);
+  });
   let lastWidth = window.innerWidth;
   const refit = (): void => {
     lastWidth = window.innerWidth;

@@ -70,6 +70,11 @@ main.account[data-ln-ext-settings] > .page-menu__content:not(.ln-ext-settings) {
   --ln-ext-setting-glyph: url('chrome-extension://__MSG_@@extension_id__/img/hugeicons/drawing-mode.svg');
 }
 
+:is(.ln-ext-setting, .ln-ext-fav)[data-ln-ext-setting='moveBadges'] {
+  --ln-ext-setting-color: var(--ln-ext-accent);
+  --ln-ext-setting-glyph: url('chrome-extension://__MSG_@@extension_id__/img/hugeicons/checkmark-badge-01.svg');
+}
+
 :is(.ln-ext-setting, .ln-ext-fav)[data-ln-ext-setting='classStyle'] {
   --ln-ext-setting-color: var(--ln-ext-green);
   --ln-ext-setting-glyph: url('chrome-extension://__MSG_@@extension_id__/img/hugeicons/star.svg');

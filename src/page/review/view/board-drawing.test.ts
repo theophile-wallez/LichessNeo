@@ -33,14 +33,30 @@ describe('the coach’s drawing on the board', () => {
   });
 
   it('stays off while the settings keep the coach’s drawings off', () => {
-    keepCoachOptions({ motion: true, analysis: true, board: false, dots: false, hidden: [] });
+    keepCoachOptions({
+      motion: true,
+      analysis: true,
+      board: false,
+      dots: false,
+      hidden: [],
+      badges: true,
+      hiddenClasses: [],
+    });
     const { session, facade } = drawnOn();
     renderBoard(session, facade);
     expect(reviewDrawing()).toEqual([]);
   });
 
   it('stays off while its kind is hidden, the others drawn', () => {
-    keepCoachOptions({ motion: true, analysis: true, board: true, dots: false, hidden: ['plans'] });
+    keepCoachOptions({
+      motion: true,
+      analysis: true,
+      board: true,
+      dots: false,
+      hidden: ['plans'],
+      badges: true,
+      hiddenClasses: [],
+    });
     const { session, facade } = drawnOn();
     renderBoard(session, facade);
     expect(reviewDrawing()).toEqual([]);
@@ -50,7 +66,15 @@ describe('the coach’s drawing on the board', () => {
   });
 
   it('shows a retry’s hint, which has no kind, whatever the settings hide', () => {
-    keepCoachOptions({ motion: true, analysis: true, board: false, dots: false, hidden: [] });
+    keepCoachOptions({
+      motion: true,
+      analysis: true,
+      board: false,
+      dots: false,
+      hidden: [],
+      badges: true,
+      hiddenClasses: [],
+    });
     const { session, facade } = drawnOn();
     session.view.drawing = { ...session.view.drawing, topic: null };
     renderBoard(session, facade);

@@ -1,5 +1,7 @@
+import { coachOptions } from '#shared/coach.ts';
 import { html, type SafeHtml } from '#shared/html.ts';
 import { clamp } from '#shared/math.ts';
+import { showsClass } from '#shared/move-classes.ts';
 import { CLASS_COLORS, GRAPH_DOTS } from '#page/review/classes/classes.ts';
 import type { Review } from '#page/review/session.ts';
 import { NO_PHASES, phaseLinesMarkup, type PhaseMarks } from './phases.ts';
@@ -71,8 +73,12 @@ export function graphMarkup(
       return `M${x(run[0] ?? 0)},${height} L${points} L${x(run.at(-1) ?? 0)},${height} Z`;
     })
     .join(' ');
+  const options = coachOptions();
   const dots = review.draft.flatMap(move =>
-    move && GRAPH_DOTS.has(move.moveClass) && review.positions[move.ply]
+    move &&
+    GRAPH_DOTS.has(move.moveClass) &&
+    showsClass(options, move.moveClass) &&
+    review.positions[move.ply]
       ? [
           html`<circle cx="${x(move.ply)}" cy="${y(winChanceAt(move.ply))}" r="3.5" fill="${CLASS_COLORS[move.moveClass]}"/>`,
         ]

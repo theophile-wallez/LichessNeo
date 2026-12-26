@@ -1,5 +1,6 @@
 import { z } from 'zod/mini';
 import { HiddenDrawingsSchema } from '#shared/coach-drawings.ts';
+import { HiddenClassesSchema } from '#shared/move-classes.ts';
 import { isConnected, onSyncedChange, readSynced, writeSynced } from '#content/platform/runtime.ts';
 import { CustomThemeSchema, DEFAULT_THEME, ThemePicksSchema } from '#content/colors/themes.ts';
 import { RatingPickSchema } from '#content/sidebar/top-rating.ts';
@@ -46,6 +47,10 @@ const SettingsFields = z.object({
   coachBoard: z.prefault(z.boolean(), true),
   /** How the review draws best, excellent and good moves: icons, or three, two and one dots. */
   classStyle: z.catch(ClassStyleSchema, 'icons'),
+  /** The review's move evaluation indicators on the board, move list and graph (move-badges-card.ts). */
+  moveBadges: z.prefault(z.boolean(), true),
+  /** The move classes kept off while move indicators are on (move-badges-card.ts). */
+  moveBadgesHidden: HiddenClassesSchema,
   /** The rating the review says each side played at, under its accuracy (content/review-rating). */
   reviewRating: z.prefault(z.boolean(), false),
   /** The kinds of the coach's drawing kept off the board while it draws the rest (drawings-card.ts). */
