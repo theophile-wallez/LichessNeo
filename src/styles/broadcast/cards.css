@@ -164,15 +164,29 @@ html[dir='rtl'] :is(.relay-index, .relay-calendar) .box__top .search input {
   font-weight: 600;
 }
 
-/* LIVE: a red pill with a pulsing dot, then the viewer count. */
+/* LIVE: a red pill with a pulsing dot. Newer Lichess pins it over the thumbnail and puts the
+   viewer count on the info line; older tabs keep both together inside the pill. */
 .relay-card__live {
+  position: relative;
+  display: inline-flex;
   flex: none !important;
+  align-items: center;
   justify-content: flex-start !important;
   gap: 8px;
+  padding: 2px 8px 2px 7px;
+  border-radius: 4px;
+  background: var(--ln-ext-red-dark);
   color: var(--ln-ext-white) !important;
   font-size: 11px;
   font-weight: 800 !important;
   letter-spacing: 0.04em;
+}
+
+.relay-card__thumbnail > .relay-card__live {
+  position: absolute;
+  top: 8px;
+  inset-inline-end: 8px;
+  z-index: 1;
 }
 
 .relay-card__live::before {
@@ -199,14 +213,7 @@ html[dir='rtl'] :is(.relay-index, .relay-calendar) .box__top .search input {
   animation: ln-ext-live-ring 1.6s ease-out infinite;
 }
 
-.relay-card__live {
-  position: relative;
-  padding: 2px 8px 2px 7px;
-  border-radius: 4px;
-  background: var(--ln-ext-red-dark);
-}
-
-.relay-card__crowd {
+.relay-card__live > .relay-card__crowd {
   margin-inline-start: 4px;
   padding-inline-start: 8px;
   border-inline-start: 1px solid #ffffff4d;
@@ -215,8 +222,19 @@ html[dir='rtl'] :is(.relay-index, .relay-calendar) .box__top .search input {
   letter-spacing: 0;
 }
 
-.relay-card__crowd::before {
+.relay-card__live > .relay-card__crowd::before {
   color: #ffffffcc !important;
+}
+
+.relay-card__info > .relay-card__crowd {
+  flex: none;
+  margin-inline-start: auto;
+  color: var(--ln-ext-red) !important;
+  font-weight: 700;
+}
+
+.relay-card__info > .relay-card__crowd::before {
+  color: currentColor !important;
 }
 
 .relay-card__finished {
