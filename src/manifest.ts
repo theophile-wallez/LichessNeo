@@ -9,7 +9,7 @@ export type Target = 'chrome' | 'chrome-store' | 'firefox';
  * `<major>.<minor>`. A release appends the number of commits since this line
  * last changed (scripts/lib/version.ts): the commit that raises it is `.0`.
  */
-export const BASE_VERSION = '0.2';
+export const BASE_VERSION = '1.0';
 
 const GECKO_ID = 'lichess-neo@theophile-wallez.github.io';
 const LICHESS = ['https://lichess.org/*'];
