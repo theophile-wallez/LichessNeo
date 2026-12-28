@@ -10,6 +10,8 @@ import {
   resolveBuildId,
 } from '@puppeteer/browsers';
 import { launch, type Browser, type Page } from 'puppeteer-core';
+import { paletteRules } from '#content/colors/apply.ts';
+import { BUILT_IN_THEMES } from '#content/colors/built-in.ts';
 
 // A smoke test of the Firefox build (dist/firefox, from
 // `node scripts/build.ts --target firefox`), run by Node's test runner.
@@ -63,6 +65,41 @@ function contentScriptMarks(page: Page): Promise<ContentScriptMarks> {
     }),
     PANEL_COLORS,
   );
+}
+
+interface RootPalette {
+  readonly hue: string;
+  readonly chroma: string;
+  readonly accent: string;
+  readonly panel: string;
+}
+
+async function rootPalettesUnder(
+  page: Page,
+  rules: string,
+): Promise<{ readonly dark: RootPalette; readonly light: RootPalette }> {
+  await page.waitForSelector('style#ln-ext-palettes', { timeout: TIMEOUT_MS });
+  return page.evaluate(text => {
+    const style = document.getElementById('ln-ext-palettes');
+    if (!(style instanceof HTMLStyleElement)) throw new Error('missing #ln-ext-palettes style');
+    style.textContent = text;
+    const computed = getComputedStyle(document.documentElement);
+    document.documentElement.className = 'dark';
+    const dark: RootPalette = {
+      hue: computed.getPropertyValue('--ln-ext-tint-hue').trim(),
+      chroma: computed.getPropertyValue('--ln-ext-tint-chroma').trim(),
+      accent: computed.getPropertyValue('--ln-ext-accent').trim(),
+      panel: computed.getPropertyValue('--ln-ext-bg-panel').trim(),
+    };
+    document.documentElement.className = 'light';
+    const light: RootPalette = {
+      hue: computed.getPropertyValue('--ln-ext-tint-hue').trim(),
+      chroma: computed.getPropertyValue('--ln-ext-tint-chroma').trim(),
+      accent: computed.getPropertyValue('--ln-ext-accent').trim(),
+      panel: computed.getPropertyValue('--ln-ext-bg-panel').trim(),
+    };
+    return { dark, light };
+  }, rules);
 }
 
 /**
@@ -181,6 +218,21 @@ await test('the Firefox build', async suite => {
     assert.match(marks.assets, /^moz-extension:\/\//);
     await page.waitForSelector('main.lobby > .ln-ext-hero', { timeout: TIMEOUT_MS });
     assert.equal(await pageScriptIsIn(page), true);
+    const ruby = BUILT_IN_THEMES.find(theme => theme.id === 'ruby');
+    assert.ok(ruby, 'missing built-in ruby theme');
+    const palettes = await rootPalettesUnder(page, paletteRules(ruby));
+    assert.deepEqual(palettes.dark, {
+      hue: '12',
+      chroma: '0.022',
+      accent: '#e04a63',
+      panel: 'oklch(17.3% 0.022 12)',
+    });
+    assert.deepEqual(palettes.light, {
+      hue: '15',
+      chroma: '0.012',
+      accent: '#d22f4c',
+      panel: 'oklch(100% 0.012 15)',
+    });
     await page.close();
   });
 

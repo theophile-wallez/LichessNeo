@@ -14,14 +14,16 @@
  * A [data-ln-ext-palette] element gets the whole palette again from its own
  * theme variables: the settings' previews show a theme that isn't on. */
 
-/* The default theme, Neo: near-neutral greys and a blue accent. */
-:root {
+/* The default theme, Neo: near-neutral greys and a blue accent. Zero
+ * specificity so content/colors's <style> beats these even in Firefox,
+ * where manifest stylesheets cascade after document <style> elements. */
+:where(:root) {
   --ln-ext-tint-hue: 286;
   --ln-ext-tint-chroma: 0.004;
   --ln-ext-accent: #5e6ad2;
 }
 
-:root.light {
+:where(:root.light) {
   --ln-ext-tint-chroma: 0.006;
 }
 

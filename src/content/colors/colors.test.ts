@@ -18,10 +18,10 @@ describe('color themes', () => {
     expect(palettesOf({ light: 'ocean', dark: 'custom-abc' }, [mine]).dark).toBe(mine.dark);
   });
 
-  it('writes the dark palette on :root:root and the light one on :root:root.light', () => {
+  it('writes the dark palette on :root and the light one on :root.light', () => {
     expect(paletteRules({ light: mine.light, dark: mine.dark })).toBe(
-      ':root:root{--ln-ext-tint-hue:200;--ln-ext-tint-chroma:0.03;--ln-ext-accent:#1b8fb5}\n' +
-        ':root:root.light{--ln-ext-tint-hue:190;--ln-ext-tint-chroma:0.012;--ln-ext-accent:#0a7fd4}',
+      ':root{--ln-ext-tint-hue:200;--ln-ext-tint-chroma:0.03;--ln-ext-accent:#1b8fb5}\n' +
+        ':root.light{--ln-ext-tint-hue:190;--ln-ext-tint-chroma:0.012;--ln-ext-accent:#0a7fd4}',
     );
   });
 

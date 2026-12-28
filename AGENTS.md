@@ -712,7 +712,10 @@ link to it, and a line here). The rest hold everywhere:
   Chrome, so it's set for Firefox only (`@supports (-moz-appearance: none)`).
   Firefox injects the content scripts into open tabs on install or update,
   where an older copy's page script still runs:
-  `content/bootstrap/late-reload.ts` reloads such a tab.
+  `content/bootstrap/late-reload.ts` reloads such a tab. Firefox also
+  cascades manifest `content_scripts` CSS after document `<style>` elements:
+  defaults in `src/styles/` that a runtime `<style>` overrides must use
+  `:where()` (as `styles/theme/palette.css` does).
 - **Game URLs.** Every game page sits under `/game/`: `/game/<id>` for a
   watcher, the side it's seen from after it (`/game/<id>/black`, or
   `?pov=<user>`), and `/game/<fullId>` for a player, whose id carries four
