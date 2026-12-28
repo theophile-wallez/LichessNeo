@@ -19,11 +19,26 @@
   border-radius: 12px 12px 0 0;
 }
 
-/* The engine's row in the analysis look (analysis/engine.css). */
+/* The engine's row in the analysis look (analysis/engine.css). Lichess gives it its own card
+ * corners, shadow and overflow clip (lila bdfc0fb0), which rounded it inside ours and cut the
+ * progress and win bars along its bottom edge. */
 .board-editor .board-editor__tools .ceval-wrap {
   order: 0;
   flex: none;
   margin: 0 -16px !important;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.board-editor .board-editor__tools .ceval-wrap > :is(.ceval, .pv_box) {
+  border-radius: 0 !important;
+  overflow: visible !important;
+}
+
+/* Match the panel's top corners (12px minus its 1px border), also below 1020px where the panel
+ * doesn't clip. */
+.board-editor .board-editor__tools .ceval-wrap > .ceval {
+  border-radius: 11px 11px 0 0 !important;
 }
 
 /* ---- Tools --- */
