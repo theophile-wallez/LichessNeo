@@ -2,6 +2,31 @@
    right into the header: a button beside the notifications, whose dropdown lists them
    (styles/sidebar places the dropdowns beside the sidebar and gives them their card). */
 
+/* Lichess replaced the button's font glyph (\e080) with an inline SVG (lila ad2e7e3e): keep
+   drawing our Hugeicon so it matches the other header buttons, while [data-icon='\e080'] still
+   handles tabs on Lichess's former release. */
+#friend_box .friend_box_button > svg {
+  display: none;
+}
+
+#friend_box .friend_box_button:not([data-icon]) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#friend_box .friend_box_button:not([data-icon])::before {
+  content: '';
+  display: block;
+  width: 1.3em;
+  height: 1.3em;
+  background: currentColor;
+  -webkit-mask: url('chrome-extension://__MSG_@@extension_id__/img/hugeicons/user-multiple.svg')
+    center / contain no-repeat;
+  mask: url('chrome-extension://__MSG_@@extension_id__/img/hugeicons/user-multiple.svg') center /
+    contain no-repeat;
+}
+
 #friend_box .content_wrap {
   width: 264px;
   padding: 6px !important;
