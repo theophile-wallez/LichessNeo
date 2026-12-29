@@ -17,9 +17,9 @@ const PROPERTIES = {
 const declarations = (palette: Palette): string =>
   `${PROPERTIES.hue}:${palette.hue};${PROPERTIES.chroma}:${palette.chroma};${PROPERTIES.accent}:${palette.accent}`;
 
-/** The stylesheet that shows these palettes. */
+/** The stylesheet that shows these palettes, beating palette.css's defaults regardless of order. */
 export const paletteRules = ({ light, dark }: Palettes): string =>
-  `:root{${declarations(dark)}}\n:root.light{${declarations(light)}}`;
+  `:root:root{${declarations(dark)}}\n:root:root.light{${declarations(light)}}`;
 
 export function showPalettes(palettes: Palettes): void {
   const text = paletteRules(palettes);
