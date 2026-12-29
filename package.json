@@ -42,11 +42,11 @@
     "check:fast": "pnpm typecheck && pnpm lint && pnpm format:check && node scripts/check-sources.ts && open-prompts validate && vitest run --changed origin/main --passWithNoTests"
   },
   "dependencies": {
-    "@foleyjs/core": "^2.9.0",
-    "@hugeicons/core-free-icons": "4.3.5",
-    "fflate": "^0.8.3",
-    "motion": "^14.7.1",
-    "three": "0.186.1",
+    "@foleyjs/core": "^2.10.0",
+    "@hugeicons/core-free-icons": "4.5.1",
+    "fflate": "^0.8.4",
+    "motion": "^15.0.3",
+    "three": "0.188.0",
     "zod": "^4.6.7"
   },
   "devDependencies": {
@@ -55,7 +55,7 @@
     "@puppeteer/browsers": "^3.2.5",
     "@types/chrome": "^0.3.5",
     "@types/node": "^24.19.2",
-    "@types/three": "0.186.0",
+    "@types/three": "0.188.0",
     "@vitest/coverage-v8": "^5.0.5",
     "happy-dom": "^21.0.3",
     "lightningcss": "1.33.0",
